@@ -29,7 +29,6 @@ res$ipsos <- r |> filter(human == 1) |> group_by(profession) |>
 
 # Exploratory
 res$per_profession <- per_profession_tests(r)
-ft <- fit_fact_taste(r); res$fact_taste <- coef_row(ft, "human:fact")
 mods <- c("ai_use", "ai_trust", "ai_know", "left_right", "pol_attention", "social_trust",
           "inst_trust", "vax", "tax_spend", "cmq", "crt")
 r_z <- r |> mutate(across(all_of(mods), ~ as.numeric(scale(.x)), .names = "{.col}_z"))
@@ -38,8 +37,9 @@ res$moderators <- bind_rows(lapply(mods, function(m) {
   moderator_result(fit_moderator(r_z, v), v)
 })) |> mutate(p_holm = p.adjust(p, "holm"))
 
-# Profession attributes: H4 again with the four exploratory attributes (Holm over 4)
+# Profession attributes: H4 again, objectivity (fact vs taste, alone), the rest Holm-corrected
 res$attributes <- h4_and_exploratory_attributes(r)
+res$fact_taste <- res$attributes |> filter(attribute == "objectivity")
 # Priming: do trust ratings (or the gap) differ when attributes come first?
 res$priming <- priming_result(fit_priming(r))
 # Rationalisation: do attribute ratings differ by position, and does the

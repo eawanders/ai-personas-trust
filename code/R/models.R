@@ -167,17 +167,12 @@ fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
 }
 
 # ---- Fact vs taste (exploratory RQ1) --------------------------------------------------
-# Fact- and taste-based professions only; the fact indicator x human replaces the
-# profession-specific slopes (design v3, section 5).
-fit_fact_taste <- function(ratings, fast = FALSE) {
-  types <- PROFESSIONS |> select(profession = tag, type)
-  d <- ratings |> left_join(types, by = "profession") |>
-    filter(type %in% c("fact", "taste")) |>
-    mutate(fact = as.integer(type == "fact"))
-  d$profession <- factor(d$profession)
-  contrasts(d$profession) <- contr.sum(nlevels(d$profession))
-  fit_lmer(trust ~ profession + human * fact + (1 + human | pid), d, fast)
-}
+# Decision of 15 Dec 2026: measured, not labelled. The fact-vs-taste test is the
+# objectivity attribute ("How much is the work of [judges] based on facts that can be
+# measured?"), within-participant centred, x human in the attributes-first half, as for H4.
+# It is tested alone (not in the Holm family); see h4_and_exploratory_attributes().
+# The low end mixes taste (artist) with values (priest), so report it as "perceived
+# objectivity". The a priori fact/taste labels (PROFESSIONS$type) are no longer used.
 
 # ---- Robustness for H1 (Cameron's point 14) ----------------------------------------------
 # (a) crossed random effects: profession as a random factor with its own gap;
@@ -239,11 +234,14 @@ h4_and_exploratory_attributes <- function(ratings, fast = FALSE) {
   out <- bind_rows(lapply(names(ATTRIBUTES), function(a)
     attribute_result(fit_attribute(ratings, a, fast = fast), a) |>
       mutate(attribute = ATTRIBUTES[[a]])))
-  # H4 (self-interest) is confirmatory and tested alone; the other four are Holm-corrected
-  ex <- out$attribute != "self-interest"
+  # H4 (self-interest) is confirmatory and objectivity is the fact-vs-taste test, each
+  # tested alone; the remaining attributes are Holm-corrected among themselves
+  ex <- !out$attribute %in% c("self-interest", "objectivity")
   out$p_holm <- NA_real_
   out$p_holm[ex] <- p.adjust(out$p[ex], "holm")
-  out$role <- ifelse(ex, "exploratory (Holm over 4)", "H4 confirmatory")
+  out$role <- ifelse(out$attribute == "self-interest", "H4 confirmatory",
+              ifelse(out$attribute == "objectivity", "fact vs taste (exploratory, alone)",
+                     sprintf("exploratory (Holm over %d)", sum(ex))))
   out
 }
 

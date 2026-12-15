@@ -19,6 +19,7 @@ PATHS <- list(
 # generally trust them to tell the truth; telephone, 5-11 Nov 2025; Ipsos charts PDF p. 2),
 # plus musicians, which Ipsos does not ask about.
 # in_v3: in the v3 survey (build_qsf.py SOURCES). type: the RQ1 label from design v3.
+# type is kept for reference only; fact vs taste now uses the objectivity attribute.
 # The "ordinary" row is the generic baseline pair, not a profession.
 PROFESSIONS <- tribble(
   ~tag,             ~human,                                     ~ipsos, ~type,      ~in_v3,
