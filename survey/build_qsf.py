@@ -540,12 +540,13 @@ def build():
                      "help or harm the people who go to them for advice or information?", rows,
                      help7, randomise=True, row_tags=[f"{side}_help_{tg}" for tg in tags])])
 
-    # ----- profession attributes: self-interest and objectivity (v4) ------------
+    # ----- profession attributes: five grids (v4) -------------------------------
     # The 20 human professions only (no AI personas, no baseline). Item wording agreed
-    # 14 Dec (design/attribute_item_wording.md, not in this repository; options 1c and
-    # 4a, own-view stem);
-    # 5 points, ends labelled as Fiske et al. (2002). Rows export as attr_si_<tag> and
-    # attr_obj_<tag>, which code/R/clean.R reads.
+    # 14 Dec (design/attribute_item_wording.md, not in this repository; options 1c, 2a,
+    # 3a, 4a and 5a, own-view stem). All five are kept for now (15 Dec); length cuts are
+    # to be settled with Mohsen and Cameron;
+    # 5 points, ends labelled as Fiske et al. (2002). Rows export as attr_<code>_<tag>
+    # (si, warm, comp, obj, pers), which code/R/clean.R reads.
     attr_tags = [tg for tg in tags if tg != "ordinary"]
     attr5 = ["1<br>Not at all", "2", "3", "4", "5<br>Extremely"]
     attr_blocks = [
@@ -559,6 +560,23 @@ def build():
             s.matrix("attr_obj", "In your view, how much is the work of each of the following "
                      "based on facts that can be measured?", profs, attr5, randomise=True,
                      row_tags=[f"attr_obj_{tg}" for tg in attr_tags])]),
+    ]
+    # The free preview build (30-question cap) keeps self-interest and objectivity only.
+    attr_blocks += [] if FREE else [
+        s.block("Attributes: warmth", [
+            s.timing("t_attr_warm"),
+            s.matrix("attr_warm", "In your view, how warm is each of the following?", profs,
+                     attr5, randomise=True, row_tags=[f"attr_warm_{tg}" for tg in attr_tags])]),
+        s.block("Attributes: competence", [
+            s.timing("t_attr_comp"),
+            s.matrix("attr_comp", "In your view, how competent is each of the following?",
+                     profs, attr5, randomise=True,
+                     row_tags=[f"attr_comp_{tg}" for tg in attr_tags])]),
+        s.block("Attributes: need for personalisation", [
+            s.timing("t_attr_pers"),
+            s.matrix("attr_pers", "In your view, how much does each of the following need to "
+                     "tailor what they do to each individual person?", profs, attr5,
+                     randomise=True, row_tags=[f"attr_pers_{tg}" for tg in attr_tags])]),
     ]
 
     b_end = s.block("Open questions", [
@@ -653,7 +671,7 @@ def build():
         # stays once in the flow. attr_first is "1" if the attributes came first, else empty.
         randomiser([
             group("Attributes", [
-                randomiser([blk(b) for b in attr_blocks]), setter(attr_done="1"),
+                randomiser([blk(b) for b in attr_blocks if b]), setter(attr_done="1"),
             ]),
             group("Core", [
                 setter(attr_first="${e://Field/attr_done}"),

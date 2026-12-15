@@ -55,8 +55,8 @@ res$moderators <- bind_rows(lapply(mods, function(m) {
 })) |> mutate(p_holm = p.adjust(p, "holm"))
 
 # ---- 5. Profession attributes: H4 again, and fact vs taste ----
-# Objectivity is the fact-vs-taste test, tested alone. Any further attribute would be
-# Holm-corrected; v4 asks none (see ATTRIBUTES in models.R).
+# Objectivity is the fact-vs-taste test, tested alone. Warmth, competence and need for
+# personalisation are exploratory, Holm-corrected among themselves (ATTRIBUTES in models.R).
 res$attributes <- h4_and_exploratory_attributes(r)
 res$fact_taste <- res$attributes |> filter(attribute == "objectivity")
 

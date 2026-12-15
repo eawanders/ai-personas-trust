@@ -278,17 +278,20 @@ fit_choice <- function(ratings, choices) {
 }
 
 # ---- 5. H4 and the profession attributes (decision #2, new H4) --------------------
-# Each participant rates the 20 professions on two attributes, self-interest and
-# objectivity (1-5, "In your view, how much..."; build_qsf.py). ATTRIBUTES maps the
+# Each participant rates the 20 professions on five attributes: self-interest, warmth,
+# competence, objectivity and need for personalisation (1-5, "In your view, how...";
+# build_qsf.py). ATTRIBUTES maps the
 # short code to the construct.
 # Within-person predictor: the participant's rating minus their own mean over the 20
 # professions. human x profession fixed effects stay in the model, so the H4 coefficient
 # comes from person-by-profession variation (people who see bankers as more
 # self-interested than other people do), not from the profession-level link between
 # self-interest and trust, which H2 and the floor would confound.
-# The v4 survey asks self-interest and objectivity only (warmth, competence and need for
-# personalisation were cut), so a real export has no other attribute columns.
-ATTRIBUTES <- c(si = "self-interest", obj = "objectivity")
+# All five are asked in v4 for now (decision of 15 Dec 2026: the length cuts are to be
+# settled with Mohsen and Cameron). Self-interest is H4; objectivity is the fact-vs-taste
+# test; the other three are exploratory, Holm-corrected among themselves.
+ATTRIBUTES <- c(si = "self-interest", warm = "warmth", comp = "competence",
+                obj = "objectivity", pers = "need for personalisation")
 
 # Centring within person: adds attr_<code>_wc = the participant's rating minus their own
 # mean over the professions. The mean is taken over human rows only, so each

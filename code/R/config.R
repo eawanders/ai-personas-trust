@@ -108,9 +108,8 @@ SIM_DEFAULTS <- list(
   p_strawberry_slow = 0.02,      # page time far above the median (LLM-check placeholder)
   p_strawberry_wrong = 0.02,
   p_recaptcha_error = 0.01,      # Q_RecaptchaStatus not "complete"; Qualtrics sets score 1
-  # Profession attributes (new H4). The simulator draws five latent attributes; the v4
-  # survey asks, and to_qualtrics() exports, only si (self-interest) and obj
-  # (objectivity). warm and comp still shift the simulated trust ratings.
+  # Profession attributes (new H4). The simulator draws five latent attributes and
+  # to_qualtrics() exports all five, as the v4 survey asks them.
   # Each attribute rating is a latent normal cut into 1-5:
   #   latent = attr_mu[profession] + person level + person x profession deviation.
   # attr_mu = attr_load x (standardised human trust of the profession) + profession noise.
