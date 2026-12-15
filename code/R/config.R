@@ -1,5 +1,9 @@
-# Shared settings: the professions, the simulation scenarios and the output paths.
-# Every script sources this file first.
+# Shared settings: the professions, the response scales, the simulation assumptions and
+# the output paths. Every script sources this file first; it reads and writes nothing.
+#
+# Used by: every script in code/ and code/power/. The analysis (02-05) needs only
+# PROFESSIONS, TRUST_LEVELS and PATHS; everything under "Simulation parameters" feeds the
+# fake data (01 and the power scripts) and has no effect on real data.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -14,12 +18,13 @@ PATHS <- list(
   power = "code/_synthetic/power"
 )
 
-# ---- Professions ------------------------------------------------------------
+# ---- 1. Professions ------------------------------------------------------------
 # All 28 groups in the Ipsos Veracity Index 2025 (% of 1,022 GB adults 16+ who would
 # generally trust them to tell the truth; telephone, 5-11 Nov 2025; Ipsos charts PDF p. 2),
 # plus musicians, which Ipsos does not ask about.
-# in_v3: in the v3 survey (build_qsf.py SOURCES). type: the RQ1 label from design v3.
-# type is kept for reference only; fact vs taste now uses the objectivity attribute.
+# in_v3: in the v3 survey (12 professions plus the baseline pair). type: the RQ1 label
+# from design v3. type is kept for reference only; fact vs taste now uses the
+# objectivity attribute.
 # The "ordinary" row is the generic baseline pair, not a profession.
 PROFESSIONS <- tribble(
   ~tag,             ~human,                                     ~ipsos, ~type,      ~in_v3,
@@ -61,10 +66,11 @@ ASSUMED_IPSOS <- c(musician = 73)
 # The v3 set: 12 professions plus the baseline pair.
 V3_TAGS <- PROFESSIONS$tag[PROFESSIONS$in_v3]
 
-# Profession sets for the power grid. Each larger set keeps the v3 set and adds Ipsos
-# groups. The added groups fill the low-trust band first, where an AI boost ("flip")
-# would appear, then the middle and the top. These sets are a first proposal for the
-# interview, not a decision.
+# profession_set(k): the k professions to simulate (the baseline pair is not included).
+# Each set keeps the v3 set and adds Ipsos groups. The added groups fill the low-trust
+# band first, where an AI boost ("flip") would appear, then the middle and the top.
+# profession_set(20) gives the same 20 professions as the v4 survey (build_qsf.py
+# SOURCES), so K = 20 is the decided set; the other sizes were for the earlier K x N grid.
 ADD_ORDER <- c("estateagent", "adexec", "businessleader", "minister",   # low band
                "engineer", "judge", "police", "landlord",               # spread
                "councillor", "professor", "pollster", "charityceo")     # fill
@@ -74,14 +80,15 @@ profession_set <- function(k) {
   c(base, head(ADD_ORDER, k - length(base)))
 }
 
-# ---- Response scales --------------------------------------------------------
-# The v3 Qualtrics build (build_qsf.py) uses a 5-point trust scale:
+# ---- 2. Response scales --------------------------------------------------------
+# The Qualtrics build (build_qsf.py) uses a 5-point trust scale:
 # 1 Not at all, 2 A little, 3 A moderate amount, 4 A lot, 5 Completely.
-# NOTE: the AsPredicted draft says 1-7. The two must agree before launch (interview item).
+# NOTE: the AsPredicted draft says 1-7. Decision of 14 Dec 2026: keep 5 points and fix
+# the draft (code/README.md, "Known limits").
 TRUST_LEVELS <- 5
 HELP_LEVELS <- 7   # Harm a great deal ... Help a great deal
 
-# ---- Simulation parameters ----------------------------------------------------
+# ---- 3. Simulation parameters (fake data only) -----------------------------------
 # Ratings come from a latent normal score cut into categories.
 #   latent = mu_profession + human/AI gap + participant effects + residual
 # mu_profession is set so that P(rating >= 3 "A moderate amount") equals the Ipsos share
@@ -101,7 +108,10 @@ SIM_DEFAULTS <- list(
   p_strawberry_slow = 0.02,      # page time far above the median (LLM-check placeholder)
   p_strawberry_wrong = 0.02,
   p_recaptcha_error = 0.01,      # Q_RecaptchaStatus not "complete"; Qualtrics sets score 1
-  # Profession attributes (new H4). Each attribute rating is a latent normal cut into 1-5:
+  # Profession attributes (new H4). The simulator draws five latent attributes; the v4
+  # survey asks, and to_qualtrics() exports, only si (self-interest) and obj
+  # (objectivity). warm and comp still shift the simulated trust ratings.
+  # Each attribute rating is a latent normal cut into 1-5:
   #   latent = attr_mu[profession] + person level + person x profession deviation.
   # attr_mu = attr_load x (standardised human trust of the profession) + profession noise.
   # Self-interest falls with trust; warmth, competence and objectivity rise with it;
@@ -120,6 +130,7 @@ SIM_DEFAULTS <- list(
   priming = 0.0                  # shift in all trust ratings when attributes come first
 )
 
+# ---- 4. Scenarios: the assumed human-AI gaps ---------------------------------------
 # Gap scenarios on the latent scale (in latent SD units, total latent SD about 1).
 # gap_j = g0 + g1 * (centred human latent mean of profession j).
 # g1 > 0 means the penalty grows with human trust (H2 slope < 1); with g0 small the
@@ -137,6 +148,8 @@ SCENARIOS <- list(
 # of a participant's self-interest deviation ("small"). The compression scenario keeps
 # h4 = 0. Set with set_scenario(name, list(h4 = ...)).
 
+# The parameter list for one scenario: SIM_DEFAULTS, then the scenario's values, then
+# any overrides, e.g. set_scenario("small", list(h4 = 0)).
 set_scenario <- function(name, overrides = list()) {
   modifyList(modifyList(SIM_DEFAULTS, SCENARIOS[[name]]), overrides)
 }

@@ -1,5 +1,11 @@
 # Size and power of the H2 tests: ordinal (primary) and linear (secondary), K = 20.
-#   Rscript code/power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link]
+# Size: how often a test rejects when there is no H2 effect (scenarios null and
+# constant); it should be about 5% at alpha .05. Power: how often it rejects when there
+# is one (e.g. compression, small). Sits beside the pipeline; nothing reads its output.
+# Reads nothing. Simulates with simulate_long() and fits fit_h2_ordinal() and
+# h2_linear() from code/R/models.R, so it tests the exact code 03_confirmatory.R runs.
+#
+#   Rscript code/power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link] [seed offset]
 # e.g. Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit
 # Writes one row per simulation to code/_synthetic/power/h2_check_<...>.csv, with the
 # clmm fit time. Run with OPENBLAS_NUM_THREADS=1 so the forked fits do not compete.
@@ -17,6 +23,7 @@ seed_offset <- if (length(args) >= 6) as.integer(args[6]) else 0L
 K <- 20L
 dir.create(PATHS$power, recursive = TRUE, showWarnings = FALSE)
 
+# ---- 1. One simulated dataset: fit both H2 tests, keep the estimates ----
 one <- function(scenario, i) {
   prm <- set_scenario(scenario)
   sim <- simulate_long(profession_set(K), n, prm, include_baseline = FALSE,
@@ -35,6 +42,7 @@ one <- function(scenario, i) {
          lin_est = lin$estimate, lin_se = lin$se, lin_p = lin$p)
 }
 
+# ---- 2. Run every scenario x simulation in parallel, write one row per simulation ----
 jobs <- expand_grid(scenario = scenarios, i = seq_len(nsim))
 t0 <- Sys.time()
 res <- bind_rows(mclapply(seq_len(nrow(jobs)), function(j)
@@ -47,6 +55,8 @@ out <- file.path(PATHS$power, sprintf("h2_check_%s_N%d_%s_nsim%d_seed%d.csv",
                                       seed_offset))
 write_csv(res, out)
 
+# ---- 3. Rejection rates per scenario, with 95% Wilson intervals ----
+# ord_t18_reject_2sided applies the proposed t (K - 2 df) p-value to the same fits.
 wilson <- function(x, m) {   # 95% Wilson interval for a proportion
   p <- x / m; z <- 1.96
   c <- (p + z^2 / (2 * m)) / (1 + z^2 / m)

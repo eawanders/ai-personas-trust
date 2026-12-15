@@ -1,5 +1,12 @@
-# Figures from the cleaned data. On synthetic data they go to code/_synthetic/figures and
-# carry "SYNTHETIC" in the title, so they cannot be mistaken for results.
+# Step 5 of 5: figures from the cleaned data. Descriptive only; the tests are in 03 and 04.
+# On synthetic data they go to code/_synthetic/figures and carry "SYNTHETIC" in the title,
+# so they cannot be mistaken for results.
+#
+# Reads:  <stem>_clean.rds from 02_clean.R. The path decides the output folder: a path
+#         that contains "_synthetic" counts as synthetic data.
+# Writes: three PNG files, <stem>_gap_by_profession.png, <stem>_h2_comparison.png and
+#         <stem>_h2_gap_by_trust.png, to code/_synthetic/figures/ or output/figures/.
+#
 #   Rscript code/05_figures.R <path to *_clean.rds>
 source("code/R/config.R"); source("code/R/models.R")
 suppressPackageStartupMessages(library(ggplot2))
@@ -13,7 +20,7 @@ stem <- sub("_clean\\.rds$", "", basename(path))
 r <- readRDS(path)$ratings
 ipsos <- PROFESSIONS |> select(profession = tag, ipsos, human)
 
-# 1. Gap per profession, ordered by Ipsos trust
+# ---- 1. Gap per profession, ordered by Ipsos trust ----
 g <- per_profession_tests(r) |> left_join(ipsos, by = "profession") |>
   mutate(label = reorder(human, ifelse(is.na(ipsos), 73, ipsos)))
 p1 <- ggplot(g, aes(gap, label)) +
@@ -25,7 +32,7 @@ p1 <- ggplot(g, aes(gap, label)) +
   theme_minimal(base_size = 11)
 ggsave(file.path(out_dir, paste0(stem, "_gap_by_profession.png")), p1, width = 7, height = 5, dpi = 200)
 
-# 2. H2: AI-persona means against human means, with the line of full transfer
+# ---- 2. H2: AI-persona means against human means, with the line of full transfer ----
 m <- profession_means(r) |> left_join(ipsos, by = "profession")
 p2 <- ggplot(m, aes(human_mean, ai_mean)) +
   geom_abline(slope = 1, intercept = 0, linetype = 2) +
@@ -38,8 +45,9 @@ p2 <- ggplot(m, aes(human_mean, ai_mean)) +
   coord_equal() + theme_minimal(base_size = 11)
 ggsave(file.path(out_dir, paste0(stem, "_h2_comparison.png")), p2, width = 6.5, height = 6.5, dpi = 200)
 
-# 3. H2 as decided (14 Dec): the gap against the profession's human trust. Black and grey
-# only, shape for sign, so it reads without colour (the user is red-green colour blind).
+# ---- 3. H2 as decided (14 Dec): the gap against the profession's human trust ----
+# Black and grey only, shape for sign, so it reads without colour (red-green colour
+# blindness).
 p3 <- ggplot(m, aes(human_mean, gap)) +
   geom_hline(yintercept = 0, linetype = 2) +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black", linewidth = 0.5) +

@@ -1,6 +1,17 @@
 """Build the AI Personas Trust Pilot as a Qualtrics survey file (.qsf).
 
-The wording and flow follow the v3 research design memo (kept with the paper). Run:
+Where it sits: this writes the survey that produces the data. Each question's export
+tag (e.g. H_trust_nurse, attr_si_judge, attn_1) becomes a column of the Qualtrics CSV
+export, which code/R/clean.R reads. code/R/simulate.R writes fake data with the same
+column names.
+
+Reads: survey/materials/participant_information_sheet.html and debrief.html, and the
+QUALTRICS_OWNER_ID environment variable. Writes: the .qsf file next to this script.
+Standard library only.
+
+The wording and flow follow the v3 research design memo (kept with the paper, not in
+this repository), with the v4 changes of 14 Dec 2026 (20 professions, the attribute
+grids, the LLM check, both attention checks before treatment). Run:
 
     python3 build_qsf.py            # writes ai_personas_trust_pilot.qsf
 
@@ -9,7 +20,7 @@ then import it in Qualtrics (Create project > Survey > From a file).
     python3 build_qsf.py --free     # writes ai_personas_trust_pilot_free.qsf
 
 builds a preview that fits a free Qualtrics account (at most 30 questions, plain-text
-wording, no page timers, no consent branch or Prolific redirect): the CRT is one form question, the comprehension check has no
+wording, no page timers, no LLM check, no consent branch or Prolific redirect): the CRT is one form question, the comprehension check has no
 retry, left-right and political attention share a grid, attention check 1 is a row in
 the AIAS-4 grid, the two open questions are one form question, and there is no demographics
 or domain-attitudes block. The full build is the version for the University licence.
@@ -21,6 +32,7 @@ import re
 import sys
 from pathlib import Path
 
+# ----- 1. Settings, professions and wording shared by several questions ------------
 FREE = "--free" in sys.argv
 
 # Qualtrics IDs are a prefix plus 15 alphanumerics; import reassigns them
@@ -98,7 +110,11 @@ INCOME = ["Under £5,000 per year", "£5,000 to £9,999 per year", "£10,000 to 
           "Prefer not to answer"]
 
 
+# ----- 2. A small builder for Qualtrics question, block and flow elements -------
 class Survey:
+    """Collects questions and blocks in the shape the .qsf format expects. Question IDs
+    (QID1, QID2...) and flow IDs (FL_2, FL_3...) are numbered in creation order."""
+
     def __init__(self):
         self.questions = []   # SQ survey elements
         self.blocks = []      # (block id, description, [element dicts])
@@ -136,6 +152,7 @@ class Survey:
         return choices, list(range(1, len(labels) + 1))
 
     def text(self, tag, html, display_logic=None):
+        """A text-only item (no answer), e.g. the debrief."""
         extra = {"ChoiceOrder": [], "Choices": {}}
         if display_logic:
             extra["DisplayLogic"] = display_logic
@@ -143,6 +160,9 @@ class Survey:
 
     def mc(self, tag, text, labels, horizontal=False, force=False, exclusive=None,
            multi=False, display_logic=None, text_entry=None):
+        """Multiple choice. Answers export as 1..n in the order of `labels`.
+        exclusive / text_entry: 1-based positions of choices that clear the others or
+        open a text box."""
         choices, order = self._choices(labels)
         for i in exclusive or []:
             choices[str(i)]["ExclusiveAnswer"] = True
@@ -159,6 +179,8 @@ class Survey:
         return qid
 
     def matrix(self, tag, text, rows, cols, randomise=False, row_tags=None):
+        """A grid: one row per item, one answer scale. row_tags name each row's export
+        column (e.g. H_trust_nurse); answers export as 1..n in the order of `cols`."""
         choices, corder = self._choices(rows)
         answers, aorder = self._choices(cols)
         extra = {
@@ -177,6 +199,7 @@ class Survey:
         return self._q(tag, text, "Matrix", "Likert", "SingleAnswer", **extra)
 
     def essay(self, tag, text, single_line=False):
+        """A free-text answer box."""
         return self._q(tag, text, "TE", "SL" if single_line else "ESTB",
                        ChoiceOrder=[], Choices={})
 
@@ -188,6 +211,8 @@ class Survey:
                        ChoiceDataExportTags={str(i): t for i, (t, _) in enumerate(fields, 1)})
 
     def timing(self, tag, display_logic=None):
+        """A hidden page timer (first click, last click, page submit, click count).
+        The free build has none."""
         if FREE:
             return None
         extra = {"Choices": {"1": {"Display": "First Click"}, "2": {"Display": "Last Click"},
@@ -212,6 +237,7 @@ class Survey:
         return f"FL_{self.flow_n}"
 
 
+# ----- 3. Helpers: ethics documents, plain text, display and branch logic --------
 def ethics_doc(name, stop=None):
     """Body of an ethics document (materials/<name>, copied from the ethics application), so the survey shows exactly the text
     submitted with the ethics application. Headings become bold paragraphs; the version line
@@ -262,6 +288,7 @@ def selected(qid, choice, operator="Selected"):
 
 
 def field_expr(field, value, operator="EqualTo"):
+    """One condition on an embedded data field, e.g. def_shown != 1."""
     return {
         "LogicType": "EmbeddedField", "LeftOperand": field, "Operator": operator,
         "RightOperand": value, "_HiddenExpression": False, "Type": "Expression",
@@ -277,7 +304,9 @@ def definition_not_shown(also=None):
     return {"0": group, "Type": "BooleanExpression", "inPage": False}
 
 
+# ----- 4. The survey, in the order participants meet it, then the flow ----------
 def build():
+    """Build every question and block, the randomised flow, and write the .qsf."""
     s = Survey()
     tags = [t for t, *_ in SOURCES]
     humans = [h for _, h, _, _ in SOURCES]
@@ -513,7 +542,8 @@ def build():
 
     # ----- profession attributes: self-interest and objectivity (v4) ------------
     # The 20 human professions only (no AI personas, no baseline). Item wording agreed
-    # 14 Dec (design/attribute_item_wording.md, options 1c and 4a, own-view stem);
+    # 14 Dec (design/attribute_item_wording.md, not in this repository; options 1c and
+    # 4a, own-view stem);
     # 5 points, ends labelled as Fiske et al. (2002). Rows export as attr_si_<tag> and
     # attr_obj_<tag>, which code/R/clean.R reads.
     attr_tags = [tg for tg in tags if tg != "ordinary"]

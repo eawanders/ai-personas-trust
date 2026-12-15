@@ -1,4 +1,8 @@
-# Final power run at K = 20 (decisions of 14 Dec 2026).
+# Final power run at K = 20 (decisions of 14 Dec 2026). Power: the share of simulated
+# studies in which each pre-registered test finds the assumed effect. Sits beside the
+# pipeline; nothing reads its output. Reads nothing. Writes, to code/_synthetic/power/,
+# final_K20_<scenario>_nsim<nsim>_ord<nsim_ordinal>_N<Ns>_sims.csv (one row per
+# simulation) and ..._summary.csv (power per N), and prints the summary.
 #   Rscript code/power/power_grid.R [nsim] [nsim_ordinal] [cores] [Ns, comma-separated] [scenario]
 # e.g. OPENBLAS_NUM_THREADS=1 Rscript code/power/power_grid.R 300 100 9 600,1000,1500 small
 # Each simulation draws new profession gaps, attributes and a new sample, then fits
@@ -10,6 +14,8 @@
 #       linear secondary on all.
 # lme4 fits use a normal approximation for p (df are in the thousands).
 # The earlier K x N grid (v3, bootstrap H2) is in power_*_nsim100.csv.
+# TODO(check): those files are not in this repository (code/_synthetic/ is gitignored);
+# say where they are kept.
 source("code/R/config.R"); source("code/R/simulate.R"); source("code/R/models.R")
 library(parallel)
 
@@ -22,6 +28,8 @@ scenario <- if (length(args) >= 5) args[5] else "small"
 K <- 20L
 dir.create(PATHS$power, recursive = TRUE, showWarnings = FALSE)
 
+# ---- 1. One simulated study: fit every test, record estimate and success ----
+# aias_z here is the standardised true AI attitude (no AIAS-4 items are simulated).
 one_sim <- function(n, i) {
   prm <- set_scenario(scenario)
   sim <- simulate_long(profession_set(K), n, prm, include_baseline = FALSE,
@@ -52,6 +60,7 @@ one_sim <- function(n, i) {
          n_sig_boost = sum(pp$p_holm < .05 & pp$gap < 0), n_true_boost = n_true_boost)
 }
 
+# ---- 2. Run all N x simulation jobs in parallel ----
 # ordinal jobs first, so the slow fits spread across the cores
 jobs <- expand_grid(n = Ns, i = seq_len(nsim)) |> arrange(i > nsim_ord, desc(n))
 t0 <- Sys.time()
@@ -63,6 +72,7 @@ cat(sprintf("%d of %d simulations ran in %.1f min\n", nrow(res), nrow(jobs),
 stem <- sprintf("final_K20_%s_nsim%d_ord%d_N%s", scenario, nsim, nsim_ord, paste(Ns, collapse = "-"))
 write_csv(res, file.path(PATHS$power, paste0(stem, "_sims.csv")))
 
+# ---- 3. Power per N: share of successes (Monte Carlo SE) [number of simulations] ----
 pw <- function(x) { x <- x[!is.na(x)]; p <- mean(x)
   sprintf("%.2f (%.2f) [%d]", p, sqrt(p * (1 - p) / length(x)), length(x)) }
 summary <- res |> group_by(scenario, k, n) |>
