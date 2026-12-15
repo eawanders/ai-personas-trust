@@ -172,7 +172,8 @@ attributes_long <- function(d) {
 choices_long <- function(d) {
   d |>
     select(pid = PROLIFIC_PID, starts_with("choice_")) |>
-    select(-any_of("choice_first")) |>
+    # choice_first and choice_done are flow flags (build_qsf.py), not professions
+    select(-any_of(c("choice_first", "choice_done"))) |>
     pivot_longer(-pid, names_to = "profession", names_prefix = "choice_",
                  values_to = "choice") |>
     mutate(chose_human = as.integer(as.numeric(choice) == 1)) |>

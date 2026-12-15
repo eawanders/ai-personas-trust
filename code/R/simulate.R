@@ -151,6 +151,8 @@ qualtrics_people <- function(people, prm) {
     human_first = ifelse(people$human_first == 1, "1", ""),
     choice_first = ifelse(people$choice_first == 1, "1", ""),
     attr_first = ifelse(people$attr_first == 1, "1", ""),
+    # flow flags the real survey sets once each section is done (build_qsf.py)
+    human_done = "1", choice_done = "1", attr_done = "1",
     !!!as_tibble(aias),
     ai_trust = clamp(3 + 0.8 * z + rnorm(n), 1, 5),
     ai_use = sample(1:5, n, TRUE),
