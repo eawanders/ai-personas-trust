@@ -198,10 +198,14 @@ class Survey:
             extra["Randomization"] = {"Advanced": None, "Type": "All", "TotalRandSubset": ""}
         return self._q(tag, text, "Matrix", "Likert", "SingleAnswer", **extra)
 
-    def essay(self, tag, text, single_line=False):
+    def essay(self, tag, text, single_line=False, force=False):
         """A free-text answer box."""
-        return self._q(tag, text, "TE", "SL" if single_line else "ESTB",
-                       ChoiceOrder=[], Choices={})
+        qid = self._q(tag, text, "TE", "SL" if single_line else "ESTB",
+                      ChoiceOrder=[], Choices={})
+        if force:
+            self.questions[-1]["Payload"]["Validation"]["Settings"].update(
+                {"ForceResponse": "ON", "ForceResponseType": "ON"})
+        return qid
 
     def form(self, tag, text, fields):
         """One text-entry question with a labelled box per (export tag, label)."""
@@ -341,7 +345,7 @@ def build():
         s.timing("strawberry_t"),
         s.essay("strawberry", "<p>[PLACEHOLDER: ASCII-art strawberry item from Cameron/Tom]</p>"
                 "<p>What does the picture above show? Please answer in one word.</p>",
-                single_line=True),
+                single_line=True, force=True),   # an answer is required (exclusion item)
     ])
 
     # ----- covariates (each block shown in random order) --------------------
@@ -459,30 +463,27 @@ def build():
                       "place are you in?"),
             ("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left?"),
             ("crt_3", "Emily's father has three daughters. The first two are named April and May. "
-                      "What is the third daughter's name?"),
-            ("crt_4", "How many cubic feet of dirt are there in a hole that is 3' deep x 3' wide "
-                      "x 3' long?")])] if FREE else []),
+                      "What is the third daughter's name?")])] if FREE else []),
         *([] if FREE else [s.essay("crt_1", "If you're running a race and you pass the person in second place, what "
                 "place are you in?", single_line=True),
         s.essay("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left?",
                 single_line=True),
         s.essay("crt_3", "Emily's father has three daughters. The first two are named April and "
-                "May. What is the third daughter's name?", single_line=True),
-        s.essay("crt_4", "How many cubic feet of dirt are there in a hole that is 3' deep x 3' wide "
-                "x 3' long?", single_line=True)]),
-        s.mc("crt_seen", "Have you seen any of the last four questions before?",
+                "May. What is the third daughter's name?", single_line=True)]),
+        s.mc("crt_seen", "Have you seen any of the last three questions before?",
              ["Yes", "No", "Not sure"]),
     ])
 
     # Both attention checks come before any rating or choice question (pre-treatment).
+    # Both require an answer, so "failed" never means "skipped".
     # The free build keeps only attn_2, as before, under its 30-question cap.
     b_attn = s.block("Attention checks", [
         *([] if FREE else [
             s.mc("attn_1", "To show you are reading carefully, please select 'Strongly disagree' "
-                 "for this statement.", AGREE_4, horizontal=True),
+                 "for this statement.", AGREE_4, horizontal=True, force=True),
             "|"]),
         s.mc("attn_2", "I travel to work by swimming across the Atlantic Ocean every day.",
-             AGREE_4, horizontal=True),
+             AGREE_4, horizontal=True, force=True),
     ])
 
     # ----- AI persona definition and comprehension check ---------------------
@@ -521,7 +522,9 @@ def build():
                  row_tags=[f"choice_{tg}" for tg in tags]),
     ])
 
-    # ----- rating grids: three per block, identical except for the source ------
+    # ----- rating grids: trust, Ipsos and help/harm for human sources; trust and
+    # help/harm for AI personas. The Ipsos item is asked for human sources only
+    # (pre-registration section 8; decision of 15 Dec 2026). ------
     grids = {}
     for side, rows, pre in (("H", humans, ""), ("A", ais, REMINDER)):
         grids[(side, "T")] = s.block(f"{side}: trust", [
@@ -529,11 +532,12 @@ def build():
             s.matrix(f"{side}_trust", pre + "How much do you trust each of the following to tell "
                      "the truth?", rows, trust5, randomise=True,
                      row_tags=[f"{side}_trust_{tg}" for tg in tags])])
-        grids[(side, "I")] = s.block(f"{side}: Ipsos", [
-            s.timing(f"t_{side}_ipsos"),
-            s.matrix(f"{side}_ipsos", pre + "For each of the following, would you generally trust "
-                     "them to tell the truth, or not?", rows, ipsos, randomise=True,
-                     row_tags=[f"{side}_ipsos_{tg}" for tg in tags])])
+        if side == "H":
+          grids[(side, "I")] = s.block(f"{side}: Ipsos", [
+              s.timing(f"t_{side}_ipsos"),
+              s.matrix(f"{side}_ipsos", pre + "For each of the following, would you generally "
+                       "trust them to tell the truth, or not?", rows, ipsos, randomise=True,
+                       row_tags=[f"{side}_ipsos_{tg}" for tg in tags])])
         grids[(side, "S")] = s.block(f"{side}: help or harm", [
             s.timing(f"t_{side}_help"),
             s.matrix(f"{side}_help", pre + "How much do you think each of the following would "
@@ -648,7 +652,7 @@ def build():
                 "EvenPresentation": False, "Flow": flow}
 
     def grid_order(side):
-        return randomiser([blk(grids[(side, g)]) for g in "TIS"])
+        return randomiser([blk(grids[(side, g)]) for g in ("TIS" if side == "H" else "TS")])
 
     flow = [
         {"Type": "EmbeddedData", "FlowID": s.fid(), "EmbeddedData": [

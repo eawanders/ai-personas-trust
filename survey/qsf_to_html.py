@@ -27,7 +27,7 @@ proximity to the professions; domain attitudes; dispositions.</li>
 qualities (self-interest, warmth, competence, objectivity, need for personalisation), one
 grid per quality, grids and rows in random order.</li>
 <li>In random order: (a) the choice block, and (b) the two rating blocks, themselves in random
-order (human sources and AI personas; three grids each, in random order, rows in random
+order (human sources and AI personas; three grids for human sources, two for AI personas, in random order, rows in random
 order). The description of AI personas and the understanding check appear once, immediately
 before the first questions about AI personas.</li>
 <li>Two optional open questions.</li>

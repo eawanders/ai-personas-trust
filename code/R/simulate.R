@@ -132,8 +132,8 @@ qualtrics_people <- function(people, prm) {
   attn_ok <- runif(n) > prm$p_attn_fail
   crt_right <- c("second", "8", "Emily", "0")
   crt_wrong <- c("first", "7", "June", "27")
-  crt <- sapply(1:4, function(k) ifelse(runif(n) < 0.55, crt_right[k], crt_wrong[k]))
-  colnames(crt) <- paste0("crt_", 1:4)
+  crt <- sapply(1:3, function(k) ifelse(runif(n) < 0.55, crt_right[k], crt_wrong[k]))
+  colnames(crt) <- paste0("crt_", 1:3)   # the survey asks three CRT questions
   # strawberry: LLM-check placeholder (TODO: item wording from Cameron/Tom). Page-submit
   # time in seconds; a few responses are very slow or answer wrongly.
   straw_time <- round(rlnorm(n, log(12), 0.4), 1)
@@ -191,6 +191,7 @@ to_qualtrics <- function(sim, prm, proximity_tags) {
            ipsos = ifelse(ipsos_yes == 1, 1L, ifelse(runif(n()) < 0.08, 3L, 2L))) |>
     select(pid, profession, side, trust, ipsos, help) |>
     pivot_longer(c(trust, ipsos, help), names_to = "item") |>
+    filter(!(side == "A" & item == "ipsos")) |>   # Ipsos item: human sources only
     mutate(col = paste(side, item, profession, sep = "_")) |>
     select(pid, col, value) |>
     pivot_wider(names_from = col, values_from = value)

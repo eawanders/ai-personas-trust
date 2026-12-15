@@ -48,4 +48,5 @@ jobs:
           Rscript code/01_simulate_data.R small 20 200 1
           Rscript code/02_clean.R code/_synthetic/small_K20_N200_seed1_qualtrics.csv
           Rscript code/03_confirmatory.R code/_synthetic/small_K20_N200_seed1_clean.rds
+          Rscript code/04_secondary_exploratory.R code/_synthetic/small_K20_N200_seed1_clean.rds
           Rscript code/05_figures.R code/_synthetic/small_K20_N200_seed1_clean.rds

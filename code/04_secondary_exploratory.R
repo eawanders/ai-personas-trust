@@ -18,6 +18,8 @@ res <- list()
 # effects), and with standard errors clustered by profession?
 res$h1_crossed <- coef_row(fit_h1_crossed(r), "human")
 res$h1_cluster_robust <- h1_cluster_robust(r)
+# The H1 model on every response received, with no exclusion applied (pre-registered).
+res$h1_no_exclusions <- h1_result(fit_h1(d$ratings_no_exclusions))
 
 # ---- 2. Other outcomes (Cameron 15): help/harm and the human-or-AI choice ----
 # help_h1: the H1 model on the 7-point help/harm item. choice: does a participant's own
@@ -53,6 +55,10 @@ res$moderators <- bind_rows(lapply(mods, function(m) {
   v <- paste0(m, "_z")
   moderator_result(fit_moderator(r_z, v), v)
 })) |> mutate(p_holm = p.adjust(p, "holm"))
+# Proximity: is the gap different for a profession the participant, or their close
+# family, works in? Tested on its own.
+res$proximity <- coef_row(fit_proximity(r), "human:close") |>
+  mutate(n_close_pairs = sum(r$close %in% 1 & r$human == 1 & r$profession != "ordinary"))
 
 # ---- 5. Profession attributes: H4 again, and fact vs taste ----
 # Objectivity is the fact-vs-taste test, tested alone. Warmth, competence and need for

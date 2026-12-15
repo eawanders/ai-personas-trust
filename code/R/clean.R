@@ -9,8 +9,7 @@
 # step, so the order decides which rule a response is charged to. It also changes one
 # cutoff: the strawberry time limit is a multiple of the median time of the people still
 # in the sample.
-# TODO(check): the code does not record why the rules come in this order; cite the
-# pre-registration section once it is submitted.
+# The order and the median rule are stated in the pre-registration (exclusions section).
 
 EXCLUSIONS <- list(
   recaptcha = 0.5,         # drop Q_RecaptchaStatus == "complete" & Q_RecaptchaScore < this.
@@ -110,8 +109,8 @@ z <- function(x) as.numeric(scale(x))
 # covariates on their analysis scales. aias_z is the H3 moderator.
 participant_table <- function(d) {
   num <- function(x) as.numeric(x)
-  crt_right <- list(c("second", "2nd", "2"), c("8", "eight"), c("emily"), c("0", "none", "zero"))
-  crt <- sapply(1:4, function(k)
+  crt_right <- list(c("second", "2nd", "2"), c("8", "eight"), c("emily"))
+  crt <- sapply(1:3, function(k)
     tolower(trimws(d[[paste0("crt_", k)]])) %in% crt_right[[k]])
   tibble(
     pid = d$PROLIFIC_PID,
@@ -130,7 +129,7 @@ participant_table <- function(d) {
       x <- num(d[[v]]); c(2, 1, NA, -1, -2)[x] })),
     tax_spend = zero_ten(d$tax_spend),
     cmq = rowMeans(sapply(paste0("cmq_", 1:5), function(v) num(d[[v]]))),
-    crt = rowSums(crt[, 1:3, drop = FALSE]),   # pre-reg: three CRT items
+    crt = rowSums(crt),                        # pre-reg: three CRT items
     proximity = d$proximity
   ) |>
     mutate(aias_z = z(aias))   # standardised on the analysed sample (pre-reg)
@@ -153,7 +152,23 @@ ratings_long <- function(d, people) {
     select(pid, profession, human, trust, help, ipsos_yes, ipsos_dk = ipsos) |>
     mutate(ipsos_dk = as.integer(ipsos_dk == 3)) |>
     left_join(attributes_long(d), by = c("pid", "profession")) |>
-    left_join(people, by = "pid")
+    left_join(proximity_long(d), by = c("pid", "profession")) |>
+    left_join(people, by = "pid") |>
+    # close = 1 if the participant ticked this profession in the proximity question,
+    # 0 if they answered it without ticking this one, NA if they skipped the question
+    mutate(close = ifelse(is.na(proximity), NA_integer_, coalesce(close, 0L)))
+}
+
+# One row per participant x profession they ticked in the proximity question (they, or
+# someone in their close family, works or worked in it). Positions map to PROXIMITY_TAGS;
+# the last position, "None of these", maps to no profession.
+proximity_long <- function(d) {
+  d |> select(pid = PROLIFIC_PID, proximity) |>
+    filter(!is.na(proximity)) |>
+    separate_rows(proximity, sep = ",") |>
+    mutate(profession = PROXIMITY_TAGS[as.integer(proximity)], close = 1L) |>
+    filter(!is.na(profession)) |>
+    select(pid, profession, close)
 }
 
 # One row per participant x profession, one column per attribute (attr_si, ...).
@@ -181,11 +196,22 @@ choices_long <- function(d) {
 }
 
 # ---- 5. Entry point ---------------------------------------------------------------
+# Every exclusion rule switched off: for the pre-registered robustness check that refits
+# the H1 model with no exclusions.
+NO_EXCLUSIONS <- list(recaptcha = NULL, duplicates = FALSE, attention = "none",
+                      strawberry = NULL, min_pairs = 0)
+
 # Read, exclude, reshape. Returns the list that 02_clean.R saves as *_clean.rds.
+# ratings_no_exclusions holds every response received, for the robustness check; repeat
+# Prolific IDs are made unique there so each response stays a separate participant.
 clean_qualtrics <- function(path, rules = EXCLUSIONS) {
-  ex <- apply_exclusions(read_qualtrics(path), rules)
+  raw <- read_qualtrics(path)
+  ex <- apply_exclusions(raw, rules)
   people <- participant_table(ex$data)
+  all <- apply_exclusions(raw, NO_EXCLUSIONS)$data |>
+    mutate(PROLIFIC_PID = make.unique(coalesce(PROLIFIC_PID, "missing")))
   list(ratings = ratings_long(ex$data, people),
        choices = choices_long(ex$data) |> left_join(people, by = "pid"),
-       people = people, exclusion_log = ex$log)
+       people = people, exclusion_log = ex$log,
+       ratings_no_exclusions = ratings_long(all, participant_table(all)))
 }

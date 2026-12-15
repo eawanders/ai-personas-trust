@@ -232,10 +232,6 @@
       {
        "Type": "Question",
        "QuestionID": "QID29"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID30"
       }
      ],
      "Options": {
@@ -250,14 +246,14 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID31"
+       "QuestionID": "QID30"
       },
       {
        "Type": "Page Break"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID32"
+       "QuestionID": "QID31"
       }
      ],
      "Options": {
@@ -272,18 +268,18 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID35"
+       "QuestionID": "QID34"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID33"
+       "QuestionID": "QID32"
       },
       {
        "Type": "Page Break"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID34"
+       "QuestionID": "QID33"
       }
      ],
      "Options": {
@@ -298,18 +294,18 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID38"
+       "QuestionID": "QID37"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID36"
+       "QuestionID": "QID35"
       },
       {
        "Type": "Page Break"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID37"
+       "QuestionID": "QID36"
       }
      ],
      "Options": {
@@ -324,11 +320,11 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID39"
+       "QuestionID": "QID38"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID40"
+       "QuestionID": "QID39"
       }
      ],
      "Options": {
@@ -343,11 +339,11 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID41"
+       "QuestionID": "QID40"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID42"
+       "QuestionID": "QID41"
       }
      ],
      "Options": {
@@ -362,11 +358,11 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID43"
+       "QuestionID": "QID42"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID44"
+       "QuestionID": "QID43"
       }
      ],
      "Options": {
@@ -381,11 +377,11 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID45"
+       "QuestionID": "QID44"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID46"
+       "QuestionID": "QID45"
       }
      ],
      "Options": {
@@ -400,11 +396,11 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID47"
+       "QuestionID": "QID46"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID48"
+       "QuestionID": "QID47"
       }
      ],
      "Options": {
@@ -414,16 +410,16 @@
     },
     "16": {
      "Type": "Standard",
-     "Description": "A: Ipsos",
+     "Description": "A: help or harm",
      "ID": "BL_17xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID49"
+       "QuestionID": "QID48"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID50"
+       "QuestionID": "QID49"
       }
      ],
      "Options": {
@@ -433,16 +429,16 @@
     },
     "17": {
      "Type": "Standard",
-     "Description": "A: help or harm",
+     "Description": "Attributes: self-interest",
      "ID": "BL_18xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID51"
+       "QuestionID": "QID50"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID52"
+       "QuestionID": "QID51"
       }
      ],
      "Options": {
@@ -452,16 +448,16 @@
     },
     "18": {
      "Type": "Standard",
-     "Description": "Attributes: self-interest",
+     "Description": "Attributes: objectivity",
      "ID": "BL_19xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID53"
+       "QuestionID": "QID52"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID54"
+       "QuestionID": "QID53"
       }
      ],
      "Options": {
@@ -471,16 +467,16 @@
     },
     "19": {
      "Type": "Standard",
-     "Description": "Attributes: objectivity",
+     "Description": "Attributes: warmth",
      "ID": "BL_20xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID55"
+       "QuestionID": "QID54"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID56"
+       "QuestionID": "QID55"
       }
      ],
      "Options": {
@@ -490,16 +486,16 @@
     },
     "20": {
      "Type": "Standard",
-     "Description": "Attributes: warmth",
+     "Description": "Attributes: competence",
      "ID": "BL_21xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID57"
+       "QuestionID": "QID56"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID58"
+       "QuestionID": "QID57"
       }
      ],
      "Options": {
@@ -509,16 +505,16 @@
     },
     "21": {
      "Type": "Standard",
-     "Description": "Attributes: competence",
+     "Description": "Attributes: need for personalisation",
      "ID": "BL_22xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID59"
+       "QuestionID": "QID58"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID60"
+       "QuestionID": "QID59"
       }
      ],
      "Options": {
@@ -528,9 +524,13 @@
     },
     "22": {
      "Type": "Standard",
-     "Description": "Attributes: need for personalisation",
+     "Description": "Open questions",
      "ID": "BL_23xxxxxxxxxxxxx",
      "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID60"
+      },
       {
        "Type": "Question",
        "QuestionID": "QID61"
@@ -547,7 +547,7 @@
     },
     "23": {
      "Type": "Standard",
-     "Description": "Open questions",
+     "Description": "Demographics",
      "ID": "BL_24xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -561,21 +561,13 @@
       {
        "Type": "Question",
        "QuestionID": "QID65"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "24": {
-     "Type": "Standard",
-     "Description": "Demographics",
-     "ID": "BL_25xxxxxxxxxxxxx",
-     "BlockElements": [
+      },
       {
        "Type": "Question",
        "QuestionID": "QID66"
+      },
+      {
+       "Type": "Page Break"
       },
       {
        "Type": "Question",
@@ -588,21 +580,6 @@
       {
        "Type": "Question",
        "QuestionID": "QID69"
-      },
-      {
-       "Type": "Page Break"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID70"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID71"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID72"
       }
      ],
      "Options": {
@@ -610,14 +587,14 @@
       "RandomizeQuestions": "false"
      }
     },
-    "25": {
+    "24": {
      "Type": "Standard",
      "Description": "Debrief",
-     "ID": "BL_26xxxxxxxxxxxxx",
+     "ID": "BL_25xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID73"
+       "QuestionID": "QID70"
       }
      ],
      "Options": {
@@ -765,7 +742,7 @@
      },
      {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_49",
+      "FlowID": "FL_48",
       "SubSet": 2,
       "EvenPresentation": false,
       "Flow": [
@@ -782,31 +759,31 @@
           "Flow": [
            {
             "Type": "Standard",
-            "ID": "BL_19xxxxxxxxxxxxx",
+            "ID": "BL_18xxxxxxxxxxxxx",
             "FlowID": "FL_15",
             "Autofill": []
            },
            {
             "Type": "Standard",
-            "ID": "BL_20xxxxxxxxxxxxx",
+            "ID": "BL_19xxxxxxxxxxxxx",
             "FlowID": "FL_16",
             "Autofill": []
            },
            {
             "Type": "Standard",
-            "ID": "BL_21xxxxxxxxxxxxx",
+            "ID": "BL_20xxxxxxxxxxxxx",
             "FlowID": "FL_17",
             "Autofill": []
            },
            {
             "Type": "Standard",
-            "ID": "BL_22xxxxxxxxxxxxx",
+            "ID": "BL_21xxxxxxxxxxxxx",
             "FlowID": "FL_18",
             "Autofill": []
            },
            {
             "Type": "Standard",
-            "ID": "BL_23xxxxxxxxxxxxx",
+            "ID": "BL_22xxxxxxxxxxxxx",
             "FlowID": "FL_19",
             "Autofill": []
            }
@@ -831,7 +808,7 @@
        },
        {
         "Type": "Group",
-        "FlowID": "FL_48",
+        "FlowID": "FL_47",
         "Description": "Core",
         "Flow": [
          {
@@ -851,7 +828,7 @@
          },
          {
           "Type": "BlockRandomizer",
-          "FlowID": "FL_46",
+          "FlowID": "FL_45",
           "SubSet": 2,
           "EvenPresentation": false,
           "Flow": [
@@ -906,7 +883,7 @@
            },
            {
             "Type": "Group",
-            "FlowID": "FL_45",
+            "FlowID": "FL_44",
             "Description": "Ratings",
             "Flow": [
              {
@@ -926,7 +903,7 @@
              },
              {
               "Type": "BlockRandomizer",
-              "FlowID": "FL_44",
+              "FlowID": "FL_43",
               "SubSet": 2,
               "EvenPresentation": false,
               "Flow": [
@@ -980,7 +957,7 @@
                },
                {
                 "Type": "Group",
-                "FlowID": "FL_43",
+                "FlowID": "FL_42",
                 "Description": "AI block",
                 "Flow": [
                  {
@@ -1021,8 +998,8 @@
                  },
                  {
                   "Type": "BlockRandomizer",
-                  "FlowID": "FL_42",
-                  "SubSet": 3,
+                  "FlowID": "FL_41",
+                  "SubSet": 2,
                   "EvenPresentation": false,
                   "Flow": [
                    {
@@ -1035,12 +1012,6 @@
                     "Type": "Standard",
                     "ID": "BL_17xxxxxxxxxxxxx",
                     "FlowID": "FL_40",
-                    "Autofill": []
-                   },
-                   {
-                    "Type": "Standard",
-                    "ID": "BL_18xxxxxxxxxxxxx",
-                    "FlowID": "FL_41",
                     "Autofill": []
                    }
                   ]
@@ -1055,8 +1026,8 @@
          },
          {
           "Type": "Standard",
-          "ID": "BL_24xxxxxxxxxxxxx",
-          "FlowID": "FL_47",
+          "ID": "BL_23xxxxxxxxxxxxx",
+          "FlowID": "FL_46",
           "Autofill": []
          }
         ]
@@ -1065,19 +1036,19 @@
      },
      {
       "Type": "Standard",
+      "ID": "BL_24xxxxxxxxxxxxx",
+      "FlowID": "FL_49",
+      "Autofill": []
+     },
+     {
+      "Type": "Standard",
       "ID": "BL_25xxxxxxxxxxxxx",
       "FlowID": "FL_50",
       "Autofill": []
      },
      {
-      "Type": "Standard",
-      "ID": "BL_26xxxxxxxxxxxxx",
-      "FlowID": "FL_51",
-      "Autofill": []
-     },
-     {
       "Type": "EndSurvey",
-      "FlowID": "FL_52",
+      "FlowID": "FL_51",
       "EndingType": "Advanced",
       "Options": {
        "Advanced": "true",
@@ -1087,7 +1058,7 @@
      }
     ],
     "Properties": {
-     "Count": 52
+     "Count": 51
     }
    }
   },
@@ -1216,8 +1187,9 @@
     "QuestionDescription": "strawberry",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
      }
     },
     "Language": [],
@@ -2787,37 +2759,10 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID29",
-   "SecondaryAttribute": "crt_4",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "How many cubic feet of dirt are there in a hole that is 3' deep x 3' wide x 3' long?",
-    "DataExportTag": "crt_4",
-    "QuestionType": "TE",
-    "Selector": "SL",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "crt_4",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID29",
-    "ChoiceOrder": [],
-    "Choices": {}
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID30",
    "SecondaryAttribute": "crt_seen",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "Have you seen any of the last four questions before?",
+    "QuestionText": "Have you seen any of the last three questions before?",
     "DataExportTag": "crt_seen",
     "QuestionType": "MC",
     "Selector": "SAVR",
@@ -2832,7 +2777,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID30",
+    "QuestionID": "QID29",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2855,7 +2800,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID31",
+   "PrimaryAttribute": "QID30",
    "SecondaryAttribute": "attn_1",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2869,8 +2814,56 @@
     "QuestionDescription": "attn_1",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID30",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Strongly disagree"
+     },
+     "2": {
+      "Display": "Disagree"
+     },
+     "3": {
+      "Display": "Agree"
+     },
+     "4": {
+      "Display": "Strongly agree"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID31",
+   "SecondaryAttribute": "attn_2",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "I travel to work by swimming across the Atlantic Ocean every day.",
+    "DataExportTag": "attn_2",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "attn_2",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
      }
     },
     "Language": [],
@@ -2902,52 +2895,6 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID32",
-   "SecondaryAttribute": "attn_2",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "I travel to work by swimming across the Atlantic Ocean every day.",
-    "DataExportTag": "attn_2",
-    "QuestionType": "MC",
-    "Selector": "SAHR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "attn_2",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID32",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "Strongly disagree"
-     },
-     "2": {
-      "Display": "Disagree"
-     },
-     "3": {
-      "Display": "Agree"
-     },
-     "4": {
-      "Display": "Strongly agree"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4
-    ]
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID33",
    "SecondaryAttribute": "cc_1_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2959,6 +2906,69 @@
      "QuestionDescriptionOption": "UseText"
     },
     "QuestionDescription": "cc_1_choice",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID32",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A real nurse"
+     },
+     "2": {
+      "Display": "A nurse who uses AI tools"
+     },
+     "3": {
+      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
+     },
+     "4": {
+      "Display": "A website run by the NHS"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "EmbeddedField",
+       "LeftOperand": "def_shown",
+       "Operator": "NotEqualTo",
+       "RightOperand": "1",
+       "_HiddenExpression": false,
+       "Type": "Expression",
+       "Description": "If def_shown NotEqualTo 1"
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID33",
+   "SecondaryAttribute": "cc_2_choice",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "<p>That is not quite right. Please read the description again.</p><p>In this study, an <strong>AI persona</strong> is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.</p><p>For example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.</p><p>You will not talk to any AI persona in this study. We are asking for your views about them.</p><p><strong>Which of the following best describes an AI persona of a nurse?</strong></p>",
+    "DataExportTag": "cc_2_choice",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "cc_2_choice",
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
@@ -3000,78 +3010,15 @@
        "Type": "Expression",
        "Description": "If def_shown NotEqualTo 1"
       },
-      "Type": "If"
-     },
-     "Type": "BooleanExpression",
-     "inPage": false
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID34",
-   "SecondaryAttribute": "cc_2_choice",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "<p>That is not quite right. Please read the description again.</p><p>In this study, an <strong>AI persona</strong> is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.</p><p>For example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.</p><p>You will not talk to any AI persona in this study. We are asking for your views about them.</p><p><strong>Which of the following best describes an AI persona of a nurse?</strong></p>",
-    "DataExportTag": "cc_2_choice",
-    "QuestionType": "MC",
-    "Selector": "SAVR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "cc_2_choice",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID34",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "A real nurse"
-     },
-     "2": {
-      "Display": "A nurse who uses AI tools"
-     },
-     "3": {
-      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
-     },
-     "4": {
-      "Display": "A website run by the NHS"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "DisplayLogic": {
-     "0": {
-      "0": {
-       "LogicType": "EmbeddedField",
-       "LeftOperand": "def_shown",
-       "Operator": "NotEqualTo",
-       "RightOperand": "1",
-       "_HiddenExpression": false,
-       "Type": "Expression",
-       "Description": "If def_shown NotEqualTo 1"
-      },
       "Type": "If",
       "1": {
        "LogicType": "Question",
-       "QuestionID": "QID33",
+       "QuestionID": "QID32",
        "QuestionIsInLoop": "no",
-       "ChoiceLocator": "q://QID33/SelectableChoice/3",
+       "ChoiceLocator": "q://QID32/SelectableChoice/3",
        "Operator": "NotSelected",
-       "QuestionIDFromLocator": "QID33",
-       "LeftOperand": "q://QID33/SelectableChoice/3",
+       "QuestionIDFromLocator": "QID32",
+       "LeftOperand": "q://QID32/SelectableChoice/3",
        "Type": "Expression",
        "Description": "",
        "Conjuction": "And"
@@ -3085,7 +3032,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID35",
+   "PrimaryAttribute": "QID34",
    "SecondaryAttribute": "t_def_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3104,7 +3051,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID35",
+    "QuestionID": "QID34",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3142,7 +3089,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID36",
+   "PrimaryAttribute": "QID35",
    "SecondaryAttribute": "cc_1_ai",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3154,6 +3101,69 @@
      "QuestionDescriptionOption": "UseText"
     },
     "QuestionDescription": "cc_1_ai",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID35",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A real nurse"
+     },
+     "2": {
+      "Display": "A nurse who uses AI tools"
+     },
+     "3": {
+      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
+     },
+     "4": {
+      "Display": "A website run by the NHS"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "EmbeddedField",
+       "LeftOperand": "def_shown",
+       "Operator": "NotEqualTo",
+       "RightOperand": "1",
+       "_HiddenExpression": false,
+       "Type": "Expression",
+       "Description": "If def_shown NotEqualTo 1"
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID36",
+   "SecondaryAttribute": "cc_2_ai",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "<p>That is not quite right. Please read the description again.</p><p>In this study, an <strong>AI persona</strong> is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.</p><p>For example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.</p><p>You will not talk to any AI persona in this study. We are asking for your views about them.</p><p><strong>Which of the following best describes an AI persona of a nurse?</strong></p>",
+    "DataExportTag": "cc_2_ai",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "cc_2_ai",
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
@@ -3195,78 +3205,15 @@
        "Type": "Expression",
        "Description": "If def_shown NotEqualTo 1"
       },
-      "Type": "If"
-     },
-     "Type": "BooleanExpression",
-     "inPage": false
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID37",
-   "SecondaryAttribute": "cc_2_ai",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "<p>That is not quite right. Please read the description again.</p><p>In this study, an <strong>AI persona</strong> is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.</p><p>For example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.</p><p>You will not talk to any AI persona in this study. We are asking for your views about them.</p><p><strong>Which of the following best describes an AI persona of a nurse?</strong></p>",
-    "DataExportTag": "cc_2_ai",
-    "QuestionType": "MC",
-    "Selector": "SAVR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "cc_2_ai",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID37",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "A real nurse"
-     },
-     "2": {
-      "Display": "A nurse who uses AI tools"
-     },
-     "3": {
-      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
-     },
-     "4": {
-      "Display": "A website run by the NHS"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "DisplayLogic": {
-     "0": {
-      "0": {
-       "LogicType": "EmbeddedField",
-       "LeftOperand": "def_shown",
-       "Operator": "NotEqualTo",
-       "RightOperand": "1",
-       "_HiddenExpression": false,
-       "Type": "Expression",
-       "Description": "If def_shown NotEqualTo 1"
-      },
       "Type": "If",
       "1": {
        "LogicType": "Question",
-       "QuestionID": "QID36",
+       "QuestionID": "QID35",
        "QuestionIsInLoop": "no",
-       "ChoiceLocator": "q://QID36/SelectableChoice/3",
+       "ChoiceLocator": "q://QID35/SelectableChoice/3",
        "Operator": "NotSelected",
-       "QuestionIDFromLocator": "QID36",
-       "LeftOperand": "q://QID36/SelectableChoice/3",
+       "QuestionIDFromLocator": "QID35",
+       "LeftOperand": "q://QID35/SelectableChoice/3",
        "Type": "Expression",
        "Description": "",
        "Conjuction": "And"
@@ -3280,7 +3227,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID38",
+   "PrimaryAttribute": "QID37",
    "SecondaryAttribute": "t_def_ai",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3299,7 +3246,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID38",
+    "QuestionID": "QID37",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3337,7 +3284,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID39",
+   "PrimaryAttribute": "QID38",
    "SecondaryAttribute": "t_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3356,7 +3303,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID39",
+    "QuestionID": "QID38",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3378,7 +3325,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID40",
+   "PrimaryAttribute": "QID39",
    "SecondaryAttribute": "choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3402,7 +3349,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID40",
+    "QuestionID": "QID39",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3537,7 +3484,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID41",
+   "PrimaryAttribute": "QID40",
    "SecondaryAttribute": "t_H_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3556,7 +3503,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID41",
+    "QuestionID": "QID40",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3578,7 +3525,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID42",
+   "PrimaryAttribute": "QID41",
    "SecondaryAttribute": "H_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3602,7 +3549,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID42",
+    "QuestionID": "QID41",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3749,7 +3696,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID43",
+   "PrimaryAttribute": "QID42",
    "SecondaryAttribute": "t_H_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3768,7 +3715,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID43",
+    "QuestionID": "QID42",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3790,7 +3737,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID44",
+   "PrimaryAttribute": "QID43",
    "SecondaryAttribute": "H_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3814,7 +3761,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID44",
+    "QuestionID": "QID43",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3953,7 +3900,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID45",
+   "PrimaryAttribute": "QID44",
    "SecondaryAttribute": "t_H_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3972,7 +3919,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID45",
+    "QuestionID": "QID44",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -3994,7 +3941,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID46",
+   "PrimaryAttribute": "QID45",
    "SecondaryAttribute": "H_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4018,7 +3965,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID46",
+    "QuestionID": "QID45",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -4173,7 +4120,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID47",
+   "PrimaryAttribute": "QID46",
    "SecondaryAttribute": "t_A_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4192,7 +4139,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID47",
+    "QuestionID": "QID46",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -4214,7 +4161,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID48",
+   "PrimaryAttribute": "QID47",
    "SecondaryAttribute": "A_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4238,7 +4185,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID48",
+    "QuestionID": "QID47",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -4385,211 +4332,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID49",
-   "SecondaryAttribute": "t_A_ipsos",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Timing",
-    "DataExportTag": "t_A_ipsos",
-    "QuestionType": "Timing",
-    "Selector": "PageTimer",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "t_A_ipsos",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID49",
-    "Choices": {
-     "1": {
-      "Display": "First Click"
-     },
-     "2": {
-      "Display": "Last Click"
-     },
-     "3": {
-      "Display": "Page Submit"
-     },
-     "4": {
-      "Display": "Click Count"
-     }
-    },
-    "ChoiceOrder": [],
-    "DefaultChoices": false
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID50",
-   "SecondaryAttribute": "A_ipsos",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "<p><em>Reminder: an AI persona is a computer program trained on text written by people in a profession, set up to answer as they would.</em></p>For each of the following, would you generally trust them to tell the truth, or not?",
-    "DataExportTag": "A_ipsos",
-    "QuestionType": "Matrix",
-    "Selector": "Likert",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText",
-     "TextPosition": "inline",
-     "ChoiceColumnWidth": 30,
-     "RepeatHeaders": "none",
-     "WhiteSpace": "OFF",
-     "MobileFirst": true
-    },
-    "QuestionDescription": "A_ipsos",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID50",
-    "SubSelector": "SingleAnswer",
-    "Choices": {
-     "1": {
-      "Display": "An AI persona of a nurse"
-     },
-     "2": {
-      "Display": "An AI persona of an engineer"
-     },
-     "3": {
-      "Display": "An AI persona of a doctor"
-     },
-     "4": {
-      "Display": "An AI persona of a teacher"
-     },
-     "5": {
-      "Display": "An AI persona of a scientist"
-     },
-     "6": {
-      "Display": "An AI persona of a judge"
-     },
-     "7": {
-      "Display": "An AI persona of an artist"
-     },
-     "8": {
-      "Display": "An AI assistant (such as ChatGPT)"
-     },
-     "9": {
-      "Display": "An AI persona of a priest"
-     },
-     "10": {
-      "Display": "An AI persona of a civil servant"
-     },
-     "11": {
-      "Display": "An AI persona of a police officer"
-     },
-     "12": {
-      "Display": "An AI persona of a banker"
-     },
-     "13": {
-      "Display": "An AI persona of a private residential landlord"
-     },
-     "14": {
-      "Display": "An AI persona of an estate agent"
-     },
-     "15": {
-      "Display": "An AI persona of a business leader"
-     },
-     "16": {
-      "Display": "An AI persona of a journalist"
-     },
-     "17": {
-      "Display": "An AI persona of an advertising executive"
-     },
-     "18": {
-      "Display": "An AI persona of a government minister"
-     },
-     "19": {
-      "Display": "An AI persona of a politician"
-     },
-     "20": {
-      "Display": "An AI persona of a social media influencer"
-     },
-     "21": {
-      "Display": "An AI persona of a musician"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15,
-     16,
-     17,
-     18,
-     19,
-     20,
-     21
-    ],
-    "Answers": {
-     "1": {
-      "Display": "Yes"
-     },
-     "2": {
-      "Display": "No"
-     },
-     "3": {
-      "Display": "Don't know"
-     }
-    },
-    "AnswerOrder": [
-     1,
-     2,
-     3
-    ],
-    "ChoiceDataExportTags": {
-     "1": "A_ipsos_nurse",
-     "2": "A_ipsos_engineer",
-     "3": "A_ipsos_doctor",
-     "4": "A_ipsos_teacher",
-     "5": "A_ipsos_scientist",
-     "6": "A_ipsos_judge",
-     "7": "A_ipsos_artist",
-     "8": "A_ipsos_ordinary",
-     "9": "A_ipsos_priest",
-     "10": "A_ipsos_civilservant",
-     "11": "A_ipsos_police",
-     "12": "A_ipsos_banker",
-     "13": "A_ipsos_landlord",
-     "14": "A_ipsos_estateagent",
-     "15": "A_ipsos_businessleader",
-     "16": "A_ipsos_journalist",
-     "17": "A_ipsos_adexec",
-     "18": "A_ipsos_minister",
-     "19": "A_ipsos_politician",
-     "20": "A_ipsos_influencer",
-     "21": "A_ipsos_musician"
-    },
-    "Randomization": {
-     "Advanced": null,
-     "Type": "All",
-     "TotalRandSubset": ""
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID51",
+   "PrimaryAttribute": "QID48",
    "SecondaryAttribute": "t_A_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4608,7 +4351,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID51",
+    "QuestionID": "QID48",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -4630,7 +4373,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID52",
+   "PrimaryAttribute": "QID49",
    "SecondaryAttribute": "A_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4654,7 +4397,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID52",
+    "QuestionID": "QID49",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -4809,7 +4552,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID53",
+   "PrimaryAttribute": "QID50",
    "SecondaryAttribute": "t_attr_si",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4828,7 +4571,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID53",
+    "QuestionID": "QID50",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -4850,7 +4593,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID54",
+   "PrimaryAttribute": "QID51",
    "SecondaryAttribute": "attr_si",
    "TertiaryAttribute": null,
    "Payload": {
@@ -4874,7 +4617,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID54",
+    "QuestionID": "QID51",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -5016,7 +4759,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID55",
+   "PrimaryAttribute": "QID52",
    "SecondaryAttribute": "t_attr_obj",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5035,7 +4778,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID55",
+    "QuestionID": "QID52",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -5057,7 +4800,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID56",
+   "PrimaryAttribute": "QID53",
    "SecondaryAttribute": "attr_obj",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5081,7 +4824,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID56",
+    "QuestionID": "QID53",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -5223,7 +4966,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID57",
+   "PrimaryAttribute": "QID54",
    "SecondaryAttribute": "t_attr_warm",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5242,7 +4985,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID57",
+    "QuestionID": "QID54",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -5264,7 +5007,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID58",
+   "PrimaryAttribute": "QID55",
    "SecondaryAttribute": "attr_warm",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5288,7 +5031,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID58",
+    "QuestionID": "QID55",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -5430,7 +5173,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID59",
+   "PrimaryAttribute": "QID56",
    "SecondaryAttribute": "t_attr_comp",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5449,7 +5192,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID59",
+    "QuestionID": "QID56",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -5471,7 +5214,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID60",
+   "PrimaryAttribute": "QID57",
    "SecondaryAttribute": "attr_comp",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5495,7 +5238,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID60",
+    "QuestionID": "QID57",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -5637,7 +5380,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID61",
+   "PrimaryAttribute": "QID58",
    "SecondaryAttribute": "t_attr_pers",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5656,7 +5399,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID61",
+    "QuestionID": "QID58",
     "Choices": {
      "1": {
       "Display": "First Click"
@@ -5678,7 +5421,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID62",
+   "PrimaryAttribute": "QID59",
    "SecondaryAttribute": "attr_pers",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5702,7 +5445,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID62",
+    "QuestionID": "QID59",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -5844,7 +5587,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID63",
+   "PrimaryAttribute": "QID60",
    "SecondaryAttribute": "t_end",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5856,6 +5599,101 @@
      "QuestionDescriptionOption": "UseText"
     },
     "QuestionDescription": "t_end",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID60",
+    "Choices": {
+     "1": {
+      "Display": "First Click"
+     },
+     "2": {
+      "Display": "Last Click"
+     },
+     "3": {
+      "Display": "Page Submit"
+     },
+     "4": {
+      "Display": "Click Count"
+     }
+    },
+    "ChoiceOrder": [],
+    "DefaultChoices": false
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID61",
+   "SecondaryAttribute": "open_more",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "What, if anything, would make you trust AI personas more? You can mention particular professions. (optional)",
+    "DataExportTag": "open_more",
+    "QuestionType": "TE",
+    "Selector": "ESTB",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "open_more",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID61",
+    "ChoiceOrder": [],
+    "Choices": {}
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID62",
+   "SecondaryAttribute": "open_less",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "What, if anything, would make you trust AI personas less? You can mention particular professions. (optional)",
+    "DataExportTag": "open_less",
+    "QuestionType": "TE",
+    "Selector": "ESTB",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "open_less",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID62",
+    "ChoiceOrder": [],
+    "Choices": {}
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID63",
+   "SecondaryAttribute": "t_demog",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Timing",
+    "DataExportTag": "t_demog",
+    "QuestionType": "Timing",
+    "Selector": "PageTimer",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "t_demog",
     "Validation": {
      "Settings": {
       "ForceResponse": "OFF",
@@ -5886,101 +5724,6 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID64",
-   "SecondaryAttribute": "open_more",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "What, if anything, would make you trust AI personas more? You can mention particular professions. (optional)",
-    "DataExportTag": "open_more",
-    "QuestionType": "TE",
-    "Selector": "ESTB",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "open_more",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID64",
-    "ChoiceOrder": [],
-    "Choices": {}
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID65",
-   "SecondaryAttribute": "open_less",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "What, if anything, would make you trust AI personas less? You can mention particular professions. (optional)",
-    "DataExportTag": "open_less",
-    "QuestionType": "TE",
-    "Selector": "ESTB",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "open_less",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID65",
-    "ChoiceOrder": [],
-    "Choices": {}
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID66",
-   "SecondaryAttribute": "t_demog",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Timing",
-    "DataExportTag": "t_demog",
-    "QuestionType": "Timing",
-    "Selector": "PageTimer",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "t_demog",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID66",
-    "Choices": {
-     "1": {
-      "Display": "First Click"
-     },
-     "2": {
-      "Display": "Last Click"
-     },
-     "3": {
-      "Display": "Page Submit"
-     },
-     "4": {
-      "Display": "Click Count"
-     }
-    },
-    "ChoiceOrder": [],
-    "DefaultChoices": false
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID67",
    "SecondaryAttribute": "gender",
    "TertiaryAttribute": null,
    "Payload": {
@@ -5999,7 +5742,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID67",
+    "QuestionID": "QID64",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6031,7 +5774,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID68",
+   "PrimaryAttribute": "QID65",
    "SecondaryAttribute": "education",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6050,7 +5793,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID68",
+    "QuestionID": "QID65",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6089,7 +5832,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID69",
+   "PrimaryAttribute": "QID66",
    "SecondaryAttribute": "region",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6108,7 +5851,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID69",
+    "QuestionID": "QID66",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6167,7 +5910,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID70",
+   "PrimaryAttribute": "QID67",
    "SecondaryAttribute": "ethnicity",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6186,7 +5929,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID70",
+    "QuestionID": "QID67",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6221,7 +5964,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID71",
+   "PrimaryAttribute": "QID68",
    "SecondaryAttribute": "religion",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6240,7 +5983,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID71",
+    "QuestionID": "QID68",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6288,7 +6031,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID72",
+   "PrimaryAttribute": "QID69",
    "SecondaryAttribute": "income",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6307,7 +6050,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID72",
+    "QuestionID": "QID69",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -6386,7 +6129,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID73",
+   "PrimaryAttribute": "QID70",
    "SecondaryAttribute": "debrief",
    "TertiaryAttribute": null,
    "Payload": {
@@ -6405,7 +6148,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID73",
+    "QuestionID": "QID70",
     "ChoiceOrder": [],
     "Choices": {}
    }
@@ -6452,7 +6195,7 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "QC",
    "PrimaryAttribute": "Survey Question Count",
-   "SecondaryAttribute": "73",
+   "SecondaryAttribute": "70",
    "TertiaryAttribute": null,
    "Payload": null
   },

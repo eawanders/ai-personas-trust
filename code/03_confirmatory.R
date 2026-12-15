@@ -2,8 +2,8 @@
 # coefficient from a model in code/R/models.R; the support rule is printed above each
 # result.
 #   H1  the average human-AI gap is > 0                  fit_h1()
-#   H2  the gap grows with the profession's human trust  fit_h2_ordinal() (primary);
-#                                                        h2_linear() (secondary)
+#   H2  the gap grows with the profession's human trust  fit_h2_ordinal();
+#                                                        h2_linear() is description only
 #   H3  the gap shrinks with positive attitudes to AI    fit_moderator(r, "aias_z")
 #   H4  the gap shrinks for professions the participant  fit_attribute(r, "si"),
 #       sees as more self-interested                     attributes-first half only
@@ -33,7 +33,7 @@ h4 <- fit_attribute(r, "si", restrict = TRUE)
 res <- list(
   H1 = h1_result(h1),
   H2 = h2_ordinal_result(h2) |> mutate(fit_secs = h2_secs),
-  H2_secondary = h2_linear(r),
+  H2_descriptive = h2_linear(r),
   H3 = moderator_result(h3, "aias_z"),
   H4 = attribute_result(h4, "si") |>
     mutate(n_participants = length(unique(r$pid[r$attr_first == 1]))),
@@ -48,9 +48,9 @@ cat("\nH2 (primary): ordinal mixed model, human x centred profession human trust
     "   WARNING: the z p-value failed the simulated size check (7.5% at alpha .05);\n",
     "   p_t_Km2 (t with K - 2 df) is the proposed fix, pending confirmation\n")
 print(res$H2)
-cat("\nH2 (secondary, floor-sensitive): profession gaps on human means; slope of AI on human\n",
-    "   means is descriptive only\n")
-print(res$H2_secondary)
+cat("\nH2 description only (not a test, no p-value): OLS slope of the profession mean gaps\n",
+    "   on the human means, and the slope of AI on human means\n")
+print(res$H2_descriptive)
 cat("\nH3: human x AIAS-4 (z). Supported if < 0, p < .05\n"); print(res$H3)
 cat("\nH4: human x self-interest (within person), attributes-first half. Supported if < 0, p < .05\n")
 print(res$H4)

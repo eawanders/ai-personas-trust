@@ -40,7 +40,7 @@ one_sim <- function(n, i) {
   h1 <- h1_result(fit_h1(r, fast = TRUE))
   h3 <- moderator_result(fit_moderator(r, "aias_z", fast = TRUE), "aias_z")
   h4 <- attribute_result(fit_attribute(r, "si", fast = TRUE), "si")
-  lin <- h2_linear(r)[1, ]
+  lin <- h2_linear(r, with_p = TRUE)[1, ]
   pp <- per_profession_tests(r)
   ord <- tibble(estimate = NA_real_, p = NA_real_, secs = NA_real_)
   if (i <= nsim_ord) {
