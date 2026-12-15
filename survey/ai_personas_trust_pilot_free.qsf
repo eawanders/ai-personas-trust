@@ -1,0 +1,3185 @@
+{
+ "SurveyEntry": {
+  "SurveyID": "SV_aiPersonaPilot1",
+  "SurveyName": "AI Personas Trust Pilot (v3 draft)",
+  "SurveyDescription": null,
+  "SurveyOwnerID": "UR_OWNERIDNOTSET",
+  "SurveyBrandID": "oii",
+  "DivisionID": null,
+  "SurveyLanguage": "EN-GB",
+  "SurveyActiveResponseSet": "RS_aiPersonaPilot1",
+  "SurveyStatus": "Inactive",
+  "SurveyStartDate": "0000-00-00 00:00:00",
+  "SurveyExpirationDate": "0000-00-00 00:00:00",
+  "SurveyCreationDate": "2026-10-18 00:00:00",
+  "CreatorID": "UR_OWNERIDNOTSET",
+  "LastModified": "2026-10-18 00:00:00",
+  "LastAccessed": "0000-00-00 00:00:00",
+  "LastActivated": "0000-00-00 00:00:00",
+  "Deleted": null
+ },
+ "SurveyElements": [
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "BL",
+   "PrimaryAttribute": "Survey Blocks",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "0": {
+     "Type": "Default",
+     "Description": "Consent",
+     "ID": "BL_01xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID1"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "1": {
+     "Type": "Standard",
+     "Description": "Covariates: AI attitudes",
+     "ID": "BL_02xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID2"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID3"
+      },
+      {
+       "Type": "Page Break"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID4"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID5"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID6"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "2": {
+     "Type": "Standard",
+     "Description": "Covariates: political",
+     "ID": "BL_03xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID7"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID8"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID9"
+      },
+      {
+       "Type": "Page Break"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID10"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "3": {
+     "Type": "Standard",
+     "Description": "Covariates: general trust",
+     "ID": "BL_04xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID11"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID12"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "4": {
+     "Type": "Standard",
+     "Description": "Covariates: proximity",
+     "ID": "BL_05xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID13"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "5": {
+     "Type": "Standard",
+     "Description": "Covariates: domain attitudes",
+     "ID": "BL_06xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID14"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID15"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "6": {
+     "Type": "Standard",
+     "Description": "Covariates: dispositions",
+     "ID": "BL_07xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID16"
+      },
+      {
+       "Type": "Page Break"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID17"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID18"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "7": {
+     "Type": "Standard",
+     "Description": "AI persona definition and check (choice)",
+     "ID": "BL_08xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID19"
+      },
+      {
+       "Type": "Page Break"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "8": {
+     "Type": "Standard",
+     "Description": "AI persona definition and check (ai)",
+     "ID": "BL_09xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID20"
+      },
+      {
+       "Type": "Page Break"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "9": {
+     "Type": "Standard",
+     "Description": "Choice",
+     "ID": "BL_10xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID21"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "10": {
+     "Type": "Standard",
+     "Description": "H: trust",
+     "ID": "BL_11xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID22"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "11": {
+     "Type": "Standard",
+     "Description": "H: Ipsos",
+     "ID": "BL_12xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID23"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "12": {
+     "Type": "Standard",
+     "Description": "H: help or harm",
+     "ID": "BL_13xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID24"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "13": {
+     "Type": "Standard",
+     "Description": "A: trust",
+     "ID": "BL_14xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID25"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "14": {
+     "Type": "Standard",
+     "Description": "A: Ipsos",
+     "ID": "BL_15xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID26"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "15": {
+     "Type": "Standard",
+     "Description": "A: help or harm",
+     "ID": "BL_16xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID27"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "16": {
+     "Type": "Standard",
+     "Description": "Open questions and attention check 2",
+     "ID": "BL_17xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID28"
+      },
+      {
+       "Type": "Page Break"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID29"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "17": {
+     "Type": "Standard",
+     "Description": "Debrief",
+     "ID": "BL_18xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID30"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "FL",
+   "PrimaryAttribute": "Survey Flow",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "Type": "Root",
+    "FlowID": "FL_1",
+    "Flow": [
+     {
+      "Type": "EmbeddedData",
+      "FlowID": "FL_2",
+      "EmbeddedData": [
+       {
+        "Description": "PROLIFIC_PID",
+        "Type": "Recipient",
+        "Field": "PROLIFIC_PID",
+        "VariableType": "String",
+        "DataVisibility": {},
+        "AnalyzeText": false
+       },
+       {
+        "Description": "STUDY_ID",
+        "Type": "Recipient",
+        "Field": "STUDY_ID",
+        "VariableType": "String",
+        "DataVisibility": {},
+        "AnalyzeText": false
+       },
+       {
+        "Description": "SESSION_ID",
+        "Type": "Recipient",
+        "Field": "SESSION_ID",
+        "VariableType": "String",
+        "DataVisibility": {},
+        "AnalyzeText": false
+       }
+      ]
+     },
+     {
+      "Type": "Block",
+      "ID": "BL_01xxxxxxxxxxxxx",
+      "FlowID": "FL_3",
+      "Autofill": []
+     },
+     {
+      "Type": "BlockRandomizer",
+      "FlowID": "FL_10",
+      "SubSet": 6,
+      "EvenPresentation": true,
+      "Flow": [
+       {
+        "Type": "Standard",
+        "ID": "BL_02xxxxxxxxxxxxx",
+        "FlowID": "FL_4",
+        "Autofill": []
+       },
+       {
+        "Type": "Standard",
+        "ID": "BL_03xxxxxxxxxxxxx",
+        "FlowID": "FL_5",
+        "Autofill": []
+       },
+       {
+        "Type": "Standard",
+        "ID": "BL_04xxxxxxxxxxxxx",
+        "FlowID": "FL_6",
+        "Autofill": []
+       },
+       {
+        "Type": "Standard",
+        "ID": "BL_05xxxxxxxxxxxxx",
+        "FlowID": "FL_7",
+        "Autofill": []
+       },
+       {
+        "Type": "Standard",
+        "ID": "BL_06xxxxxxxxxxxxx",
+        "FlowID": "FL_8",
+        "Autofill": []
+       },
+       {
+        "Type": "Standard",
+        "ID": "BL_07xxxxxxxxxxxxx",
+        "FlowID": "FL_9",
+        "Autofill": []
+       }
+      ]
+     },
+     {
+      "Type": "BlockRandomizer",
+      "FlowID": "FL_33",
+      "SubSet": 2,
+      "EvenPresentation": true,
+      "Flow": [
+       {
+        "Type": "Group",
+        "FlowID": "FL_15",
+        "Description": "Choice",
+        "Flow": [
+         {
+          "Type": "Standard",
+          "ID": "BL_08xxxxxxxxxxxxx",
+          "FlowID": "FL_11",
+          "Autofill": []
+         },
+         {
+          "Type": "EmbeddedData",
+          "FlowID": "FL_12",
+          "EmbeddedData": [
+           {
+            "Description": "def_shown",
+            "Type": "Custom",
+            "Field": "def_shown",
+            "VariableType": "String",
+            "DataVisibility": {},
+            "AnalyzeText": false,
+            "Value": "1"
+           }
+          ]
+         },
+         {
+          "Type": "Standard",
+          "ID": "BL_10xxxxxxxxxxxxx",
+          "FlowID": "FL_13",
+          "Autofill": []
+         },
+         {
+          "Type": "EmbeddedData",
+          "FlowID": "FL_14",
+          "EmbeddedData": [
+           {
+            "Description": "choice_done",
+            "Type": "Custom",
+            "Field": "choice_done",
+            "VariableType": "String",
+            "DataVisibility": {},
+            "AnalyzeText": false,
+            "Value": "1"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "Type": "Group",
+        "FlowID": "FL_32",
+        "Description": "Ratings",
+        "Flow": [
+         {
+          "Type": "EmbeddedData",
+          "FlowID": "FL_16",
+          "EmbeddedData": [
+           {
+            "Description": "choice_first",
+            "Type": "Custom",
+            "Field": "choice_first",
+            "VariableType": "String",
+            "DataVisibility": {},
+            "AnalyzeText": false,
+            "Value": "${e://Field/choice_done}"
+           }
+          ]
+         },
+         {
+          "Type": "BlockRandomizer",
+          "FlowID": "FL_31",
+          "SubSet": 2,
+          "EvenPresentation": true,
+          "Flow": [
+           {
+            "Type": "Group",
+            "FlowID": "FL_22",
+            "Description": "Human block",
+            "Flow": [
+             {
+              "Type": "BlockRandomizer",
+              "FlowID": "FL_20",
+              "SubSet": 3,
+              "EvenPresentation": true,
+              "Flow": [
+               {
+                "Type": "Standard",
+                "ID": "BL_11xxxxxxxxxxxxx",
+                "FlowID": "FL_17",
+                "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_12xxxxxxxxxxxxx",
+                "FlowID": "FL_18",
+                "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_13xxxxxxxxxxxxx",
+                "FlowID": "FL_19",
+                "Autofill": []
+               }
+              ]
+             },
+             {
+              "Type": "EmbeddedData",
+              "FlowID": "FL_21",
+              "EmbeddedData": [
+               {
+                "Description": "human_done",
+                "Type": "Custom",
+                "Field": "human_done",
+                "VariableType": "String",
+                "DataVisibility": {},
+                "AnalyzeText": false,
+                "Value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "Type": "Group",
+            "FlowID": "FL_30",
+            "Description": "AI block",
+            "Flow": [
+             {
+              "Type": "EmbeddedData",
+              "FlowID": "FL_23",
+              "EmbeddedData": [
+               {
+                "Description": "human_first",
+                "Type": "Custom",
+                "Field": "human_first",
+                "VariableType": "String",
+                "DataVisibility": {},
+                "AnalyzeText": false,
+                "Value": "${e://Field/human_done}"
+               }
+              ]
+             },
+             {
+              "Type": "Standard",
+              "ID": "BL_09xxxxxxxxxxxxx",
+              "FlowID": "FL_24",
+              "Autofill": []
+             },
+             {
+              "Type": "EmbeddedData",
+              "FlowID": "FL_25",
+              "EmbeddedData": [
+               {
+                "Description": "def_shown",
+                "Type": "Custom",
+                "Field": "def_shown",
+                "VariableType": "String",
+                "DataVisibility": {},
+                "AnalyzeText": false,
+                "Value": "1"
+               }
+              ]
+             },
+             {
+              "Type": "BlockRandomizer",
+              "FlowID": "FL_29",
+              "SubSet": 3,
+              "EvenPresentation": true,
+              "Flow": [
+               {
+                "Type": "Standard",
+                "ID": "BL_14xxxxxxxxxxxxx",
+                "FlowID": "FL_26",
+                "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_15xxxxxxxxxxxxx",
+                "FlowID": "FL_27",
+                "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_16xxxxxxxxxxxxx",
+                "FlowID": "FL_28",
+                "Autofill": []
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "Type": "Standard",
+      "ID": "BL_17xxxxxxxxxxxxx",
+      "FlowID": "FL_34",
+      "Autofill": []
+     },
+     {
+      "Type": "Standard",
+      "ID": "BL_18xxxxxxxxxxxxx",
+      "FlowID": "FL_35",
+      "Autofill": []
+     },
+     {
+      "Type": "EndSurvey",
+      "FlowID": "FL_36"
+     }
+    ],
+    "Properties": {
+     "Count": 36
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SO",
+   "PrimaryAttribute": "Survey Options",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "BackButton": "false",
+    "SaveAndContinue": "true",
+    "SurveyProtection": "PublicSurvey",
+    "BallotBoxStuffingPrevention": "false",
+    "NoIndex": "Yes",
+    "SecureResponseFiles": "true",
+    "SurveyExpiration": "None",
+    "SurveyTermination": "DefaultMessage",
+    "Header": "",
+    "Footer": "",
+    "ProgressBarDisplay": "None",
+    "PartialData": "No",
+    "PartialDeletion": "+1 week",
+    "PreviousButton": "",
+    "NextButton": " → ",
+    "SurveyTitle": "AI Personas Trust Pilot (v3 draft)",
+    "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet Institute) about how much people trust different professions and AI personas of those professions. It takes about 15 minutes.",
+    "SurveyLanguage": "EN-GB",
+    "ShowExportTags": "false"
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID1",
+   "SecondaryAttribute": "consent",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Oxford Internet Institute, University of Oxford\n\nParticipant Information Sheet\n\nStudy title: Trust in professions and their AI personas  Ethics reference: [to be added on approval]\n\nGeneral information\n\nYou are invited to take part in a research study on behalf of the University of Oxford, Oxford Internet Institute. The aim of this study is to understand how much people trust different professions, such as nurses, journalists and politicians, and how much they would trust AI personas of those professions. No background knowledge is required. The answers you provide will be used as part of an academic research project led by a University of Oxford DPhil student.\n\nWe appreciate your interest in taking part in this online survey. The survey will take about 15 minutes, and you will be paid through Prolific when you complete it. You have been invited because you are a member of Prolific's participant pool. Please read this information before deciding whether to take part.\n\nWhat will I be asked to do?\n\nYou will answer questions about yourself and your views, including your attitudes to AI, your political views, and how much you trust people and institutions. You will then rate how much you trust a list of professions to tell the truth, and how much you would trust \"AI personas\" of the same professions. An AI persona is a computer program, built on the same kind of technology as ChatGPT, that has been trained on text written by people in a profession so that it answers in the way they would. You will not talk to any AI persona in this study; we are asking for your views about them. At the end there are two optional questions where you can write about your views in your own words, and a few questions about you: your gender, education, region, ethnic group, religion and household income.\n\nSome questions ask about your political views, ethnic group and religion\n\nSome questions ask which party you support, how you voted at the 2024 General Election and where you place yourself politically. We also ask about your ethnic group and religion. Political opinions, ethnic origin and religious beliefs are special categories of personal data, so we ask for your explicit consent to collect them. Every one of these questions has a \"Prefer not to say\" option.\n\nVoluntary participation and withdrawal\n\nTaking part in this research is voluntary. You can skip any question apart from the consent question and one question that checks the description of AI personas is clear, and you can stop at any time by closing your browser. If you stop before the end, your answers will be deleted. Prolific pays participants on completion, so you will not be paid if you leave part-way through.\n\nIf you complete the survey and then change your mind, you can withdraw your answers, in full or in part, for up to 30 days after taking part, by sending the researcher a message through Prolific quoting your Prolific ID. You will still be paid. After 30 days your Prolific ID is removed from the data, so we can no longer identify or remove your answers.\n\nAre there any risks or benefits?\n\nWe do not expect any risks from taking part. The questions are about everyday attitudes, of the kind asked in national surveys. There is no direct benefit to you, but the study will help us understand whether the trust people place in professions carries over to AI systems that imitate them, which matters for how such systems should be designed and regulated.\n\nHow will my data be used and stored?\n\nWe do not collect your name, contact details, IP address or location. Prolific gives us your Prolific ID, so that you can be paid and can withdraw your answers, and some details from your Prolific profile (age, sex, first language, nationality, country of birth, country of residence, student status and employment status) so that we can describe who took part.\n\nYour answers are collected through the University of Oxford's Qualtrics licence, with data held in the EU, and are then stored on the University's secure servers. Only the researcher and the supervisor can access them. Your Prolific ID is removed 30 days after you take part. The research data will be stored for a minimum of three years after publication or public release, in accordance with the University of Oxford's data storage policies.\n\nResults will be reported only in aggregate, for example as averages across many participants, in academic publications, a doctoral thesis, conference presentations and a report to the study's funder. No individual will be identifiable from any research output. An anonymised version of the data, with your Prolific ID and any identifying details removed, will be shared publicly on the Open Science Framework so that other researchers can check and reuse it.\n\nResponsible members of the University of Oxford and the study's funders may be given access to the data for monitoring and/or audit of the study, to ensure we are complying with guidelines, or as otherwise required by law.\n\nData protection\n\nThe University of Oxford and Prolific are joint data controllers for the personal data processed in this study. The University processes your personal data for the purpose of research in the public interest, and processes data about your political opinions, ethnic origin and religious beliefs for scientific research purposes, with appropriate safeguards. Further information about your rights with respect to your personal data is available from https://compliance.admin.ox.ac.uk/individual-rights. Prolific's privacy notice is available on its website.\n\nWho has reviewed this study?\n\nThis project has been reviewed by, and received ethics clearance through, a subcommittee of the University of Oxford Central University Research Ethics Committee [reference to be added].\n\nThe study is supported by the Oxford Internet Institute Research Programme on AI, Government and Politics, funded by the Dieter Schwarz Foundation.\n\nWho do I contact if I have a concern or wish to complain?\n\nIf you have any questions about the study, please contact the researcher, Edward Anders (edward.anders@jesus.ox.ac.uk), or the supervisor, Associate Professor Mohsen Mosleh (mohsen.mosleh@oii.ox.ac.uk), Oxford Internet Institute, University of Oxford. They will do their best to answer your query, and will acknowledge your concern within 10 working days and give you an indication of how it will be dealt with.\n\nIf you remain unhappy or wish to make a formal complaint, please contact the Chair of the Research Ethics Committee at the University of Oxford, who will seek to resolve the matter as soon as possible: Research Governance, Ethics &amp; Assurance team, rgea.complaints@admin.ox.ac.uk, telephone 01865 616480.\n\nConsent\n\nIf you do not wish to take part, choose the second option and you will be returned to Prolific.",
+    "DataExportTag": "consent",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "consent",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID1",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "I confirm that I am 18 years of age or over, that I have read and understood the information above, and that I agree to take part in this study, including my answers about my political views, ethnic group and religion being collected and used for this research as described above."
+     },
+     "2": {
+      "Display": "I do not wish to take part."
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID2",
+   "SecondaryAttribute": "aias",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Below you will find sentences about the attitude toward Artificial Intelligence (AI). How much do you agree with each?",
+    "DataExportTag": "aias",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "aias",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID2",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "I believe that AI will improve my life"
+     },
+     "2": {
+      "Display": "I believe that AI will improve my work"
+     },
+     "3": {
+      "Display": "I think I will use AI technology in the future"
+     },
+     "4": {
+      "Display": "I think AI technology is positive for humanity"
+     },
+     "5": {
+      "Display": "To show you are reading carefully, please select 1 for this row"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "Answers": {
+     "1": {
+      "Display": "1 Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5"
+     },
+     "6": {
+      "Display": "6"
+     },
+     "7": {
+      "Display": "7"
+     },
+     "8": {
+      "Display": "8"
+     },
+     "9": {
+      "Display": "9"
+     },
+     "10": {
+      "Display": "10 Completely agree"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "ChoiceDataExportTags": {
+     "1": "aias_1",
+     "2": "aias_2",
+     "3": "aias_3",
+     "4": "aias_4",
+     "5": "attn_1"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID3",
+   "SecondaryAttribute": "ai_trust",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In general, how much do you trust AI systems to tell the truth?",
+    "DataExportTag": "ai_trust",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "ai_trust",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID3",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Not at all"
+     },
+     "2": {
+      "Display": "A little"
+     },
+     "3": {
+      "Display": "A moderate amount"
+     },
+     "4": {
+      "Display": "A lot"
+     },
+     "5": {
+      "Display": "Completely"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID4",
+   "SecondaryAttribute": "ai_use",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How often do you use AI chatbots (for example ChatGPT, Gemini or Copilot)?",
+    "DataExportTag": "ai_use",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "ai_use",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID4",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Never"
+     },
+     "2": {
+      "Display": "Less than monthly"
+     },
+     "3": {
+      "Display": "Monthly"
+     },
+     "4": {
+      "Display": "Weekly"
+     },
+     "5": {
+      "Display": "Daily"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID5",
+   "SecondaryAttribute": "ai_advice",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Have you ever used an AI chatbot for advice about:",
+    "DataExportTag": "ai_advice",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "ai_advice",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID5",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "Your health"
+     },
+     "2": {
+      "Display": "Money or finances"
+     },
+     "3": {
+      "Display": "Politics or voting"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Yes"
+     },
+     "2": {
+      "Display": "No"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2
+    ],
+    "ChoiceDataExportTags": {
+     "1": "ai_advice_health",
+     "2": "ai_advice_money",
+     "3": "ai_advice_politics"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID6",
+   "SecondaryAttribute": "ai_know",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How much do you feel you know about how AI chatbots work?",
+    "DataExportTag": "ai_know",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "ai_know",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID6",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "1 Nothing at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5 A great deal"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID7",
+   "SecondaryAttribute": "party_id",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Generally speaking, do you think of yourself as Labour, Conservative, Liberal Democrat or what?",
+    "DataExportTag": "party_id",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "party_id",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID7",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Conservative"
+     },
+     "2": {
+      "Display": "Labour"
+     },
+     "3": {
+      "Display": "Liberal Democrat"
+     },
+     "4": {
+      "Display": "Scottish National Party (SNP)"
+     },
+     "5": {
+      "Display": "Plaid Cymru"
+     },
+     "6": {
+      "Display": "Green Party"
+     },
+     "7": {
+      "Display": "Reform UK"
+     },
+     "8": {
+      "Display": "Other party (please say which)",
+      "TextEntry": "true"
+     },
+     "9": {
+      "Display": "No – none"
+     },
+     "10": {
+      "Display": "Don't know"
+     },
+     "11": {
+      "Display": "Prefer not to say"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID8",
+   "SecondaryAttribute": "voted_2024",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Talking to people about the General Election on July 4th, we have found that a lot of people didn't manage to vote. How about you? Did you manage to vote in the General Election?",
+    "DataExportTag": "voted_2024",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "voted_2024",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID8",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Yes, voted"
+     },
+     "2": {
+      "Display": "No, did not vote"
+     },
+     "3": {
+      "Display": "Don't know"
+     },
+     "4": {
+      "Display": "Prefer not to say"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID9",
+   "SecondaryAttribute": "vote_2024",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Which party did you vote for?",
+    "DataExportTag": "vote_2024",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "vote_2024",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID9",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Conservative"
+     },
+     "2": {
+      "Display": "Labour"
+     },
+     "3": {
+      "Display": "Liberal Democrat"
+     },
+     "4": {
+      "Display": "Scottish National Party (SNP)"
+     },
+     "5": {
+      "Display": "Plaid Cymru"
+     },
+     "6": {
+      "Display": "Green Party"
+     },
+     "7": {
+      "Display": "Reform UK"
+     },
+     "8": {
+      "Display": "An independent candidate"
+     },
+     "9": {
+      "Display": "Other (please say which)",
+      "TextEntry": "true"
+     },
+     "10": {
+      "Display": "Prefer not to say"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "Question",
+       "QuestionID": "QID8",
+       "QuestionIsInLoop": "no",
+       "ChoiceLocator": "q://QID8/SelectableChoice/1",
+       "Operator": "Selected",
+       "QuestionIDFromLocator": "QID8",
+       "LeftOperand": "q://QID8/SelectableChoice/1",
+       "Type": "Expression",
+       "Description": ""
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID10",
+   "SecondaryAttribute": "left_right_attention",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Please answer each on the 0-10 scale.",
+    "DataExportTag": "left_right_attention",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "left_right_attention",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID10",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "In politics people sometimes talk of left and right. Where would you place yourself? (0 = Left, 10 = Right)"
+     },
+     "2": {
+      "Display": "How much attention do you generally pay to politics? (0 = Pay no attention, 10 = Pay a great deal of attention)"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2
+    ],
+    "Answers": {
+     "1": {
+      "Display": "0"
+     },
+     "2": {
+      "Display": "1"
+     },
+     "3": {
+      "Display": "2"
+     },
+     "4": {
+      "Display": "3"
+     },
+     "5": {
+      "Display": "4"
+     },
+     "6": {
+      "Display": "5"
+     },
+     "7": {
+      "Display": "6"
+     },
+     "8": {
+      "Display": "7"
+     },
+     "9": {
+      "Display": "8"
+     },
+     "10": {
+      "Display": "9"
+     },
+     "11": {
+      "Display": "10"
+     },
+     "12": {
+      "Display": "Don't know"
+     },
+     "13": {
+      "Display": "Prefer not to say"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "ChoiceDataExportTags": {
+     "1": "left_right",
+     "2": "pol_attention"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID11",
+   "SecondaryAttribute": "social_trust",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people? (0 = You can't be too careful, 10 = Most people can be trusted)",
+    "DataExportTag": "social_trust",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "social_trust",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID11",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "0"
+     },
+     "2": {
+      "Display": "1"
+     },
+     "3": {
+      "Display": "2"
+     },
+     "4": {
+      "Display": "3"
+     },
+     "5": {
+      "Display": "4"
+     },
+     "6": {
+      "Display": "5"
+     },
+     "7": {
+      "Display": "6"
+     },
+     "8": {
+      "Display": "7"
+     },
+     "9": {
+      "Display": "8"
+     },
+     "10": {
+      "Display": "9"
+     },
+     "11": {
+      "Display": "10"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID12",
+   "SecondaryAttribute": "inst_trust",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Please tell us on a score of 0-10 how much you personally trust each of the following. 0 means you do not trust it at all, and 10 means you have complete trust.",
+    "DataExportTag": "inst_trust",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "inst_trust",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID12",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "The UK Government"
+     },
+     "2": {
+      "Display": "The NHS"
+     },
+     "3": {
+      "Display": "The news media"
+     },
+     "4": {
+      "Display": "Scientists"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "Answers": {
+     "1": {
+      "Display": "0 No trust at all"
+     },
+     "2": {
+      "Display": "1"
+     },
+     "3": {
+      "Display": "2"
+     },
+     "4": {
+      "Display": "3"
+     },
+     "5": {
+      "Display": "4"
+     },
+     "6": {
+      "Display": "5"
+     },
+     "7": {
+      "Display": "6"
+     },
+     "8": {
+      "Display": "7"
+     },
+     "9": {
+      "Display": "8"
+     },
+     "10": {
+      "Display": "9"
+     },
+     "11": {
+      "Display": "10 Complete trust"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "ChoiceDataExportTags": {
+     "1": "trust_gov",
+     "2": "trust_nhs",
+     "3": "trust_media",
+     "4": "trust_scientists"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID13",
+   "SecondaryAttribute": "proximity",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Do you, or does anyone in your close family, work (or used to work) as any of the following? Select all that apply.",
+    "DataExportTag": "proximity",
+    "QuestionType": "MC",
+    "Selector": "MAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "proximity",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID13",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "A doctor"
+     },
+     "3": {
+      "Display": "A teacher"
+     },
+     "4": {
+      "Display": "A scientist"
+     },
+     "5": {
+      "Display": "An artist"
+     },
+     "6": {
+      "Display": "A priest"
+     },
+     "7": {
+      "Display": "A civil servant"
+     },
+     "8": {
+      "Display": "A banker"
+     },
+     "9": {
+      "Display": "A journalist"
+     },
+     "10": {
+      "Display": "A politician"
+     },
+     "11": {
+      "Display": "A social media influencer"
+     },
+     "12": {
+      "Display": "A musician"
+     },
+     "13": {
+      "Display": "None of these",
+      "ExclusiveAnswer": true
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID14",
+   "SecondaryAttribute": "vaccines",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How much do you agree or disagree with the following?",
+    "DataExportTag": "vaccines",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "vaccines",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID14",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "Overall I think vaccines are safe."
+     },
+     "2": {
+      "Display": "Vaccines are important for children to have."
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Strongly agree"
+     },
+     "2": {
+      "Display": "Tend to agree"
+     },
+     "3": {
+      "Display": "Do not know"
+     },
+     "4": {
+      "Display": "Tend to disagree"
+     },
+     "5": {
+      "Display": "Strongly disagree"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ChoiceDataExportTags": {
+     "1": "vax_safe",
+     "2": "vax_children"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID15",
+   "SecondaryAttribute": "tax_spend",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Using the 0 to 10 scale below, where the end marked 0 means that government should cut taxes a lot and spend much less on health and social services, and the end marked 10 means that government should raise taxes a lot and spend much more on health and social services, where would you place yourself on this scale?",
+    "DataExportTag": "tax_spend",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "tax_spend",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID15",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "0"
+     },
+     "2": {
+      "Display": "1"
+     },
+     "3": {
+      "Display": "2"
+     },
+     "4": {
+      "Display": "3"
+     },
+     "5": {
+      "Display": "4"
+     },
+     "6": {
+      "Display": "5"
+     },
+     "7": {
+      "Display": "6"
+     },
+     "8": {
+      "Display": "7"
+     },
+     "9": {
+      "Display": "8"
+     },
+     "10": {
+      "Display": "9"
+     },
+     "11": {
+      "Display": "10"
+     },
+     "12": {
+      "Display": "Don't know"
+     },
+     "13": {
+      "Display": "Prefer not to say"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID16",
+   "SecondaryAttribute": "cmq",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How much do you agree or disagree with each of the statements below? I think that...",
+    "DataExportTag": "cmq",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "cmq",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID16",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "many very important things happen in the world, which the public is never informed about"
+     },
+     "2": {
+      "Display": "politicians usually do not tell us the true motives for their decisions"
+     },
+     "3": {
+      "Display": "government agencies closely monitor all citizens"
+     },
+     "4": {
+      "Display": "events which superficially seem to lack a connection are often the result of secret activities"
+     },
+     "5": {
+      "Display": "there are secret organizations that greatly influence political decisions"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Strongly disagree"
+     },
+     "2": {
+      "Display": "Disagree"
+     },
+     "3": {
+      "Display": "Somewhat disagree"
+     },
+     "4": {
+      "Display": "Neither agree nor disagree"
+     },
+     "5": {
+      "Display": "Somewhat agree"
+     },
+     "6": {
+      "Display": "Agree"
+     },
+     "7": {
+      "Display": "Strongly agree"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "ChoiceDataExportTags": {
+     "1": "cmq_1",
+     "2": "cmq_2",
+     "3": "cmq_3",
+     "4": "cmq_4",
+     "5": "cmq_5"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID17",
+   "SecondaryAttribute": "crt",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Please answer the following questions.",
+    "DataExportTag": "crt",
+    "QuestionType": "TE",
+    "Selector": "FORM",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "crt",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID17",
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "Choices": {
+     "1": {
+      "Display": "If you're running a race and you pass the person in second place, what place are you in?"
+     },
+     "2": {
+      "Display": "A farmer had 15 sheep and all but 8 died. How many are left?"
+     },
+     "3": {
+      "Display": "Emily's father has three daughters. The first two are named April and May. What is the third daughter's name?"
+     },
+     "4": {
+      "Display": "How many cubic feet of dirt are there in a hole that is 3' deep x 3' wide x 3' long?"
+     }
+    },
+    "ChoiceDataExportTags": {
+     "1": "crt_1",
+     "2": "crt_2",
+     "3": "crt_3",
+     "4": "crt_4"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID18",
+   "SecondaryAttribute": "crt_seen",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Have you seen any of the last four questions before?",
+    "DataExportTag": "crt_seen",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "crt_seen",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID18",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Yes"
+     },
+     "2": {
+      "Display": "No"
+     },
+     "3": {
+      "Display": "Not sure"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID19",
+   "SecondaryAttribute": "cc_1_choice",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In this study, an AI persona is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.\n\nFor example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.\n\nYou will not talk to any AI persona in this study. We are asking for your views about them.\n\nWhich of the following best describes an AI persona of a nurse?",
+    "DataExportTag": "cc_1_choice",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "cc_1_choice",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID19",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A real nurse"
+     },
+     "2": {
+      "Display": "A nurse who uses AI tools"
+     },
+     "3": {
+      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
+     },
+     "4": {
+      "Display": "A website run by the NHS"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "EmbeddedField",
+       "LeftOperand": "def_shown",
+       "Operator": "NotEqualTo",
+       "RightOperand": "1",
+       "_HiddenExpression": false,
+       "Type": "Expression",
+       "Description": "If def_shown NotEqualTo 1"
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID20",
+   "SecondaryAttribute": "cc_1_ai",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In this study, an AI persona is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.\n\nFor example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.\n\nYou will not talk to any AI persona in this study. We are asking for your views about them.\n\nWhich of the following best describes an AI persona of a nurse?",
+    "DataExportTag": "cc_1_ai",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "cc_1_ai",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID20",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A real nurse"
+     },
+     "2": {
+      "Display": "A nurse who uses AI tools"
+     },
+     "3": {
+      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
+     },
+     "4": {
+      "Display": "A website run by the NHS"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "EmbeddedField",
+       "LeftOperand": "def_shown",
+       "Operator": "NotEqualTo",
+       "RightOperand": "1",
+       "_HiddenExpression": false,
+       "Type": "Expression",
+       "Description": "If def_shown NotEqualTo 1"
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID21",
+   "SecondaryAttribute": "choice",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Reminder: an AI persona is a computer program trained on text written by people in a profession, set up to answer as they would.\n\nFor each of the following, suppose you wanted advice or information of the kind they give. Would you rather ask the human or their AI persona?\n\nFor the everyday-advice row, would you rather ask an ordinary person or an AI assistant such as ChatGPT?",
+    "DataExportTag": "choice",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "choice",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID21",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "A doctor"
+     },
+     "3": {
+      "Display": "A teacher"
+     },
+     "4": {
+      "Display": "A scientist"
+     },
+     "5": {
+      "Display": "An artist"
+     },
+     "6": {
+      "Display": "Everyday advice (an ordinary person or an AI assistant)"
+     },
+     "7": {
+      "Display": "A priest"
+     },
+     "8": {
+      "Display": "A civil servant"
+     },
+     "9": {
+      "Display": "A banker"
+     },
+     "10": {
+      "Display": "A journalist"
+     },
+     "11": {
+      "Display": "A politician"
+     },
+     "12": {
+      "Display": "A social media influencer"
+     },
+     "13": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "The human"
+     },
+     "2": {
+      "Display": "The AI persona / AI assistant"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2
+    ],
+    "ChoiceDataExportTags": {
+     "1": "choice_nurse",
+     "2": "choice_doctor",
+     "3": "choice_teacher",
+     "4": "choice_scientist",
+     "5": "choice_artist",
+     "6": "choice_ordinary",
+     "7": "choice_priest",
+     "8": "choice_civilservant",
+     "9": "choice_banker",
+     "10": "choice_journalist",
+     "11": "choice_politician",
+     "12": "choice_influencer",
+     "13": "choice_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID22",
+   "SecondaryAttribute": "H_trust",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How much do you trust each of the following to tell the truth?",
+    "DataExportTag": "H_trust",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "H_trust",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID22",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "A doctor"
+     },
+     "3": {
+      "Display": "A teacher"
+     },
+     "4": {
+      "Display": "A scientist"
+     },
+     "5": {
+      "Display": "An artist"
+     },
+     "6": {
+      "Display": "The ordinary man or woman in the street"
+     },
+     "7": {
+      "Display": "A priest"
+     },
+     "8": {
+      "Display": "A civil servant"
+     },
+     "9": {
+      "Display": "A banker"
+     },
+     "10": {
+      "Display": "A journalist"
+     },
+     "11": {
+      "Display": "A politician"
+     },
+     "12": {
+      "Display": "A social media influencer"
+     },
+     "13": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Not at all"
+     },
+     "2": {
+      "Display": "A little"
+     },
+     "3": {
+      "Display": "A moderate amount"
+     },
+     "4": {
+      "Display": "A lot"
+     },
+     "5": {
+      "Display": "Completely"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ChoiceDataExportTags": {
+     "1": "H_trust_nurse",
+     "2": "H_trust_doctor",
+     "3": "H_trust_teacher",
+     "4": "H_trust_scientist",
+     "5": "H_trust_artist",
+     "6": "H_trust_ordinary",
+     "7": "H_trust_priest",
+     "8": "H_trust_civilservant",
+     "9": "H_trust_banker",
+     "10": "H_trust_journalist",
+     "11": "H_trust_politician",
+     "12": "H_trust_influencer",
+     "13": "H_trust_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID23",
+   "SecondaryAttribute": "H_ipsos",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "For each of the following, would you generally trust them to tell the truth, or not?",
+    "DataExportTag": "H_ipsos",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "H_ipsos",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID23",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "A doctor"
+     },
+     "3": {
+      "Display": "A teacher"
+     },
+     "4": {
+      "Display": "A scientist"
+     },
+     "5": {
+      "Display": "An artist"
+     },
+     "6": {
+      "Display": "The ordinary man or woman in the street"
+     },
+     "7": {
+      "Display": "A priest"
+     },
+     "8": {
+      "Display": "A civil servant"
+     },
+     "9": {
+      "Display": "A banker"
+     },
+     "10": {
+      "Display": "A journalist"
+     },
+     "11": {
+      "Display": "A politician"
+     },
+     "12": {
+      "Display": "A social media influencer"
+     },
+     "13": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Yes"
+     },
+     "2": {
+      "Display": "No"
+     },
+     "3": {
+      "Display": "Don't know"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3
+    ],
+    "ChoiceDataExportTags": {
+     "1": "H_ipsos_nurse",
+     "2": "H_ipsos_doctor",
+     "3": "H_ipsos_teacher",
+     "4": "H_ipsos_scientist",
+     "5": "H_ipsos_artist",
+     "6": "H_ipsos_ordinary",
+     "7": "H_ipsos_priest",
+     "8": "H_ipsos_civilservant",
+     "9": "H_ipsos_banker",
+     "10": "H_ipsos_journalist",
+     "11": "H_ipsos_politician",
+     "12": "H_ipsos_influencer",
+     "13": "H_ipsos_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID24",
+   "SecondaryAttribute": "H_help",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "How much do you think each of the following would help or harm the people who go to them for advice or information?",
+    "DataExportTag": "H_help",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "H_help",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID24",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "A doctor"
+     },
+     "3": {
+      "Display": "A teacher"
+     },
+     "4": {
+      "Display": "A scientist"
+     },
+     "5": {
+      "Display": "An artist"
+     },
+     "6": {
+      "Display": "The ordinary man or woman in the street"
+     },
+     "7": {
+      "Display": "A priest"
+     },
+     "8": {
+      "Display": "A civil servant"
+     },
+     "9": {
+      "Display": "A banker"
+     },
+     "10": {
+      "Display": "A journalist"
+     },
+     "11": {
+      "Display": "A politician"
+     },
+     "12": {
+      "Display": "A social media influencer"
+     },
+     "13": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Harm a great deal"
+     },
+     "2": {
+      "Display": "Harm a moderate amount"
+     },
+     "3": {
+      "Display": "Harm a little"
+     },
+     "4": {
+      "Display": "Neither help nor harm"
+     },
+     "5": {
+      "Display": "Help a little"
+     },
+     "6": {
+      "Display": "Help a moderate amount"
+     },
+     "7": {
+      "Display": "Help a great deal"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "ChoiceDataExportTags": {
+     "1": "H_help_nurse",
+     "2": "H_help_doctor",
+     "3": "H_help_teacher",
+     "4": "H_help_scientist",
+     "5": "H_help_artist",
+     "6": "H_help_ordinary",
+     "7": "H_help_priest",
+     "8": "H_help_civilservant",
+     "9": "H_help_banker",
+     "10": "H_help_journalist",
+     "11": "H_help_politician",
+     "12": "H_help_influencer",
+     "13": "H_help_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID25",
+   "SecondaryAttribute": "A_trust",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Reminder: an AI persona is a computer program trained on text written by people in a profession, set up to answer as they would.\n\nHow much do you trust each of the following to tell the truth?",
+    "DataExportTag": "A_trust",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "A_trust",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID25",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "An AI persona of a nurse"
+     },
+     "2": {
+      "Display": "An AI persona of a doctor"
+     },
+     "3": {
+      "Display": "An AI persona of a teacher"
+     },
+     "4": {
+      "Display": "An AI persona of a scientist"
+     },
+     "5": {
+      "Display": "An AI persona of an artist"
+     },
+     "6": {
+      "Display": "An AI assistant (such as ChatGPT)"
+     },
+     "7": {
+      "Display": "An AI persona of a priest"
+     },
+     "8": {
+      "Display": "An AI persona of a civil servant"
+     },
+     "9": {
+      "Display": "An AI persona of a banker"
+     },
+     "10": {
+      "Display": "An AI persona of a journalist"
+     },
+     "11": {
+      "Display": "An AI persona of a politician"
+     },
+     "12": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "13": {
+      "Display": "An AI persona of a musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Not at all"
+     },
+     "2": {
+      "Display": "A little"
+     },
+     "3": {
+      "Display": "A moderate amount"
+     },
+     "4": {
+      "Display": "A lot"
+     },
+     "5": {
+      "Display": "Completely"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ChoiceDataExportTags": {
+     "1": "A_trust_nurse",
+     "2": "A_trust_doctor",
+     "3": "A_trust_teacher",
+     "4": "A_trust_scientist",
+     "5": "A_trust_artist",
+     "6": "A_trust_ordinary",
+     "7": "A_trust_priest",
+     "8": "A_trust_civilservant",
+     "9": "A_trust_banker",
+     "10": "A_trust_journalist",
+     "11": "A_trust_politician",
+     "12": "A_trust_influencer",
+     "13": "A_trust_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID26",
+   "SecondaryAttribute": "A_ipsos",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Reminder: an AI persona is a computer program trained on text written by people in a profession, set up to answer as they would.\n\nFor each of the following, would you generally trust them to tell the truth, or not?",
+    "DataExportTag": "A_ipsos",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "A_ipsos",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID26",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "An AI persona of a nurse"
+     },
+     "2": {
+      "Display": "An AI persona of a doctor"
+     },
+     "3": {
+      "Display": "An AI persona of a teacher"
+     },
+     "4": {
+      "Display": "An AI persona of a scientist"
+     },
+     "5": {
+      "Display": "An AI persona of an artist"
+     },
+     "6": {
+      "Display": "An AI assistant (such as ChatGPT)"
+     },
+     "7": {
+      "Display": "An AI persona of a priest"
+     },
+     "8": {
+      "Display": "An AI persona of a civil servant"
+     },
+     "9": {
+      "Display": "An AI persona of a banker"
+     },
+     "10": {
+      "Display": "An AI persona of a journalist"
+     },
+     "11": {
+      "Display": "An AI persona of a politician"
+     },
+     "12": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "13": {
+      "Display": "An AI persona of a musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Yes"
+     },
+     "2": {
+      "Display": "No"
+     },
+     "3": {
+      "Display": "Don't know"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3
+    ],
+    "ChoiceDataExportTags": {
+     "1": "A_ipsos_nurse",
+     "2": "A_ipsos_doctor",
+     "3": "A_ipsos_teacher",
+     "4": "A_ipsos_scientist",
+     "5": "A_ipsos_artist",
+     "6": "A_ipsos_ordinary",
+     "7": "A_ipsos_priest",
+     "8": "A_ipsos_civilservant",
+     "9": "A_ipsos_banker",
+     "10": "A_ipsos_journalist",
+     "11": "A_ipsos_politician",
+     "12": "A_ipsos_influencer",
+     "13": "A_ipsos_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID27",
+   "SecondaryAttribute": "A_help",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Reminder: an AI persona is a computer program trained on text written by people in a profession, set up to answer as they would.\n\nHow much do you think each of the following would help or harm the people who go to them for advice or information?",
+    "DataExportTag": "A_help",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "A_help",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID27",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "An AI persona of a nurse"
+     },
+     "2": {
+      "Display": "An AI persona of a doctor"
+     },
+     "3": {
+      "Display": "An AI persona of a teacher"
+     },
+     "4": {
+      "Display": "An AI persona of a scientist"
+     },
+     "5": {
+      "Display": "An AI persona of an artist"
+     },
+     "6": {
+      "Display": "An AI assistant (such as ChatGPT)"
+     },
+     "7": {
+      "Display": "An AI persona of a priest"
+     },
+     "8": {
+      "Display": "An AI persona of a civil servant"
+     },
+     "9": {
+      "Display": "An AI persona of a banker"
+     },
+     "10": {
+      "Display": "An AI persona of a journalist"
+     },
+     "11": {
+      "Display": "An AI persona of a politician"
+     },
+     "12": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "13": {
+      "Display": "An AI persona of a musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Answers": {
+     "1": {
+      "Display": "Harm a great deal"
+     },
+     "2": {
+      "Display": "Harm a moderate amount"
+     },
+     "3": {
+      "Display": "Harm a little"
+     },
+     "4": {
+      "Display": "Neither help nor harm"
+     },
+     "5": {
+      "Display": "Help a little"
+     },
+     "6": {
+      "Display": "Help a moderate amount"
+     },
+     "7": {
+      "Display": "Help a great deal"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "ChoiceDataExportTags": {
+     "1": "A_help_nurse",
+     "2": "A_help_doctor",
+     "3": "A_help_teacher",
+     "4": "A_help_scientist",
+     "5": "A_help_artist",
+     "6": "A_help_ordinary",
+     "7": "A_help_priest",
+     "8": "A_help_civilservant",
+     "9": "A_help_banker",
+     "10": "A_help_journalist",
+     "11": "A_help_politician",
+     "12": "A_help_influencer",
+     "13": "A_help_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID28",
+   "SecondaryAttribute": "open_ai",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "You can mention particular professions. (optional)",
+    "DataExportTag": "open_ai",
+    "QuestionType": "TE",
+    "Selector": "FORM",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "open_ai",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID28",
+    "ChoiceOrder": [
+     1,
+     2
+    ],
+    "Choices": {
+     "1": {
+      "Display": "What, if anything, would make you trust AI personas more?"
+     },
+     "2": {
+      "Display": "What, if anything, would make you trust AI personas less?"
+     }
+    },
+    "ChoiceDataExportTags": {
+     "1": "open_more",
+     "2": "open_less"
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID29",
+   "SecondaryAttribute": "attn_2",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "I travel to work by swimming across the Atlantic Ocean every day.",
+    "DataExportTag": "attn_2",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "attn_2",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID29",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Strongly disagree"
+     },
+     "2": {
+      "Display": "Disagree"
+     },
+     "3": {
+      "Display": "Agree"
+     },
+     "4": {
+      "Display": "Strongly agree"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID30",
+   "SecondaryAttribute": "debrief",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "Oxford Internet Institute, University of Oxford  Principal Investigator: Associate Professor Mohsen Mosleh  Research team contact email: edward.anders@jesus.ox.ac.uk\n\nParticipant Debriefing Sheet\n\nStudy title: Trust in professions and their AI personas\n\nThank you\n\nThank you very much for taking part in this study. We greatly appreciate your time and contribution to our research.\n\nStudy purpose and background\n\nThe objective of this study is to understand whether the trust people place in a profession carries over to an AI persona of that profession, and whether this differs between professions. AI chatbots are increasingly set up to answer as a particular kind of professional, such as a doctor or a politician, and people already ask them for advice. Comparing your ratings of human professionals with your ratings of AI personas of the same professions helps us measure how much trust they inherit.\n\nThe AI personas you rated were hypothetical: you did not interact with any real AI system.\n\nYour rights and the use of your data\n\nHow will your data be used? Your responses are analysed along with those of other participants. The data will be used to write academic papers and a doctoral thesis, inform conference presentations, and report to the study's funder. An anonymised version of the data will be shared publicly on the Open Science Framework.\n\nWill you be identifiable? No personally identifying information will be included in any publications. Your data will be combined with that of other participants. Your Prolific ID is removed from the data 30 days after you take part, and we will take every precaution to ensure that you cannot be identified from any research outputs.\n\nWithdrawing your data\n\nIf you do not wish for your data to be used in this research, you have the right to withdraw it. For up to 30 days after taking part, send the researcher a message through Prolific quoting your Prolific ID, and your answers will be deleted. You will still be paid. After 30 days your Prolific ID is removed, so we can no longer identify your answers.\n\nIf you have any concerns\n\nIf you have any questions, concerns or complaints about the study, please contact Edward Anders (edward.anders@jesus.ox.ac.uk) or Associate Professor Mohsen Mosleh (mohsen.mosleh@oii.ox.ac.uk). If you remain unhappy or wish to make a formal complaint, please contact the University of Oxford Research Governance, Ethics &amp; Assurance team at rgea.complaints@admin.ox.ac.uk.\n\nSources of support\n\nIf this study has caused you distress or you would like to talk to someone, you may find the following sources of support helpful:\n\n Samaritans: call 116 123 (free, 24/7) or visit https://www.samaritans.org Mind (mental health charity): https://www.mind.org.uk  Thank you again for your participation. Please click the arrow below to return to Prolific.",
+    "DataExportTag": "debrief",
+    "QuestionType": "DB",
+    "Selector": "TB",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "debrief",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID30",
+    "ChoiceOrder": [],
+    "Choices": {}
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "PROJ",
+   "PrimaryAttribute": "CORE",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": "1.1.0",
+   "Payload": {
+    "ProjectCategory": "CORE",
+    "SchemaVersion": "1.1.0"
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SCO",
+   "PrimaryAttribute": "Scoring",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "ScoringCategories": [],
+    "ScoringCategoryGroups": [],
+    "ScoringSummaryCategory": null,
+    "ScoringSummaryAfterQuestions": 0,
+    "ScoringSummaryAfterSurvey": 0,
+    "DefaultScoringCategory": null,
+    "AutoScoringCategory": null
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "STAT",
+   "PrimaryAttribute": "Survey Statistics",
+   "SecondaryAttribute": null,
+   "TertiaryAttribute": null,
+   "Payload": {
+    "MobileCompatible": true,
+    "ID": "Survey Statistics"
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "QC",
+   "PrimaryAttribute": "Survey Question Count",
+   "SecondaryAttribute": "30",
+   "TertiaryAttribute": null,
+   "Payload": null
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "RS",
+   "PrimaryAttribute": "RS_aiPersonaPilot1",
+   "SecondaryAttribute": "Default Response Set",
+   "TertiaryAttribute": null,
+   "Payload": null
+  }
+ ]
+}
