@@ -1,0 +1,27 @@
+# TODO: add `doi:` (top level) when the archive (e.g. a Zenodo release) exists.
+# TODO: add `date-released:` at the first tagged release.
+cff-version: 1.2.0
+message: "If you use this code or these survey materials, please cite them as below."
+title: "Trust in professions and their AI personas: analysis code and survey materials"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Anders
+    given-names: Edward
+    affiliation: "Oxford Internet Institute, University of Oxford"
+  - family-names: Martel
+    given-names: Cameron
+    affiliation: "Johns Hopkins Carey Business School"
+  - family-names: Mosleh
+    given-names: Mohsen
+    affiliation: "Oxford Internet Institute, University of Oxford"
+repository-code: "https://github.com/eawanders/ai-personas-trust"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - trust
+  - professions
+  - AI personas
+  - survey experiment
+  - pre-registration

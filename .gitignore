@@ -1,0 +1,48 @@
+# ---- Data guards: no participant data ever goes into git -------------------------------
+# Raw Qualtrics exports contain Prolific IDs and free text (personal data).
+data/**
+!data/README.md
+*_qualtrics*.csv
+*qualtrics*export*
+*.sav
+*.dta
+*.xlsx
+*.xls
+*.rds
+*.RData
+*.rda
+# Small hand-made test fixtures are allowed (synthetic only, never real responses)
+!**/tests/fixtures/
+!**/tests/fixtures/**
+
+# Synthetic data, results and figures from the pipeline and power runs
+_synthetic/
+**/build/
+
+# ---- R ------------------------------------------------------------------------------
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+**/renv/library/
+**/renv/local/
+**/renv/cellar/
+**/renv/lock/
+**/renv/python/
+**/renv/sandbox/
+**/renv/staging/
+
+# ---- Python ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- macOS and editors ------------------------------------------------------------------
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp

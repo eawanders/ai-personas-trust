@@ -1,0 +1,2 @@
+# build_qsf.py and qsf_to_html.py use the Python 3 standard library only
+# (html, json, re, sys, pathlib). Nothing to install.
