@@ -23,8 +23,7 @@ EXCLUSIONS <- list(
   attention = "either",    # exclude on failing EITHER pre-treatment check (#19);
                            # "both" = exclude only if both failed; "none"
   strawberry = 4,          # LLM check (#21): drop a wrong answer, or page-submit time
-                           # > this x median. TODO: item wording pending (Cameron / Tom);
-                           # strawberry_correct must then be derived from the answer.
+                           # > this x median. The fields come from derive_strawberry().
   min_pairs = 1            # analyse anyone with >= this many human-AI trust pairs (#16)
 )
 
@@ -38,6 +37,25 @@ read_qualtrics <- function(path) {
 }
 
 # ---- 2. Exclusions, in pre-registered order ---------------------------------------
+# The LLM check (build_qsf.py, page "LLM check") exports two raw fields: `strawberry`, the
+# typed one-word answer, and the page timer `strawberry_t`, which Qualtrics exports as
+# four columns; we use "strawberry_t_Page Submit" (seconds on the page before Next).
+# derive_strawberry() turns them into the two fields the exclusion step uses:
+#   strawberry_correct: 1 if the answer matches STRAWBERRY_ANSWER (case and spaces
+#                       ignored), else 0; an empty answer counts as wrong.
+#   strawberry_time:    the page-submit time in seconds.
+# TODO: STRAWBERRY_ANSWER is a placeholder until Cameron / Tom send the item and its
+# accepted answers.
+STRAWBERRY_ANSWER <- "^strawberr(y|ies)$"
+derive_strawberry <- function(d) {
+  if (!"strawberry_correct" %in% names(d) && "strawberry" %in% names(d))
+    d$strawberry_correct <- as.integer(grepl(STRAWBERRY_ANSWER,
+                                             tolower(trimws(coalesce(d$strawberry, "")))))
+  if (!"strawberry_time" %in% names(d) && "strawberry_t_Page Submit" %in% names(d))
+    d$strawberry_time <- d[["strawberry_t_Page Submit"]]
+  d
+}
+
 # Number of professions with both a human and an AI trust rating, per response.
 n_pairs <- function(d) {
   h <- grep("^H_trust_", names(d), value = TRUE)
@@ -49,7 +67,7 @@ n_pairs <- function(d) {
 # Applies each rule that is switched on in `rules`, in the order above. Returns
 # list(data = the responses kept, log = responses left after each step).
 apply_exclusions <- function(raw, rules = EXCLUSIONS) {
-  d <- raw |>
+  d <- derive_strawberry(raw) |>
     mutate(across(any_of(c("Finished", "Q_RecaptchaScore", "attn_1", "attn_2",
                            "strawberry_correct", "strawberry_time")), as.numeric))
   log <- tibble(step = "Responses received", n = nrow(d))
@@ -71,9 +89,6 @@ apply_exclusions <- function(raw, rules = EXCLUSIONS) {
   pass2 <- d$attn_2 %in% c(1, 2)    # Strongly disagree / Disagree (Atlantic item, now pre-treatment)
   if (rules$attention == "either") d <- step(d, "Passed both attention checks", pass1 & pass2)
   if (rules$attention == "both") d <- step(d, "Passed at least one attention check", pass1 | pass2)
-  # The survey does not yet export strawberry_correct or strawberry_time (see
-  # code/README.md, "Known limits"). Derive them before cleaning real data: without them
-  # this step stops with an error.
   if (!is.null(rules$strawberry)) {
     cutoff <- median(d$strawberry_time, na.rm = TRUE) * rules$strawberry
     d <- step(d, sprintf("Strawberry check: correct and time <= %gx median (%.1f s)",
