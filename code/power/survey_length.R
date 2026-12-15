@@ -5,10 +5,6 @@
 # Sits beside the pipeline. Reads nothing. Writes code/_synthetic/length/items.csv and
 # cuts.csv, and prints minutes per participant, minutes per block and minutes saved per
 # candidate cut.
-# TODO(check): the v4 counts still price five attributes x K professions ("5 attributes
-# x K professions"), but the v4 survey (build_qsf.py) asks two, self-interest and
-# objectivity. The v4 totals therefore overstate the attribute block. Not changed here
-# (comment-only change).
 # Seconds per unit, three settings (fast / central / slow):
 #   grid_row  3 / 4 / 7.5   fast = the v3 design memo's assumption (3 s a row); slow =
 #                           Tourangeau, Couper & Conrad (2004): 8 agree-disagree items in

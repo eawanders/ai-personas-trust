@@ -196,9 +196,8 @@ to_qualtrics <- function(sim, prm, proximity_tags) {
     select(pid, col, choice) |>
     pivot_wider(names_from = col, values_from = choice)
   # attributes: one rating per participant x profession x attribute, e.g. attr_si_nurse.
-  # The v4 survey asks self-interest and objectivity only (build_qsf.py attr_si, attr_obj);
-  # warmth and competence still shape the latent trust scores but are not exported.
-  attrs <- r |> filter(human == 1, profession != "ordinary") |> select(pid, profession, attr_si, attr_obj) |>
+  # All five attributes are exported, as the v4 survey asks them (build_qsf.py attr_*).
+  attrs <- r |> filter(human == 1, profession != "ordinary") |> select(pid, profession, starts_with("attr_")) |>
     pivot_longer(starts_with("attr_"), names_to = "a") |>
     mutate(col = paste(a, profession, sep = "_")) |>
     select(pid, col, value) |>

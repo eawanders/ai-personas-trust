@@ -17,9 +17,6 @@ dir.create(PATHS$power, recursive = TRUE, showWarnings = FALSE)
 
 # ---- 1. One simulated dataset with no H4 effect: H4, attribute, priming and
 # rationalisation tests ----
-# TODO(check): ex fits warm, comp, obj and pers, but attr_within() in models.R now makes
-# within-person columns only for ATTRIBUTES (si, obj). fit_attribute(r, "warm") fails,
-# so tryCatch() below drops every simulation. Not fixed here (comment-only change).
 one <- function(i) {
   prm <- set_scenario("small", list(h4 = 0, priming = 0))
   sim <- simulate_long(profession_set(20), n, prm, include_baseline = FALSE, seed = 9e6 + i)

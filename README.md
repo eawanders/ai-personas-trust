@@ -15,7 +15,8 @@ Business School), Mohsen Mosleh (Oxford Internet Institute).
 1-5 trust scale: once as the human professional, once as "an AI persona of" that
 profession. The human-AI gap is human trust minus AI-persona trust. Four pre-registered
 hypotheses ask how big the gap is and what it depends on. Participants also rate each
-profession on two attributes, self-interest and objectivity, either before or after the
+profession on five attributes (self-interest, warmth, competence, objectivity, need for
+personalisation), either before or after the
 trust ratings (random, 50/50).
 
 **The pipeline.** Until real data arrive, step 1 makes fake data in the real Qualtrics
