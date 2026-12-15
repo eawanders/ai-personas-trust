@@ -1,7 +1,7 @@
 {
  "SurveyEntry": {
   "SurveyID": "SV_aiPersonaPilot1",
-  "SurveyName": "AI Personas Trust Pilot (v3 draft)",
+  "SurveyName": "AI Personas Trust Pilot (v4 draft)",
   "SurveyDescription": null,
   "SurveyOwnerID": "UR_OWNERIDNOTSET",
   "SurveyBrandID": "oii",
@@ -141,7 +141,7 @@
     },
     "5": {
      "Type": "Standard",
-     "Description": "Covariates: domain attitudes",
+     "Description": "Covariates: dispositions",
      "ID": "BL_06xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -149,8 +149,15 @@
        "QuestionID": "QID14"
       },
       {
+       "Type": "Page Break"
+      },
+      {
        "Type": "Question",
        "QuestionID": "QID15"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID16"
       }
      ],
      "Options": {
@@ -160,23 +167,12 @@
     },
     "6": {
      "Type": "Standard",
-     "Description": "Covariates: dispositions",
+     "Description": "Attention checks",
      "ID": "BL_07xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID16"
-      },
-      {
-       "Type": "Page Break"
-      },
-      {
-       "Type": "Question",
        "QuestionID": "QID17"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID18"
       }
      ],
      "Options": {
@@ -186,12 +182,15 @@
     },
     "7": {
      "Type": "Standard",
-     "Description": "Attention checks",
+     "Description": "AI persona definition and check (choice)",
      "ID": "BL_08xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID19"
+       "QuestionID": "QID18"
+      },
+      {
+       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -201,12 +200,12 @@
     },
     "8": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (choice)",
+     "Description": "AI persona definition and check (ai)",
      "ID": "BL_09xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID20"
+       "QuestionID": "QID19"
       },
       {
        "Type": "Page Break"
@@ -219,15 +218,12 @@
     },
     "9": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (ai)",
+     "Description": "Choice",
      "ID": "BL_10xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID21"
-      },
-      {
-       "Type": "Page Break"
+       "QuestionID": "QID20"
       }
      ],
      "Options": {
@@ -237,8 +233,23 @@
     },
     "10": {
      "Type": "Standard",
-     "Description": "Choice",
+     "Description": "H: trust",
      "ID": "BL_11xxxxxxxxxxxxx",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID21"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "11": {
+     "Type": "Standard",
+     "Description": "H: Ipsos",
+     "ID": "BL_12xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -250,10 +261,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "11": {
+    "12": {
      "Type": "Standard",
-     "Description": "H: trust",
-     "ID": "BL_12xxxxxxxxxxxxx",
+     "Description": "H: help or harm",
+     "ID": "BL_13xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -265,10 +276,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "12": {
+    "13": {
      "Type": "Standard",
-     "Description": "H: Ipsos",
-     "ID": "BL_13xxxxxxxxxxxxx",
+     "Description": "A: trust",
+     "ID": "BL_14xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -280,10 +291,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "13": {
+    "14": {
      "Type": "Standard",
-     "Description": "H: help or harm",
-     "ID": "BL_14xxxxxxxxxxxxx",
+     "Description": "A: Ipsos",
+     "ID": "BL_15xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -295,10 +306,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "14": {
+    "15": {
      "Type": "Standard",
-     "Description": "A: trust",
-     "ID": "BL_15xxxxxxxxxxxxx",
+     "Description": "A: help or harm",
+     "ID": "BL_16xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -310,10 +321,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "15": {
+    "16": {
      "Type": "Standard",
-     "Description": "A: Ipsos",
-     "ID": "BL_16xxxxxxxxxxxxx",
+     "Description": "Attributes: self-interest",
+     "ID": "BL_17xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -325,10 +336,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "16": {
+    "17": {
      "Type": "Standard",
-     "Description": "A: help or harm",
-     "ID": "BL_17xxxxxxxxxxxxx",
+     "Description": "Attributes: objectivity",
+     "ID": "BL_18xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -340,10 +351,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "17": {
+    "18": {
      "Type": "Standard",
      "Description": "Open questions",
-     "ID": "BL_18xxxxxxxxxxxxx",
+     "ID": "BL_19xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -355,10 +366,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "18": {
+    "19": {
      "Type": "Standard",
      "Description": "Debrief",
-     "ID": "BL_19xxxxxxxxxxxxx",
+     "ID": "BL_20xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -420,8 +431,8 @@
      },
      {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_10",
-      "SubSet": 6,
+      "FlowID": "FL_9",
+      "SubSet": 5,
       "EvenPresentation": false,
       "Flow": [
        {
@@ -453,67 +464,54 @@
         "ID": "BL_06xxxxxxxxxxxxx",
         "FlowID": "FL_8",
         "Autofill": []
-       },
-       {
-        "Type": "Standard",
-        "ID": "BL_07xxxxxxxxxxxxx",
-        "FlowID": "FL_9",
-        "Autofill": []
        }
       ]
      },
      {
       "Type": "Standard",
-      "ID": "BL_08xxxxxxxxxxxxx",
-      "FlowID": "FL_11",
+      "ID": "BL_07xxxxxxxxxxxxx",
+      "FlowID": "FL_10",
       "Autofill": []
      },
      {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_34",
+      "FlowID": "FL_42",
       "SubSet": 2,
       "EvenPresentation": false,
       "Flow": [
        {
         "Type": "Group",
-        "FlowID": "FL_16",
-        "Description": "Choice",
+        "FlowID": "FL_15",
+        "Description": "Attributes",
         "Flow": [
          {
-          "Type": "Standard",
-          "ID": "BL_09xxxxxxxxxxxxx",
-          "FlowID": "FL_12",
-          "Autofill": []
-         },
-         {
-          "Type": "EmbeddedData",
+          "Type": "BlockRandomizer",
           "FlowID": "FL_13",
-          "EmbeddedData": [
+          "SubSet": 2,
+          "EvenPresentation": false,
+          "Flow": [
            {
-            "Description": "def_shown",
-            "Type": "Custom",
-            "Field": "def_shown",
-            "VariableType": "String",
-            "DataVisibility": {},
-            "AnalyzeText": false,
-            "Value": "1"
+            "Type": "Standard",
+            "ID": "BL_17xxxxxxxxxxxxx",
+            "FlowID": "FL_11",
+            "Autofill": []
+           },
+           {
+            "Type": "Standard",
+            "ID": "BL_18xxxxxxxxxxxxx",
+            "FlowID": "FL_12",
+            "Autofill": []
            }
           ]
          },
          {
-          "Type": "Standard",
-          "ID": "BL_11xxxxxxxxxxxxx",
-          "FlowID": "FL_14",
-          "Autofill": []
-         },
-         {
           "Type": "EmbeddedData",
-          "FlowID": "FL_15",
+          "FlowID": "FL_14",
           "EmbeddedData": [
            {
-            "Description": "choice_done",
+            "Description": "attr_done",
             "Type": "Custom",
-            "Field": "choice_done",
+            "Field": "attr_done",
             "VariableType": "String",
             "DataVisibility": {},
             "AnalyzeText": false,
@@ -525,107 +523,44 @@
        },
        {
         "Type": "Group",
-        "FlowID": "FL_33",
-        "Description": "Ratings",
+        "FlowID": "FL_41",
+        "Description": "Core",
         "Flow": [
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_17",
+          "FlowID": "FL_16",
           "EmbeddedData": [
            {
-            "Description": "choice_first",
+            "Description": "attr_first",
             "Type": "Custom",
-            "Field": "choice_first",
+            "Field": "attr_first",
             "VariableType": "String",
             "DataVisibility": {},
             "AnalyzeText": false,
-            "Value": "${e://Field/choice_done}"
+            "Value": "${e://Field/attr_done}"
            }
           ]
          },
          {
           "Type": "BlockRandomizer",
-          "FlowID": "FL_32",
+          "FlowID": "FL_39",
           "SubSet": 2,
           "EvenPresentation": false,
           "Flow": [
            {
             "Type": "Group",
-            "FlowID": "FL_23",
-            "Description": "Human block",
+            "FlowID": "FL_21",
+            "Description": "Choice",
             "Flow": [
-             {
-              "Type": "BlockRandomizer",
-              "FlowID": "FL_21",
-              "SubSet": 3,
-              "EvenPresentation": false,
-              "Flow": [
-               {
-                "Type": "Standard",
-                "ID": "BL_12xxxxxxxxxxxxx",
-                "FlowID": "FL_18",
-                "Autofill": []
-               },
-               {
-                "Type": "Standard",
-                "ID": "BL_13xxxxxxxxxxxxx",
-                "FlowID": "FL_19",
-                "Autofill": []
-               },
-               {
-                "Type": "Standard",
-                "ID": "BL_14xxxxxxxxxxxxx",
-                "FlowID": "FL_20",
-                "Autofill": []
-               }
-              ]
-             },
-             {
-              "Type": "EmbeddedData",
-              "FlowID": "FL_22",
-              "EmbeddedData": [
-               {
-                "Description": "human_done",
-                "Type": "Custom",
-                "Field": "human_done",
-                "VariableType": "String",
-                "DataVisibility": {},
-                "AnalyzeText": false,
-                "Value": "1"
-               }
-              ]
-             }
-            ]
-           },
-           {
-            "Type": "Group",
-            "FlowID": "FL_31",
-            "Description": "AI block",
-            "Flow": [
-             {
-              "Type": "EmbeddedData",
-              "FlowID": "FL_24",
-              "EmbeddedData": [
-               {
-                "Description": "human_first",
-                "Type": "Custom",
-                "Field": "human_first",
-                "VariableType": "String",
-                "DataVisibility": {},
-                "AnalyzeText": false,
-                "Value": "${e://Field/human_done}"
-               }
-              ]
-             },
              {
               "Type": "Standard",
-              "ID": "BL_10xxxxxxxxxxxxx",
-              "FlowID": "FL_25",
+              "ID": "BL_08xxxxxxxxxxxxx",
+              "FlowID": "FL_17",
               "Autofill": []
              },
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_26",
+              "FlowID": "FL_18",
               "EmbeddedData": [
                {
                 "Description": "def_shown",
@@ -639,34 +574,182 @@
               ]
              },
              {
+              "Type": "Standard",
+              "ID": "BL_10xxxxxxxxxxxxx",
+              "FlowID": "FL_19",
+              "Autofill": []
+             },
+             {
+              "Type": "EmbeddedData",
+              "FlowID": "FL_20",
+              "EmbeddedData": [
+               {
+                "Description": "choice_done",
+                "Type": "Custom",
+                "Field": "choice_done",
+                "VariableType": "String",
+                "DataVisibility": {},
+                "AnalyzeText": false,
+                "Value": "1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "Type": "Group",
+            "FlowID": "FL_38",
+            "Description": "Ratings",
+            "Flow": [
+             {
+              "Type": "EmbeddedData",
+              "FlowID": "FL_22",
+              "EmbeddedData": [
+               {
+                "Description": "choice_first",
+                "Type": "Custom",
+                "Field": "choice_first",
+                "VariableType": "String",
+                "DataVisibility": {},
+                "AnalyzeText": false,
+                "Value": "${e://Field/choice_done}"
+               }
+              ]
+             },
+             {
               "Type": "BlockRandomizer",
-              "FlowID": "FL_30",
-              "SubSet": 3,
+              "FlowID": "FL_37",
+              "SubSet": 2,
               "EvenPresentation": false,
               "Flow": [
                {
-                "Type": "Standard",
-                "ID": "BL_15xxxxxxxxxxxxx",
-                "FlowID": "FL_27",
-                "Autofill": []
-               },
-               {
-                "Type": "Standard",
-                "ID": "BL_16xxxxxxxxxxxxx",
+                "Type": "Group",
                 "FlowID": "FL_28",
-                "Autofill": []
+                "Description": "Human block",
+                "Flow": [
+                 {
+                  "Type": "BlockRandomizer",
+                  "FlowID": "FL_26",
+                  "SubSet": 3,
+                  "EvenPresentation": false,
+                  "Flow": [
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_11xxxxxxxxxxxxx",
+                    "FlowID": "FL_23",
+                    "Autofill": []
+                   },
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_12xxxxxxxxxxxxx",
+                    "FlowID": "FL_24",
+                    "Autofill": []
+                   },
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_13xxxxxxxxxxxxx",
+                    "FlowID": "FL_25",
+                    "Autofill": []
+                   }
+                  ]
+                 },
+                 {
+                  "Type": "EmbeddedData",
+                  "FlowID": "FL_27",
+                  "EmbeddedData": [
+                   {
+                    "Description": "human_done",
+                    "Type": "Custom",
+                    "Field": "human_done",
+                    "VariableType": "String",
+                    "DataVisibility": {},
+                    "AnalyzeText": false,
+                    "Value": "1"
+                   }
+                  ]
+                 }
+                ]
                },
                {
-                "Type": "Standard",
-                "ID": "BL_17xxxxxxxxxxxxx",
-                "FlowID": "FL_29",
-                "Autofill": []
+                "Type": "Group",
+                "FlowID": "FL_36",
+                "Description": "AI block",
+                "Flow": [
+                 {
+                  "Type": "EmbeddedData",
+                  "FlowID": "FL_29",
+                  "EmbeddedData": [
+                   {
+                    "Description": "human_first",
+                    "Type": "Custom",
+                    "Field": "human_first",
+                    "VariableType": "String",
+                    "DataVisibility": {},
+                    "AnalyzeText": false,
+                    "Value": "${e://Field/human_done}"
+                   }
+                  ]
+                 },
+                 {
+                  "Type": "Standard",
+                  "ID": "BL_09xxxxxxxxxxxxx",
+                  "FlowID": "FL_30",
+                  "Autofill": []
+                 },
+                 {
+                  "Type": "EmbeddedData",
+                  "FlowID": "FL_31",
+                  "EmbeddedData": [
+                   {
+                    "Description": "def_shown",
+                    "Type": "Custom",
+                    "Field": "def_shown",
+                    "VariableType": "String",
+                    "DataVisibility": {},
+                    "AnalyzeText": false,
+                    "Value": "1"
+                   }
+                  ]
+                 },
+                 {
+                  "Type": "BlockRandomizer",
+                  "FlowID": "FL_35",
+                  "SubSet": 3,
+                  "EvenPresentation": false,
+                  "Flow": [
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_14xxxxxxxxxxxxx",
+                    "FlowID": "FL_32",
+                    "Autofill": []
+                   },
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_15xxxxxxxxxxxxx",
+                    "FlowID": "FL_33",
+                    "Autofill": []
+                   },
+                   {
+                    "Type": "Standard",
+                    "ID": "BL_16xxxxxxxxxxxxx",
+                    "FlowID": "FL_34",
+                    "Autofill": []
+                   }
+                  ]
+                 }
+                ]
                }
               ]
              }
             ]
            }
           ]
+         },
+         {
+          "Type": "Standard",
+          "ID": "BL_19xxxxxxxxxxxxx",
+          "FlowID": "FL_40",
+          "Autofill": []
          }
         ]
        }
@@ -674,23 +757,17 @@
      },
      {
       "Type": "Standard",
-      "ID": "BL_18xxxxxxxxxxxxx",
-      "FlowID": "FL_35",
-      "Autofill": []
-     },
-     {
-      "Type": "Standard",
-      "ID": "BL_19xxxxxxxxxxxxx",
-      "FlowID": "FL_36",
+      "ID": "BL_20xxxxxxxxxxxxx",
+      "FlowID": "FL_43",
       "Autofill": []
      },
      {
       "Type": "EndSurvey",
-      "FlowID": "FL_37"
+      "FlowID": "FL_44"
      }
     ],
     "Properties": {
-     "Count": 37
+     "Count": 44
     }
    }
   },
@@ -716,7 +793,7 @@
     "PartialDeletion": "+1 week",
     "PreviousButton": "",
     "NextButton": " → ",
-    "SurveyTitle": "AI Personas Trust Pilot (v3 draft)",
+    "SurveyTitle": "AI Personas Trust Pilot (v4 draft)",
     "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet Institute) about how much people trust different professions and AI personas of those professions. It takes about 15 minutes.",
     "SurveyLanguage": "EN-GB",
     "ShowExportTags": "false"
@@ -1602,39 +1679,63 @@
       "Display": "A nurse"
      },
      "2": {
-      "Display": "A doctor"
+      "Display": "An engineer"
      },
      "3": {
-      "Display": "A teacher"
+      "Display": "A doctor"
      },
      "4": {
-      "Display": "A scientist"
+      "Display": "A teacher"
      },
      "5": {
-      "Display": "An artist"
+      "Display": "A scientist"
      },
      "6": {
-      "Display": "A priest"
+      "Display": "A judge"
      },
      "7": {
-      "Display": "A civil servant"
+      "Display": "An artist"
      },
      "8": {
-      "Display": "A banker"
+      "Display": "A priest"
      },
      "9": {
-      "Display": "A journalist"
+      "Display": "A civil servant"
      },
      "10": {
-      "Display": "A politician"
+      "Display": "A police officer"
      },
      "11": {
-      "Display": "A social media influencer"
+      "Display": "A banker"
      },
      "12": {
-      "Display": "A musician"
+      "Display": "A private residential landlord"
      },
      "13": {
+      "Display": "An estate agent"
+     },
+     "14": {
+      "Display": "A business leader"
+     },
+     "15": {
+      "Display": "A journalist"
+     },
+     "16": {
+      "Display": "An advertising executive"
+     },
+     "17": {
+      "Display": "A government minister"
+     },
+     "18": {
+      "Display": "A politician"
+     },
+     "19": {
+      "Display": "A social media influencer"
+     },
+     "20": {
+      "Display": "A musician"
+     },
+     "21": {
       "Display": "None of these",
       "ExclusiveAnswer": true
      }
@@ -1652,7 +1753,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ]
    }
   },
@@ -1660,159 +1769,6 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID14",
-   "SecondaryAttribute": "vaccines",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "How much do you agree or disagree with the following?",
-    "DataExportTag": "vaccines",
-    "QuestionType": "Matrix",
-    "Selector": "Likert",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText",
-     "TextPosition": "inline",
-     "ChoiceColumnWidth": 30,
-     "RepeatHeaders": "none",
-     "WhiteSpace": "OFF",
-     "MobileFirst": true
-    },
-    "QuestionDescription": "vaccines",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID14",
-    "SubSelector": "SingleAnswer",
-    "Choices": {
-     "1": {
-      "Display": "Overall I think vaccines are safe."
-     },
-     "2": {
-      "Display": "Vaccines are important for children to have."
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2
-    ],
-    "Answers": {
-     "1": {
-      "Display": "Strongly agree"
-     },
-     "2": {
-      "Display": "Tend to agree"
-     },
-     "3": {
-      "Display": "Do not know"
-     },
-     "4": {
-      "Display": "Tend to disagree"
-     },
-     "5": {
-      "Display": "Strongly disagree"
-     }
-    },
-    "AnswerOrder": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "ChoiceDataExportTags": {
-     "1": "vax_safe",
-     "2": "vax_children"
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID15",
-   "SecondaryAttribute": "tax_spend",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Using the 0 to 10 scale below, where the end marked 0 means that government should cut taxes a lot and spend much less on health and social services, and the end marked 10 means that government should raise taxes a lot and spend much more on health and social services, where would you place yourself on this scale?",
-    "DataExportTag": "tax_spend",
-    "QuestionType": "MC",
-    "Selector": "SAHR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "tax_spend",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID15",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "0"
-     },
-     "2": {
-      "Display": "1"
-     },
-     "3": {
-      "Display": "2"
-     },
-     "4": {
-      "Display": "3"
-     },
-     "5": {
-      "Display": "4"
-     },
-     "6": {
-      "Display": "5"
-     },
-     "7": {
-      "Display": "6"
-     },
-     "8": {
-      "Display": "7"
-     },
-     "9": {
-      "Display": "8"
-     },
-     "10": {
-      "Display": "9"
-     },
-     "11": {
-      "Display": "10"
-     },
-     "12": {
-      "Display": "Don't know"
-     },
-     "13": {
-      "Display": "Prefer not to say"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13
-    ]
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID16",
    "SecondaryAttribute": "cmq",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1836,7 +1792,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID16",
+    "QuestionID": "QID14",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -1906,7 +1862,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID17",
+   "PrimaryAttribute": "QID15",
    "SecondaryAttribute": "crt",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1925,7 +1881,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID17",
+    "QuestionID": "QID15",
     "ChoiceOrder": [
      1,
      2,
@@ -1957,7 +1913,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID18",
+   "PrimaryAttribute": "QID16",
    "SecondaryAttribute": "crt_seen",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1976,7 +1932,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID18",
+    "QuestionID": "QID16",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1999,7 +1955,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID19",
+   "PrimaryAttribute": "QID17",
    "SecondaryAttribute": "attn_2",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2018,7 +1974,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID19",
+    "QuestionID": "QID17",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2045,7 +2001,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID20",
+   "PrimaryAttribute": "QID18",
    "SecondaryAttribute": "cc_1_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2065,7 +2021,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID20",
+    "QuestionID": "QID18",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2108,7 +2064,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID21",
+   "PrimaryAttribute": "QID19",
    "SecondaryAttribute": "cc_1_ai",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2128,7 +2084,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID21",
+    "QuestionID": "QID19",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2171,7 +2127,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID22",
+   "PrimaryAttribute": "QID20",
    "SecondaryAttribute": "choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2195,46 +2151,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID22",
+    "QuestionID": "QID20",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "A nurse"
      },
      "2": {
-      "Display": "A doctor"
+      "Display": "An engineer"
      },
      "3": {
-      "Display": "A teacher"
+      "Display": "A doctor"
      },
      "4": {
-      "Display": "A scientist"
+      "Display": "A teacher"
      },
      "5": {
-      "Display": "An artist"
+      "Display": "A scientist"
      },
      "6": {
-      "Display": "Everyday advice (an ordinary person or an AI assistant)"
+      "Display": "A judge"
      },
      "7": {
-      "Display": "A priest"
+      "Display": "An artist"
      },
      "8": {
-      "Display": "A civil servant"
+      "Display": "Everyday advice (an ordinary person or an AI assistant)"
      },
      "9": {
-      "Display": "A banker"
+      "Display": "A priest"
      },
      "10": {
-      "Display": "A journalist"
+      "Display": "A civil servant"
      },
      "11": {
-      "Display": "A politician"
+      "Display": "A police officer"
      },
      "12": {
-      "Display": "A social media influencer"
+      "Display": "A banker"
      },
      "13": {
+      "Display": "A private residential landlord"
+     },
+     "14": {
+      "Display": "An estate agent"
+     },
+     "15": {
+      "Display": "A business leader"
+     },
+     "16": {
+      "Display": "A journalist"
+     },
+     "17": {
+      "Display": "An advertising executive"
+     },
+     "18": {
+      "Display": "A government minister"
+     },
+     "19": {
+      "Display": "A politician"
+     },
+     "20": {
+      "Display": "A social media influencer"
+     },
+     "21": {
       "Display": "A musician"
      }
     },
@@ -2251,7 +2231,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2267,18 +2255,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "choice_nurse",
-     "2": "choice_doctor",
-     "3": "choice_teacher",
-     "4": "choice_scientist",
-     "5": "choice_artist",
-     "6": "choice_ordinary",
-     "7": "choice_priest",
-     "8": "choice_civilservant",
-     "9": "choice_banker",
-     "10": "choice_journalist",
-     "11": "choice_politician",
-     "12": "choice_influencer",
-     "13": "choice_musician"
+     "2": "choice_engineer",
+     "3": "choice_doctor",
+     "4": "choice_teacher",
+     "5": "choice_scientist",
+     "6": "choice_judge",
+     "7": "choice_artist",
+     "8": "choice_ordinary",
+     "9": "choice_priest",
+     "10": "choice_civilservant",
+     "11": "choice_police",
+     "12": "choice_banker",
+     "13": "choice_landlord",
+     "14": "choice_estateagent",
+     "15": "choice_businessleader",
+     "16": "choice_journalist",
+     "17": "choice_adexec",
+     "18": "choice_minister",
+     "19": "choice_politician",
+     "20": "choice_influencer",
+     "21": "choice_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2290,7 +2286,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID23",
+   "PrimaryAttribute": "QID21",
    "SecondaryAttribute": "H_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2314,46 +2310,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID23",
+    "QuestionID": "QID21",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "A nurse"
      },
      "2": {
-      "Display": "A doctor"
+      "Display": "An engineer"
      },
      "3": {
-      "Display": "A teacher"
+      "Display": "A doctor"
      },
      "4": {
-      "Display": "A scientist"
+      "Display": "A teacher"
      },
      "5": {
-      "Display": "An artist"
+      "Display": "A scientist"
      },
      "6": {
-      "Display": "The ordinary man or woman in the street"
+      "Display": "A judge"
      },
      "7": {
-      "Display": "A priest"
+      "Display": "An artist"
      },
      "8": {
-      "Display": "A civil servant"
+      "Display": "The ordinary man or woman in the street"
      },
      "9": {
-      "Display": "A banker"
+      "Display": "A priest"
      },
      "10": {
-      "Display": "A journalist"
+      "Display": "A civil servant"
      },
      "11": {
-      "Display": "A politician"
+      "Display": "A police officer"
      },
      "12": {
-      "Display": "A social media influencer"
+      "Display": "A banker"
      },
      "13": {
+      "Display": "A private residential landlord"
+     },
+     "14": {
+      "Display": "An estate agent"
+     },
+     "15": {
+      "Display": "A business leader"
+     },
+     "16": {
+      "Display": "A journalist"
+     },
+     "17": {
+      "Display": "An advertising executive"
+     },
+     "18": {
+      "Display": "A government minister"
+     },
+     "19": {
+      "Display": "A politician"
+     },
+     "20": {
+      "Display": "A social media influencer"
+     },
+     "21": {
       "Display": "A musician"
      }
     },
@@ -2370,7 +2390,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2398,18 +2426,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "H_trust_nurse",
-     "2": "H_trust_doctor",
-     "3": "H_trust_teacher",
-     "4": "H_trust_scientist",
-     "5": "H_trust_artist",
-     "6": "H_trust_ordinary",
-     "7": "H_trust_priest",
-     "8": "H_trust_civilservant",
-     "9": "H_trust_banker",
-     "10": "H_trust_journalist",
-     "11": "H_trust_politician",
-     "12": "H_trust_influencer",
-     "13": "H_trust_musician"
+     "2": "H_trust_engineer",
+     "3": "H_trust_doctor",
+     "4": "H_trust_teacher",
+     "5": "H_trust_scientist",
+     "6": "H_trust_judge",
+     "7": "H_trust_artist",
+     "8": "H_trust_ordinary",
+     "9": "H_trust_priest",
+     "10": "H_trust_civilservant",
+     "11": "H_trust_police",
+     "12": "H_trust_banker",
+     "13": "H_trust_landlord",
+     "14": "H_trust_estateagent",
+     "15": "H_trust_businessleader",
+     "16": "H_trust_journalist",
+     "17": "H_trust_adexec",
+     "18": "H_trust_minister",
+     "19": "H_trust_politician",
+     "20": "H_trust_influencer",
+     "21": "H_trust_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2421,7 +2457,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID24",
+   "PrimaryAttribute": "QID22",
    "SecondaryAttribute": "H_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2445,46 +2481,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID24",
+    "QuestionID": "QID22",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "A nurse"
      },
      "2": {
-      "Display": "A doctor"
+      "Display": "An engineer"
      },
      "3": {
-      "Display": "A teacher"
+      "Display": "A doctor"
      },
      "4": {
-      "Display": "A scientist"
+      "Display": "A teacher"
      },
      "5": {
-      "Display": "An artist"
+      "Display": "A scientist"
      },
      "6": {
-      "Display": "The ordinary man or woman in the street"
+      "Display": "A judge"
      },
      "7": {
-      "Display": "A priest"
+      "Display": "An artist"
      },
      "8": {
-      "Display": "A civil servant"
+      "Display": "The ordinary man or woman in the street"
      },
      "9": {
-      "Display": "A banker"
+      "Display": "A priest"
      },
      "10": {
-      "Display": "A journalist"
+      "Display": "A civil servant"
      },
      "11": {
-      "Display": "A politician"
+      "Display": "A police officer"
      },
      "12": {
-      "Display": "A social media influencer"
+      "Display": "A banker"
      },
      "13": {
+      "Display": "A private residential landlord"
+     },
+     "14": {
+      "Display": "An estate agent"
+     },
+     "15": {
+      "Display": "A business leader"
+     },
+     "16": {
+      "Display": "A journalist"
+     },
+     "17": {
+      "Display": "An advertising executive"
+     },
+     "18": {
+      "Display": "A government minister"
+     },
+     "19": {
+      "Display": "A politician"
+     },
+     "20": {
+      "Display": "A social media influencer"
+     },
+     "21": {
       "Display": "A musician"
      }
     },
@@ -2501,7 +2561,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2521,18 +2589,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "H_ipsos_nurse",
-     "2": "H_ipsos_doctor",
-     "3": "H_ipsos_teacher",
-     "4": "H_ipsos_scientist",
-     "5": "H_ipsos_artist",
-     "6": "H_ipsos_ordinary",
-     "7": "H_ipsos_priest",
-     "8": "H_ipsos_civilservant",
-     "9": "H_ipsos_banker",
-     "10": "H_ipsos_journalist",
-     "11": "H_ipsos_politician",
-     "12": "H_ipsos_influencer",
-     "13": "H_ipsos_musician"
+     "2": "H_ipsos_engineer",
+     "3": "H_ipsos_doctor",
+     "4": "H_ipsos_teacher",
+     "5": "H_ipsos_scientist",
+     "6": "H_ipsos_judge",
+     "7": "H_ipsos_artist",
+     "8": "H_ipsos_ordinary",
+     "9": "H_ipsos_priest",
+     "10": "H_ipsos_civilservant",
+     "11": "H_ipsos_police",
+     "12": "H_ipsos_banker",
+     "13": "H_ipsos_landlord",
+     "14": "H_ipsos_estateagent",
+     "15": "H_ipsos_businessleader",
+     "16": "H_ipsos_journalist",
+     "17": "H_ipsos_adexec",
+     "18": "H_ipsos_minister",
+     "19": "H_ipsos_politician",
+     "20": "H_ipsos_influencer",
+     "21": "H_ipsos_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2544,7 +2620,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID25",
+   "PrimaryAttribute": "QID23",
    "SecondaryAttribute": "H_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2568,46 +2644,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID25",
+    "QuestionID": "QID23",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "A nurse"
      },
      "2": {
-      "Display": "A doctor"
+      "Display": "An engineer"
      },
      "3": {
-      "Display": "A teacher"
+      "Display": "A doctor"
      },
      "4": {
-      "Display": "A scientist"
+      "Display": "A teacher"
      },
      "5": {
-      "Display": "An artist"
+      "Display": "A scientist"
      },
      "6": {
-      "Display": "The ordinary man or woman in the street"
+      "Display": "A judge"
      },
      "7": {
-      "Display": "A priest"
+      "Display": "An artist"
      },
      "8": {
-      "Display": "A civil servant"
+      "Display": "The ordinary man or woman in the street"
      },
      "9": {
-      "Display": "A banker"
+      "Display": "A priest"
      },
      "10": {
-      "Display": "A journalist"
+      "Display": "A civil servant"
      },
      "11": {
-      "Display": "A politician"
+      "Display": "A police officer"
      },
      "12": {
-      "Display": "A social media influencer"
+      "Display": "A banker"
      },
      "13": {
+      "Display": "A private residential landlord"
+     },
+     "14": {
+      "Display": "An estate agent"
+     },
+     "15": {
+      "Display": "A business leader"
+     },
+     "16": {
+      "Display": "A journalist"
+     },
+     "17": {
+      "Display": "An advertising executive"
+     },
+     "18": {
+      "Display": "A government minister"
+     },
+     "19": {
+      "Display": "A politician"
+     },
+     "20": {
+      "Display": "A social media influencer"
+     },
+     "21": {
       "Display": "A musician"
      }
     },
@@ -2624,7 +2724,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2660,18 +2768,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "H_help_nurse",
-     "2": "H_help_doctor",
-     "3": "H_help_teacher",
-     "4": "H_help_scientist",
-     "5": "H_help_artist",
-     "6": "H_help_ordinary",
-     "7": "H_help_priest",
-     "8": "H_help_civilservant",
-     "9": "H_help_banker",
-     "10": "H_help_journalist",
-     "11": "H_help_politician",
-     "12": "H_help_influencer",
-     "13": "H_help_musician"
+     "2": "H_help_engineer",
+     "3": "H_help_doctor",
+     "4": "H_help_teacher",
+     "5": "H_help_scientist",
+     "6": "H_help_judge",
+     "7": "H_help_artist",
+     "8": "H_help_ordinary",
+     "9": "H_help_priest",
+     "10": "H_help_civilservant",
+     "11": "H_help_police",
+     "12": "H_help_banker",
+     "13": "H_help_landlord",
+     "14": "H_help_estateagent",
+     "15": "H_help_businessleader",
+     "16": "H_help_journalist",
+     "17": "H_help_adexec",
+     "18": "H_help_minister",
+     "19": "H_help_politician",
+     "20": "H_help_influencer",
+     "21": "H_help_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2683,7 +2799,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID26",
+   "PrimaryAttribute": "QID24",
    "SecondaryAttribute": "A_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2707,46 +2823,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID26",
+    "QuestionID": "QID24",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "An AI persona of a nurse"
      },
      "2": {
-      "Display": "An AI persona of a doctor"
+      "Display": "An AI persona of an engineer"
      },
      "3": {
-      "Display": "An AI persona of a teacher"
+      "Display": "An AI persona of a doctor"
      },
      "4": {
-      "Display": "An AI persona of a scientist"
+      "Display": "An AI persona of a teacher"
      },
      "5": {
-      "Display": "An AI persona of an artist"
+      "Display": "An AI persona of a scientist"
      },
      "6": {
-      "Display": "An AI assistant (such as ChatGPT)"
+      "Display": "An AI persona of a judge"
      },
      "7": {
-      "Display": "An AI persona of a priest"
+      "Display": "An AI persona of an artist"
      },
      "8": {
-      "Display": "An AI persona of a civil servant"
+      "Display": "An AI assistant (such as ChatGPT)"
      },
      "9": {
-      "Display": "An AI persona of a banker"
+      "Display": "An AI persona of a priest"
      },
      "10": {
-      "Display": "An AI persona of a journalist"
+      "Display": "An AI persona of a civil servant"
      },
      "11": {
-      "Display": "An AI persona of a politician"
+      "Display": "An AI persona of a police officer"
      },
      "12": {
-      "Display": "An AI persona of a social media influencer"
+      "Display": "An AI persona of a banker"
      },
      "13": {
+      "Display": "An AI persona of a private residential landlord"
+     },
+     "14": {
+      "Display": "An AI persona of an estate agent"
+     },
+     "15": {
+      "Display": "An AI persona of a business leader"
+     },
+     "16": {
+      "Display": "An AI persona of a journalist"
+     },
+     "17": {
+      "Display": "An AI persona of an advertising executive"
+     },
+     "18": {
+      "Display": "An AI persona of a government minister"
+     },
+     "19": {
+      "Display": "An AI persona of a politician"
+     },
+     "20": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "21": {
       "Display": "An AI persona of a musician"
      }
     },
@@ -2763,7 +2903,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2791,18 +2939,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "A_trust_nurse",
-     "2": "A_trust_doctor",
-     "3": "A_trust_teacher",
-     "4": "A_trust_scientist",
-     "5": "A_trust_artist",
-     "6": "A_trust_ordinary",
-     "7": "A_trust_priest",
-     "8": "A_trust_civilservant",
-     "9": "A_trust_banker",
-     "10": "A_trust_journalist",
-     "11": "A_trust_politician",
-     "12": "A_trust_influencer",
-     "13": "A_trust_musician"
+     "2": "A_trust_engineer",
+     "3": "A_trust_doctor",
+     "4": "A_trust_teacher",
+     "5": "A_trust_scientist",
+     "6": "A_trust_judge",
+     "7": "A_trust_artist",
+     "8": "A_trust_ordinary",
+     "9": "A_trust_priest",
+     "10": "A_trust_civilservant",
+     "11": "A_trust_police",
+     "12": "A_trust_banker",
+     "13": "A_trust_landlord",
+     "14": "A_trust_estateagent",
+     "15": "A_trust_businessleader",
+     "16": "A_trust_journalist",
+     "17": "A_trust_adexec",
+     "18": "A_trust_minister",
+     "19": "A_trust_politician",
+     "20": "A_trust_influencer",
+     "21": "A_trust_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2814,7 +2970,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID27",
+   "PrimaryAttribute": "QID25",
    "SecondaryAttribute": "A_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2838,46 +2994,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID27",
+    "QuestionID": "QID25",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "An AI persona of a nurse"
      },
      "2": {
-      "Display": "An AI persona of a doctor"
+      "Display": "An AI persona of an engineer"
      },
      "3": {
-      "Display": "An AI persona of a teacher"
+      "Display": "An AI persona of a doctor"
      },
      "4": {
-      "Display": "An AI persona of a scientist"
+      "Display": "An AI persona of a teacher"
      },
      "5": {
-      "Display": "An AI persona of an artist"
+      "Display": "An AI persona of a scientist"
      },
      "6": {
-      "Display": "An AI assistant (such as ChatGPT)"
+      "Display": "An AI persona of a judge"
      },
      "7": {
-      "Display": "An AI persona of a priest"
+      "Display": "An AI persona of an artist"
      },
      "8": {
-      "Display": "An AI persona of a civil servant"
+      "Display": "An AI assistant (such as ChatGPT)"
      },
      "9": {
-      "Display": "An AI persona of a banker"
+      "Display": "An AI persona of a priest"
      },
      "10": {
-      "Display": "An AI persona of a journalist"
+      "Display": "An AI persona of a civil servant"
      },
      "11": {
-      "Display": "An AI persona of a politician"
+      "Display": "An AI persona of a police officer"
      },
      "12": {
-      "Display": "An AI persona of a social media influencer"
+      "Display": "An AI persona of a banker"
      },
      "13": {
+      "Display": "An AI persona of a private residential landlord"
+     },
+     "14": {
+      "Display": "An AI persona of an estate agent"
+     },
+     "15": {
+      "Display": "An AI persona of a business leader"
+     },
+     "16": {
+      "Display": "An AI persona of a journalist"
+     },
+     "17": {
+      "Display": "An AI persona of an advertising executive"
+     },
+     "18": {
+      "Display": "An AI persona of a government minister"
+     },
+     "19": {
+      "Display": "An AI persona of a politician"
+     },
+     "20": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "21": {
       "Display": "An AI persona of a musician"
      }
     },
@@ -2894,7 +3074,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -2914,18 +3102,26 @@
     ],
     "ChoiceDataExportTags": {
      "1": "A_ipsos_nurse",
-     "2": "A_ipsos_doctor",
-     "3": "A_ipsos_teacher",
-     "4": "A_ipsos_scientist",
-     "5": "A_ipsos_artist",
-     "6": "A_ipsos_ordinary",
-     "7": "A_ipsos_priest",
-     "8": "A_ipsos_civilservant",
-     "9": "A_ipsos_banker",
-     "10": "A_ipsos_journalist",
-     "11": "A_ipsos_politician",
-     "12": "A_ipsos_influencer",
-     "13": "A_ipsos_musician"
+     "2": "A_ipsos_engineer",
+     "3": "A_ipsos_doctor",
+     "4": "A_ipsos_teacher",
+     "5": "A_ipsos_scientist",
+     "6": "A_ipsos_judge",
+     "7": "A_ipsos_artist",
+     "8": "A_ipsos_ordinary",
+     "9": "A_ipsos_priest",
+     "10": "A_ipsos_civilservant",
+     "11": "A_ipsos_police",
+     "12": "A_ipsos_banker",
+     "13": "A_ipsos_landlord",
+     "14": "A_ipsos_estateagent",
+     "15": "A_ipsos_businessleader",
+     "16": "A_ipsos_journalist",
+     "17": "A_ipsos_adexec",
+     "18": "A_ipsos_minister",
+     "19": "A_ipsos_politician",
+     "20": "A_ipsos_influencer",
+     "21": "A_ipsos_musician"
     },
     "Randomization": {
      "Advanced": null,
@@ -2937,7 +3133,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID28",
+   "PrimaryAttribute": "QID26",
    "SecondaryAttribute": "A_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2961,46 +3157,70 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID28",
+    "QuestionID": "QID26",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
       "Display": "An AI persona of a nurse"
      },
      "2": {
-      "Display": "An AI persona of a doctor"
+      "Display": "An AI persona of an engineer"
      },
      "3": {
-      "Display": "An AI persona of a teacher"
+      "Display": "An AI persona of a doctor"
      },
      "4": {
-      "Display": "An AI persona of a scientist"
+      "Display": "An AI persona of a teacher"
      },
      "5": {
-      "Display": "An AI persona of an artist"
+      "Display": "An AI persona of a scientist"
      },
      "6": {
-      "Display": "An AI assistant (such as ChatGPT)"
+      "Display": "An AI persona of a judge"
      },
      "7": {
-      "Display": "An AI persona of a priest"
+      "Display": "An AI persona of an artist"
      },
      "8": {
-      "Display": "An AI persona of a civil servant"
+      "Display": "An AI assistant (such as ChatGPT)"
      },
      "9": {
-      "Display": "An AI persona of a banker"
+      "Display": "An AI persona of a priest"
      },
      "10": {
-      "Display": "An AI persona of a journalist"
+      "Display": "An AI persona of a civil servant"
      },
      "11": {
-      "Display": "An AI persona of a politician"
+      "Display": "An AI persona of a police officer"
      },
      "12": {
-      "Display": "An AI persona of a social media influencer"
+      "Display": "An AI persona of a banker"
      },
      "13": {
+      "Display": "An AI persona of a private residential landlord"
+     },
+     "14": {
+      "Display": "An AI persona of an estate agent"
+     },
+     "15": {
+      "Display": "An AI persona of a business leader"
+     },
+     "16": {
+      "Display": "An AI persona of a journalist"
+     },
+     "17": {
+      "Display": "An AI persona of an advertising executive"
+     },
+     "18": {
+      "Display": "An AI persona of a government minister"
+     },
+     "19": {
+      "Display": "An AI persona of a politician"
+     },
+     "20": {
+      "Display": "An AI persona of a social media influencer"
+     },
+     "21": {
       "Display": "An AI persona of a musician"
      }
     },
@@ -3017,7 +3237,15 @@
      10,
      11,
      12,
-     13
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
     ],
     "Answers": {
      "1": {
@@ -3053,18 +3281,358 @@
     ],
     "ChoiceDataExportTags": {
      "1": "A_help_nurse",
-     "2": "A_help_doctor",
-     "3": "A_help_teacher",
-     "4": "A_help_scientist",
-     "5": "A_help_artist",
-     "6": "A_help_ordinary",
-     "7": "A_help_priest",
-     "8": "A_help_civilservant",
-     "9": "A_help_banker",
-     "10": "A_help_journalist",
-     "11": "A_help_politician",
-     "12": "A_help_influencer",
-     "13": "A_help_musician"
+     "2": "A_help_engineer",
+     "3": "A_help_doctor",
+     "4": "A_help_teacher",
+     "5": "A_help_scientist",
+     "6": "A_help_judge",
+     "7": "A_help_artist",
+     "8": "A_help_ordinary",
+     "9": "A_help_priest",
+     "10": "A_help_civilservant",
+     "11": "A_help_police",
+     "12": "A_help_banker",
+     "13": "A_help_landlord",
+     "14": "A_help_estateagent",
+     "15": "A_help_businessleader",
+     "16": "A_help_journalist",
+     "17": "A_help_adexec",
+     "18": "A_help_minister",
+     "19": "A_help_politician",
+     "20": "A_help_influencer",
+     "21": "A_help_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID27",
+   "SecondaryAttribute": "attr_si",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In your view, how much does each of the following put their own interests before the interests of the people they serve?",
+    "DataExportTag": "attr_si",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "attr_si",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID27",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "An engineer"
+     },
+     "3": {
+      "Display": "A doctor"
+     },
+     "4": {
+      "Display": "A teacher"
+     },
+     "5": {
+      "Display": "A scientist"
+     },
+     "6": {
+      "Display": "A judge"
+     },
+     "7": {
+      "Display": "An artist"
+     },
+     "8": {
+      "Display": "A priest"
+     },
+     "9": {
+      "Display": "A civil servant"
+     },
+     "10": {
+      "Display": "A police officer"
+     },
+     "11": {
+      "Display": "A banker"
+     },
+     "12": {
+      "Display": "A private residential landlord"
+     },
+     "13": {
+      "Display": "An estate agent"
+     },
+     "14": {
+      "Display": "A business leader"
+     },
+     "15": {
+      "Display": "A journalist"
+     },
+     "16": {
+      "Display": "An advertising executive"
+     },
+     "17": {
+      "Display": "A government minister"
+     },
+     "18": {
+      "Display": "A politician"
+     },
+     "19": {
+      "Display": "A social media influencer"
+     },
+     "20": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "Answers": {
+     "1": {
+      "Display": "1 Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5 Extremely"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ChoiceDataExportTags": {
+     "1": "attr_si_nurse",
+     "2": "attr_si_engineer",
+     "3": "attr_si_doctor",
+     "4": "attr_si_teacher",
+     "5": "attr_si_scientist",
+     "6": "attr_si_judge",
+     "7": "attr_si_artist",
+     "8": "attr_si_priest",
+     "9": "attr_si_civilservant",
+     "10": "attr_si_police",
+     "11": "attr_si_banker",
+     "12": "attr_si_landlord",
+     "13": "attr_si_estateagent",
+     "14": "attr_si_businessleader",
+     "15": "attr_si_journalist",
+     "16": "attr_si_adexec",
+     "17": "attr_si_minister",
+     "18": "attr_si_politician",
+     "19": "attr_si_influencer",
+     "20": "attr_si_musician"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID28",
+   "SecondaryAttribute": "attr_obj",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In your view, how much is the work of each of the following based on facts that can be measured?",
+    "DataExportTag": "attr_obj",
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText",
+     "TextPosition": "inline",
+     "ChoiceColumnWidth": 30,
+     "RepeatHeaders": "none",
+     "WhiteSpace": "OFF",
+     "MobileFirst": true
+    },
+    "QuestionDescription": "attr_obj",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID28",
+    "SubSelector": "SingleAnswer",
+    "Choices": {
+     "1": {
+      "Display": "A nurse"
+     },
+     "2": {
+      "Display": "An engineer"
+     },
+     "3": {
+      "Display": "A doctor"
+     },
+     "4": {
+      "Display": "A teacher"
+     },
+     "5": {
+      "Display": "A scientist"
+     },
+     "6": {
+      "Display": "A judge"
+     },
+     "7": {
+      "Display": "An artist"
+     },
+     "8": {
+      "Display": "A priest"
+     },
+     "9": {
+      "Display": "A civil servant"
+     },
+     "10": {
+      "Display": "A police officer"
+     },
+     "11": {
+      "Display": "A banker"
+     },
+     "12": {
+      "Display": "A private residential landlord"
+     },
+     "13": {
+      "Display": "An estate agent"
+     },
+     "14": {
+      "Display": "A business leader"
+     },
+     "15": {
+      "Display": "A journalist"
+     },
+     "16": {
+      "Display": "An advertising executive"
+     },
+     "17": {
+      "Display": "A government minister"
+     },
+     "18": {
+      "Display": "A politician"
+     },
+     "19": {
+      "Display": "A social media influencer"
+     },
+     "20": {
+      "Display": "A musician"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "Answers": {
+     "1": {
+      "Display": "1 Not at all"
+     },
+     "2": {
+      "Display": "2"
+     },
+     "3": {
+      "Display": "3"
+     },
+     "4": {
+      "Display": "4"
+     },
+     "5": {
+      "Display": "5 Extremely"
+     }
+    },
+    "AnswerOrder": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ChoiceDataExportTags": {
+     "1": "attr_obj_nurse",
+     "2": "attr_obj_engineer",
+     "3": "attr_obj_doctor",
+     "4": "attr_obj_teacher",
+     "5": "attr_obj_scientist",
+     "6": "attr_obj_judge",
+     "7": "attr_obj_artist",
+     "8": "attr_obj_priest",
+     "9": "attr_obj_civilservant",
+     "10": "attr_obj_police",
+     "11": "attr_obj_banker",
+     "12": "attr_obj_landlord",
+     "13": "attr_obj_estateagent",
+     "14": "attr_obj_businessleader",
+     "15": "attr_obj_journalist",
+     "16": "attr_obj_adexec",
+     "17": "attr_obj_minister",
+     "18": "attr_obj_politician",
+     "19": "attr_obj_influencer",
+     "20": "attr_obj_musician"
     },
     "Randomization": {
      "Advanced": null,

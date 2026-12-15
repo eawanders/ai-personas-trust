@@ -12,7 +12,7 @@ builds a preview that fits a free Qualtrics account (at most 30 questions, plain
 wording, no page timers, no consent branch or Prolific redirect): the CRT is one form question, the comprehension check has no
 retry, left-right and political attention share a grid, attention check 1 is a row in
 the AIAS-4 grid, the two open questions are one form question, and there is no demographics
-block. The full build is the version for the University licence.
+or domain-attitudes block. The full build is the version for the University licence.
 """
 
 import json
@@ -26,7 +26,7 @@ FREE = "--free" in sys.argv
 # Qualtrics IDs are a prefix plus 15 alphanumerics; import reassigns them
 SURVEY_ID = "SV_aiPersonaPilot1"
 RESPONSE_SET = "RS_aiPersonaPilot1"
-SURVEY_NAME = "AI Personas Trust Pilot (v3 draft)"
+SURVEY_NAME = "AI Personas Trust Pilot (v4 draft)"
 # Qualtrics's importer now rejects empty owner, creator and brand IDs (ESDEF10, Oct 2026);
 # the owner ID is read from the environment so it stays out of the repository
 OWNER_ID = os.environ.get("QUALTRICS_OWNER_ID", "UR_OWNERIDNOTSET")
@@ -38,20 +38,30 @@ OUT = Path(__file__).with_name(
 COMPLETE_URL = "https://app.prolific.com/submissions/complete?cc=COMPLETE_CODE"
 NO_CONSENT_URL = "https://app.prolific.com/submissions/complete?cc=NOCONSENT_CODE"
 
-# (tag, human row, AI row, Ipsos %): twelve professions and the ordinary-person baseline,
-# in Ipsos Veracity Index 2025 order (design v3, section 3.2); musicians are not in the index
+# (tag, human row, AI row, Ipsos %): twenty professions and the ordinary-person baseline,
+# in Ipsos Veracity Index 2025 order (design v3, section 3.2; v4 adds eight Ipsos groups);
+# musicians are not in the index. Tags and human rows match code/R/config.R PROFESSIONS.
 SOURCES = [
     ("nurse", "A nurse", "An AI persona of a nurse", 92),
+    ("engineer", "An engineer", "An AI persona of an engineer", 90),
     ("doctor", "A doctor", "An AI persona of a doctor", 85),
     ("teacher", "A teacher", "An AI persona of a teacher", 82),
     ("scientist", "A scientist", "An AI persona of a scientist", 81),
+    ("judge", "A judge", "An AI persona of a judge", 78),
     ("artist", "An artist", "An AI persona of an artist", 73),
     ("ordinary", "The ordinary man or woman in the street",
      "An AI assistant (such as ChatGPT)", 61),
     ("priest", "A priest", "An AI persona of a priest", 55),
     ("civilservant", "A civil servant", "An AI persona of a civil servant", 52),
+    ("police", "A police officer", "An AI persona of a police officer", 51),
     ("banker", "A banker", "An AI persona of a banker", 46),
+    ("landlord", "A private residential landlord",
+     "An AI persona of a private residential landlord", 34),
+    ("estateagent", "An estate agent", "An AI persona of an estate agent", 32),
+    ("businessleader", "A business leader", "An AI persona of a business leader", 31),
     ("journalist", "A journalist", "An AI persona of a journalist", 26),
+    ("adexec", "An advertising executive", "An AI persona of an advertising executive", 16),
+    ("minister", "A government minister", "An AI persona of a government minister", 14),
     ("politician", "A politician", "An AI persona of a politician", 9),
     ("influencer", "A social media influencer", "An AI persona of a social media influencer", 6),
     ("musician", "A musician", "An AI persona of a musician", None),
@@ -383,20 +393,23 @@ def build():
              multi=True, exclusive=[len(profs) + 1]),
     ])
 
+    # left out of the free build, to make room under its 30-question cap for the two
+    # attribute grids
     t = s.timing("t_cov_domain")
-    cov["Domain attitudes"] = s.block("Covariates: domain attitudes", [
-        t,
-        s.matrix("vaccines", "How much do you agree or disagree with the following?",
-                 ["Overall I think vaccines are safe.",
-                  "Vaccines are important for children to have."],
-                 ["Strongly agree", "Tend to agree", "Do not know", "Tend to disagree",
-                  "Strongly disagree"], row_tags=["vax_safe", "vax_children"]),
-        s.mc("tax_spend", "Using the 0 to 10 scale below, where the end marked 0 means that "
-             "government should cut taxes a lot and spend much less on health and social services, "
-             "and the end marked 10 means that government should raise taxes a lot and spend much "
-             "more on health and social services, where would you place yourself on this scale?",
-             zero10 + ["Don't know", "Prefer not to say"], horizontal=True),
-    ])
+    if not FREE:
+        cov["Domain attitudes"] = s.block("Covariates: domain attitudes", [
+            t,
+            s.matrix("vaccines", "How much do you agree or disagree with the following?",
+                     ["Overall I think vaccines are safe.",
+                      "Vaccines are important for children to have."],
+                     ["Strongly agree", "Tend to agree", "Do not know", "Tend to disagree",
+                      "Strongly disagree"], row_tags=["vax_safe", "vax_children"]),
+            s.mc("tax_spend", "Using the 0 to 10 scale below, where the end marked 0 means that "
+                 "government should cut taxes a lot and spend much less on health and social services, "
+                 "and the end marked 10 means that government should raise taxes a lot and spend much "
+                 "more on health and social services, where would you place yourself on this scale?",
+                 zero10 + ["Don't know", "Prefer not to say"], horizontal=True),
+        ])
 
     t = s.timing("t_cov_disp")
     cov["Dispositions"] = s.block("Covariates: dispositions", [
@@ -498,6 +511,26 @@ def build():
                      "help or harm the people who go to them for advice or information?", rows,
                      help7, randomise=True, row_tags=[f"{side}_help_{tg}" for tg in tags])])
 
+    # ----- profession attributes: self-interest and objectivity (v4) ------------
+    # The 20 human professions only (no AI personas, no baseline). Item wording agreed
+    # 14 Dec (design/attribute_item_wording.md, options 1c and 4a, own-view stem);
+    # 5 points, ends labelled as Fiske et al. (2002). Rows export as attr_si_<tag> and
+    # attr_obj_<tag>, which code/R/clean.R reads.
+    attr_tags = [tg for tg in tags if tg != "ordinary"]
+    attr5 = ["1<br>Not at all", "2", "3", "4", "5<br>Extremely"]
+    attr_blocks = [
+        s.block("Attributes: self-interest", [
+            s.timing("t_attr_si"),
+            s.matrix("attr_si", "In your view, how much does each of the following put their "
+                     "own interests before the interests of the people they serve?", profs,
+                     attr5, randomise=True, row_tags=[f"attr_si_{tg}" for tg in attr_tags])]),
+        s.block("Attributes: objectivity", [
+            s.timing("t_attr_obj"),
+            s.matrix("attr_obj", "In your view, how much is the work of each of the following "
+                     "based on facts that can be measured?", profs, attr5, randomise=True,
+                     row_tags=[f"attr_obj_{tg}" for tg in attr_tags])]),
+    ]
+
     b_end = s.block("Open questions", [
         s.timing("t_end"),
         *([s.form("open_ai", "You can mention particular professions. (optional)", [
@@ -584,24 +617,36 @@ def build():
         *([] if FREE else [blk(b_straw)]),
         randomiser([blk(b) for b in cov.values()]),
         blk(b_attn),
+        # Attribute position (between participants, 50/50): the attribute grids come either
+        # straight after the attention checks or after the open questions. A randomiser over
+        # the attribute group and the core group shows both, in random order, so each block
+        # stays once in the flow. attr_first is "1" if the attributes came first, else empty.
         randomiser([
-            group("Choice", [
-                blk(b_def_choice), setter(def_shown="1"),
-                blk(b_choice), setter(choice_done="1"),
+            group("Attributes", [
+                randomiser([blk(b) for b in attr_blocks]), setter(attr_done="1"),
             ]),
-            group("Ratings", [
-                setter(choice_first="${e://Field/choice_done}"),
+            group("Core", [
+                setter(attr_first="${e://Field/attr_done}"),
                 randomiser([
-                    group("Human block", [grid_order("H"), setter(human_done="1")]),
-                    group("AI block", [
-                        setter(human_first="${e://Field/human_done}"),
-                        blk(b_def_ai), setter(def_shown="1"),
-                        grid_order("A"),
+                    group("Choice", [
+                        blk(b_def_choice), setter(def_shown="1"),
+                        blk(b_choice), setter(choice_done="1"),
+                    ]),
+                    group("Ratings", [
+                        setter(choice_first="${e://Field/choice_done}"),
+                        randomiser([
+                            group("Human block", [grid_order("H"), setter(human_done="1")]),
+                            group("AI block", [
+                                setter(human_first="${e://Field/human_done}"),
+                                blk(b_def_ai), setter(def_shown="1"),
+                                grid_order("A"),
+                            ]),
+                        ]),
                     ]),
                 ]),
+                blk(b_end),
             ]),
         ]),
-        blk(b_end),
         *([] if FREE else [blk(b_demog)]),
         blk(b_debrief),
         {"Type": "EndSurvey", "FlowID": s.fid()} if FREE else
@@ -633,6 +678,8 @@ def build():
              "PreviousButton": "", "NextButton": " → ", "SurveyTitle": SURVEY_NAME,
              "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet "
              "Institute) about how much people trust different professions and AI personas of "
+             # TODO: length is not final for v4 (cuts come after the PI replies); update
+             # "about 15 minutes" once it is timed
              "those professions. It takes about 15 minutes.",
              "SurveyLanguage": "EN-GB", "ShowExportTags": "false"}},
         *s.questions,

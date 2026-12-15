@@ -233,8 +233,9 @@ fit_choice <- function(ratings, choices) {
 # comes from person-by-profession variation (people who see bankers as more
 # self-interested than other people do), not from the profession-level link between
 # self-interest and trust, which H2 and the floor would confound.
-ATTRIBUTES <- c(si = "self-interest", warm = "warmth", comp = "competence",
-                obj = "objectivity", pers = "need for personalisation")
+# The v4 survey asks self-interest and objectivity only (warmth, competence and need for
+# personalisation were cut), so a real export has no other attribute columns.
+ATTRIBUTES <- c(si = "self-interest", obj = "objectivity")
 
 attr_within <- function(ratings) {
   ratings |> group_by(pid) |>
