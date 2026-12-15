@@ -1074,6 +1074,10 @@
     "SurveyProtection": "PublicSurvey",
     "BallotBoxStuffingPrevention": "false",
     "NoIndex": "Yes",
+    "RecaptchaV3": "true",
+    "IncludeSecurityFields": true,
+    "DetectDuplicateRespondents": true,
+    "DetectDuplicateRespondentsDuration": "+30 days",
     "SecureResponseFiles": "true",
     "SurveyExpiration": "None",
     "SurveyTermination": "DefaultMessage",
@@ -3853,10 +3857,10 @@
     ],
     "Answers": {
      "1": {
-      "Display": "Yes"
+      "Display": "Trust them to tell the truth"
      },
      "2": {
-      "Display": "No"
+      "Display": "Do not trust them to tell the truth"
      },
      "3": {
       "Display": "Don't know"
