@@ -133,7 +133,13 @@ class Survey:
             "Selector": selector,
             "Configuration": {"QuestionDescriptionOption": "UseText"},
             "QuestionDescription": tag,
-            "Validation": {"Settings": {"ForceResponse": "OFF", "Type": "None"}},
+            # Default: "request response". A blank answer brings up one reminder, then the
+            # participant may continue (decision of 15 Dec 2026). Items that need an answer
+            # pass force=True; the optional open questions switch the reminder off.
+            "Validation": {"Settings": (
+                {"ForceResponse": "RequestResponse", "ForceResponseType": "RequestResponse",
+                 "Type": "None"} if qtype in ("MC", "Matrix", "TE")
+                else {"ForceResponse": "OFF", "Type": "None"})},
             "Language": [],
             "QuestionID": qid,
         }
@@ -178,7 +184,7 @@ class Survey:
                 {"ForceResponse": "ON", "ForceResponseType": "ON"})
         return qid
 
-    def matrix(self, tag, text, rows, cols, randomise=False, row_tags=None):
+    def matrix(self, tag, text, rows, cols, randomise=False, row_tags=None, flip_cols=False):
         """A grid: one row per item, one answer scale. row_tags name each row's export
         column (e.g. H_trust_nurse); answers export as 1..n in the order of `cols`."""
         choices, corder = self._choices(rows)
@@ -196,12 +202,21 @@ class Survey:
         }
         if randomise:
             extra["Randomization"] = {"Advanced": None, "Type": "All", "TotalRandSubset": ""}
+        if flip_cols:
+            # Qualtrics shows the columns in reverse order for a random half of
+            # participants. Export codes do not change (as in the live v3 survey, 17 Nov).
+            extra["AnswerRandomization"] = {"Advanced": None, "Type": "ScaleReversal",
+                                            "ConsistentScaleReversal": True,
+                                            "TotalRandSubset": ""}
         return self._q(tag, text, "Matrix", "Likert", "SingleAnswer", **extra)
 
-    def essay(self, tag, text, single_line=False, force=False):
-        """A free-text answer box."""
+    def essay(self, tag, text, single_line=False, force=False, optional=False):
+        """A free-text answer box. optional=True: no reminder if left blank."""
         qid = self._q(tag, text, "TE", "SL" if single_line else "ESTB",
                       ChoiceOrder=[], Choices={})
+        if optional:
+            self.questions[-1]["Payload"]["Validation"]["Settings"] = {
+                "ForceResponse": "OFF", "Type": "None"}
         if force:
             self.questions[-1]["Payload"]["Validation"]["Settings"].update(
                 {"ForceResponse": "ON", "ForceResponseType": "ON"})
@@ -325,6 +340,10 @@ def build():
     ipsos = ["Trust them to tell the truth", "Do not trust them to tell the truth", "Don't know"]
     zero10 = [str(i) for i in range(11)]
 
+    def ends(lo, hi):
+        """0-10 buttons with the meaning of each end under 0 and 10."""
+        return [f"0<br>{lo}"] + [str(i) for i in range(1, 10)] + [f"10<br>{hi}"]
+
     # ----- consent ----------------------------------------------------------
     consent = s.mc(
         "consent",
@@ -363,6 +382,7 @@ def build():
                  + (["To show you are reading carefully, please select 1 for this row"]
                     if FREE else []),
                  ["1<br>Not at all"] + [str(i) for i in range(2, 10)] + ["10<br>Completely agree"],
+                 randomise=True,
                  row_tags=["aias_1", "aias_2", "aias_3", "aias_4"] + (["attn_1"] if FREE else [])),
         s.mc("ai_trust", "In general, how much do you trust AI systems to tell the truth?",
              trust5, horizontal=True),
@@ -371,6 +391,7 @@ def build():
              ["Never", "Less than monthly", "Monthly", "Weekly", "Daily"]),
         s.matrix("ai_advice", "Have you ever used an AI chatbot for advice about:",
                  ["Your health", "Money or finances", "Politics or voting"], ["Yes", "No"],
+                 randomise=True,
                  row_tags=["ai_advice_health", "ai_advice_money", "ai_advice_politics"]),
         s.mc("ai_know", "How much do you feel you know about how AI chatbots work?",
              ["1<br>Nothing at all", "2", "3", "4", "5<br>A great deal"], horizontal=True),
@@ -400,10 +421,12 @@ def build():
           if FREE else [
             s.mc("left_right", "In politics people sometimes talk of left and right. Where would "
                  "you place yourself on the following scale? (0 = Left, 10 = Right)",
-                 zero10 + ["Don't know", "Prefer not to say"], horizontal=True),
+                 ends("Very left", "Very right") + ["Don't know", "Prefer not to say"],
+                 horizontal=True),
             s.mc("pol_attention", "How much attention do you generally pay to politics? "
                  "(0 = Pay no attention, 10 = Pay a great deal of attention)",
-                 zero10 + ["Don't know", "Prefer not to say"], horizontal=True)]),
+                 ends("Pay no attention", "Pay a great deal of attention")
+                 + ["Don't know", "Prefer not to say"], horizontal=True)]),
     ])
 
     t = s.timing("t_cov_trust")
@@ -411,11 +434,13 @@ def build():
         t,
         s.mc("social_trust", "Generally speaking, would you say that most people can be trusted, "
              "or that you can't be too careful in dealing with people? (0 = You can't be too "
-             "careful, 10 = Most people can be trusted)", zero10, horizontal=True),
+             "careful, 10 = Most people can be trusted)",
+             ends("You can't be too careful", "Most people can be trusted"), horizontal=True),
         s.matrix("inst_trust", "Please tell us on a score of 0-10 how much you personally trust "
                  "each of the following. 0 means you do not trust it at all, and 10 means you have "
                  "complete trust.", ["The UK Government", "The NHS", "The news media", "Scientists"],
                  ["0<br>No trust at all"] + [str(i) for i in range(1, 10)] + ["10<br>Complete trust"],
+                 randomise=True,
                  row_tags=["trust_gov", "trust_nhs", "trust_media", "trust_scientists"]),
     ])
 
@@ -438,12 +463,13 @@ def build():
                      ["Overall I think vaccines are safe.",
                       "Vaccines are important for children to have."],
                      ["Strongly agree", "Tend to agree", "Do not know", "Tend to disagree",
-                      "Strongly disagree"], row_tags=["vax_safe", "vax_children"]),
+                      "Strongly disagree"], randomise=True, row_tags=["vax_safe", "vax_children"]),
             s.mc("tax_spend", "Using the 0 to 10 scale below, where the end marked 0 means that "
                  "government should cut taxes a lot and spend much less on health and social services, "
                  "and the end marked 10 means that government should raise taxes a lot and spend much "
                  "more on health and social services, where would you place yourself on this scale?",
-                 zero10 + ["Don't know", "Prefer not to say"], horizontal=True),
+                 ends("Cut taxes a lot and spend much less", "Raise taxes a lot and spend much more")
+                 + ["Don't know", "Prefer not to say"], horizontal=True),
         ])
 
     t = s.timing("t_cov_disp")
@@ -458,17 +484,17 @@ def build():
                   "events which superficially seem to lack a connection are often the result of "
                   "secret activities",
                   "there are secret organizations that greatly influence political decisions"],
-                 AGREE_7, row_tags=[f"cmq_{i}" for i in range(1, 6)]),
+                 AGREE_7, randomise=True, row_tags=[f"cmq_{i}" for i in range(1, 6)]),
         "|",
         *([s.form("crt", "Please answer the following questions.", [
             ("crt_1", "If you're running a race and you pass the person in second place, what "
-                      "place are you in?"),
-            ("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left?"),
+                      "place are you in? Please answer with a number."),
+            ("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left? Please answer with a number."),
             ("crt_3", "Emily's father has three daughters. The first two are named April and May. "
                       "What is the third daughter's name?")])] if FREE else []),
         *([] if FREE else [s.essay("crt_1", "If you're running a race and you pass the person in second place, what "
-                "place are you in?", single_line=True),
-        s.essay("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left?",
+                "place are you in? Please answer with a number.", single_line=True),
+        s.essay("crt_2", "A farmer had 15 sheep and all but 8 died. How many are left? Please answer with a number.",
                 single_line=True),
         s.essay("crt_3", "Emily's father has three daughters. The first two are named April and "
                 "May. What is the third daughter's name?", single_line=True)]),
@@ -520,7 +546,7 @@ def build():
                  [h.replace("The ordinary man or woman in the street",
                             "Everyday advice (an ordinary person or an AI assistant)")
                   for h in humans],
-                 ["The human", "The AI persona / AI assistant"], randomise=True,
+                 ["The human", "The AI persona / AI assistant"], randomise=True, flip_cols=True,
                  row_tags=[f"choice_{tg}" for tg in tags]),
     ])
 
@@ -592,9 +618,9 @@ def build():
             ("open_less", "What, if anything, would make you trust AI personas less?")])]
           if FREE else [
             s.essay("open_more", "What, if anything, would make you trust AI personas more? You "
-                    "can mention particular professions. (optional)"),
+                    "can mention particular professions. (optional)", optional=True),
             s.essay("open_less", "What, if anything, would make you trust AI personas less? You "
-                    "can mention particular professions. (optional)")]),
+                    "can mention particular professions. (optional)", optional=True)]),
     ])
     # left out of the free build, which has no room under its 30-question cap
     b_demog = None if FREE else s.block("Demographics", [
@@ -626,8 +652,16 @@ def build():
              "household from all sources, including wages, salaries, or rents and before tax "
              "deductions. What is your gross household income?", INCOME),
     ])
+    # Demographics can be skipped with no reminder, as in the live v3 survey.
+    for q in s.questions:
+        if q["SecondaryAttribute"] in ("gender", "education", "region", "ethnicity",
+                                       "religion", "income"):
+            q["Payload"]["Validation"]["Settings"] = {"ForceResponse": "OFF", "Type": "None"}
+
     b_debrief = s.block("Debrief", [
-        s.text("debrief", ethics_doc("debrief.html")),
+        # the title makes sure the page is not mistaken for the consent page (17 Nov)
+        s.text("debrief", "<p><strong>You have finished the survey: study debrief</strong></p>"
+               + ethics_doc("debrief.html")),
     ])
 
     # ----- survey flow -------------------------------------------------------
