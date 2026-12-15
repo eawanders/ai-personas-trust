@@ -294,6 +294,17 @@ def build():
         force=True)
     b_consent = s.block("Consent", [consent])
 
+    # ----- LLM check (pre-treatment) ------------------------------------------
+    # PLACEHOLDER until Cameron/Tom send their item. Exclusion (pre-registered): a wrong
+    # answer, or page-submit time over 4x the median (code/R/clean.R).
+    # left out of the free build, which has no room under its 30-question cap
+    b_straw = None if FREE else s.block("LLM check", [
+        s.timing("strawberry_t"),
+        s.essay("strawberry", "<p>[PLACEHOLDER: ASCII-art strawberry item from Cameron/Tom]</p>"
+                "<p>What does the picture above show? Please answer in one word.</p>",
+                single_line=True),
+    ])
+
     # ----- covariates (each block shown in random order) --------------------
     cov = {}
     t = s.timing("t_cov_ai")
@@ -421,9 +432,15 @@ def build():
              ["Yes", "No", "Not sure"]),
     ])
 
-    b_attn1 = None if FREE else s.block("Attention check 1", [
-        s.mc("attn_1", "To show you are reading carefully, please select 'Strongly disagree' for "
-             "this statement.", AGREE_4, horizontal=True),
+    # Both attention checks come before any rating or choice question (pre-treatment).
+    # The free build keeps only attn_2, as before, under its 30-question cap.
+    b_attn = s.block("Attention checks", [
+        *([] if FREE else [
+            s.mc("attn_1", "To show you are reading carefully, please select 'Strongly disagree' "
+                 "for this statement.", AGREE_4, horizontal=True),
+            "|"]),
+        s.mc("attn_2", "I travel to work by swimming across the Atlantic Ocean every day.",
+             AGREE_4, horizontal=True),
     ])
 
     # ----- AI persona definition and comprehension check ---------------------
@@ -481,7 +498,7 @@ def build():
                      "help or harm the people who go to them for advice or information?", rows,
                      help7, randomise=True, row_tags=[f"{side}_help_{tg}" for tg in tags])])
 
-    b_end = s.block("Open questions and attention check 2", [
+    b_end = s.block("Open questions", [
         s.timing("t_end"),
         *([s.form("open_ai", "You can mention particular professions. (optional)", [
             ("open_more", "What, if anything, would make you trust AI personas more?"),
@@ -491,9 +508,6 @@ def build():
                     "can mention particular professions. (optional)"),
             s.essay("open_less", "What, if anything, would make you trust AI personas less? You "
                     "can mention particular professions. (optional)")]),
-        "|",
-        s.mc("attn_2", "I travel to work by swimming across the Atlantic Ocean every day.",
-             AGREE_4, horizontal=True),
     ])
     # left out of the free build, which has no room under its 30-question cap
     b_demog = None if FREE else s.block("Demographics", [
@@ -530,7 +544,7 @@ def build():
     ])
 
     # ----- survey flow -------------------------------------------------------
-    # Every block appears once. Nested even randomisers set the order of the choice block vs
+    # Every block appears once. Nested randomisers set the order of the choice block vs
     # the ratings, of the human vs AI block, and of the three grids within each block; the
     # embedded fields record each participant's condition alongside Qualtrics's _DO fields.
     def blk(bid):
@@ -548,7 +562,9 @@ def build():
 
     def randomiser(flow):
         return {"Type": "BlockRandomizer", "FlowID": s.fid(), "SubSet": len(flow),
-                "EvenPresentation": True, "Flow": flow}
+                # simple randomisation, each order with equal probability (Cameron, 2 Dec);
+                # EvenPresentation would balance counts instead (pre-registration section 3)
+                "EvenPresentation": False, "Flow": flow}
 
     def grid_order(side):
         return randomiser([blk(grids[(side, g)]) for g in "TIS"])
@@ -565,8 +581,9 @@ def build():
              "Type": "EndSurvey", "FlowID": s.fid(), "EndingType": "Advanced",
              "Options": {"Advanced": "true", "SurveyTermination": "Redirect",
                          "EOSRedirectURL": NO_CONSENT_URL}}]}]),
+        *([] if FREE else [blk(b_straw)]),
         randomiser([blk(b) for b in cov.values()]),
-        *([] if FREE else [blk(b_attn1)]),
+        blk(b_attn),
         randomiser([
             group("Choice", [
                 blk(b_def_choice), setter(def_shown="1"),

@@ -29,6 +29,9 @@ res$ipsos <- r |> filter(human == 1) |> group_by(profession) |>
 
 # Exploratory
 res$per_profession <- per_profession_tests(r)
+corr <- human_ai_correlation(r)     # Cameron's r regression
+res$correlation_by_profession <- corr$by_profession
+res$correlation_slope <- corr$slope
 mods <- c("ai_use", "ai_trust", "ai_know", "left_right", "pol_attention", "social_trust",
           "inst_trust", "vax", "tax_spend", "cmq", "crt")
 r_z <- r |> mutate(across(all_of(mods), ~ as.numeric(scale(.x)), .names = "{.col}_z"))

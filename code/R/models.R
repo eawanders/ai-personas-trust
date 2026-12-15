@@ -156,6 +156,30 @@ per_profession_tests <- function(ratings, dv = "trust") {
     mutate(p_holm = p.adjust(p, "holm"), lo = gap - 1.96 * se, hi = gap + 1.96 * se)
 }
 
+# ---- Human-AI correlation by profession (exploratory; Cameron's suggestion) -----------
+# For each profession, the correlation across participants between their human and
+# AI-persona trust ratings: do people who trust the profession also trust its AI persona?
+# The K correlations (Fisher z) are then regressed on the profession's mean human trust,
+# t with K - 2 df. Caution: restricted range near the floor or ceiling of the 1-5 scale
+# lowers a correlation by itself, so a slope can reflect where a profession sits on the
+# scale and not only how closely the two ratings track each other.
+human_ai_correlation <- function(ratings, dv = "trust") {
+  per <- ratings |> filter(profession != "ordinary") |>
+    select(pid, profession, human, all_of(dv)) |>
+    pivot_wider(names_from = human, values_from = all_of(dv), names_prefix = "h") |>
+    group_by(profession) |>
+    summarise(n = sum(!is.na(h1) & !is.na(h0)),
+              r = cor(h1, h0, use = "complete.obs"),
+              human_mean = mean(h1, na.rm = TRUE), .groups = "drop") |>
+    mutate(z = atanh(r), human_mean_c = human_mean - mean(human_mean))
+  fit <- lm(z ~ human_mean_c, data = per)
+  s <- summary(fit)$coefficients["human_mean_c", ]
+  df <- nrow(per) - 2; q <- qt(0.975, df)
+  list(by_profession = per,
+       slope = tibble(term = "fisher_z_on_human_mean", estimate = s[1], se = s[2],
+                      p = s[4], lo = s[1] - q * s[2], hi = s[1] + q * s[2], df = df))
+}
+
 # ---- Order contamination ------------------------------------------------------------
 # AI-block-first indicator, coded +1/2 (AI first) / -1/2 (human first), and its
 # interaction with human. Primary sample: choice question after both rating blocks.
