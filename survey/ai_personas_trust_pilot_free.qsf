@@ -186,15 +186,12 @@
     },
     "7": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (choice)",
+     "Description": "Attention checks",
      "ID": "BL_08xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID19"
-      },
-      {
-       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -204,7 +201,7 @@
     },
     "8": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (ai)",
+     "Description": "AI persona definition and check (choice)",
      "ID": "BL_09xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -222,12 +219,15 @@
     },
     "9": {
      "Type": "Standard",
-     "Description": "Choice",
+     "Description": "AI persona definition and check (ai)",
      "ID": "BL_10xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID21"
+      },
+      {
+       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -237,7 +237,7 @@
     },
     "10": {
      "Type": "Standard",
-     "Description": "H: trust",
+     "Description": "Choice",
      "ID": "BL_11xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -252,7 +252,7 @@
     },
     "11": {
      "Type": "Standard",
-     "Description": "H: Ipsos",
+     "Description": "H: trust",
      "ID": "BL_12xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -267,7 +267,7 @@
     },
     "12": {
      "Type": "Standard",
-     "Description": "H: help or harm",
+     "Description": "H: Ipsos",
      "ID": "BL_13xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -282,7 +282,7 @@
     },
     "13": {
      "Type": "Standard",
-     "Description": "A: trust",
+     "Description": "H: help or harm",
      "ID": "BL_14xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -297,7 +297,7 @@
     },
     "14": {
      "Type": "Standard",
-     "Description": "A: Ipsos",
+     "Description": "A: trust",
      "ID": "BL_15xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -312,7 +312,7 @@
     },
     "15": {
      "Type": "Standard",
-     "Description": "A: help or harm",
+     "Description": "A: Ipsos",
      "ID": "BL_16xxxxxxxxxxxxx",
      "BlockElements": [
       {
@@ -327,16 +327,24 @@
     },
     "16": {
      "Type": "Standard",
-     "Description": "Open questions and attention check 2",
+     "Description": "A: help or harm",
      "ID": "BL_17xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID28"
-      },
-      {
-       "Type": "Page Break"
-      },
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "17": {
+     "Type": "Standard",
+     "Description": "Open questions",
+     "ID": "BL_18xxxxxxxxxxxxx",
+     "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID29"
@@ -347,10 +355,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "17": {
+    "18": {
      "Type": "Standard",
      "Description": "Debrief",
-     "ID": "BL_18xxxxxxxxxxxxx",
+     "ID": "BL_19xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -414,7 +422,7 @@
       "Type": "BlockRandomizer",
       "FlowID": "FL_10",
       "SubSet": 6,
-      "EvenPresentation": true,
+      "EvenPresentation": false,
       "Flow": [
        {
         "Type": "Standard",
@@ -455,25 +463,31 @@
       ]
      },
      {
+      "Type": "Standard",
+      "ID": "BL_08xxxxxxxxxxxxx",
+      "FlowID": "FL_11",
+      "Autofill": []
+     },
+     {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_33",
+      "FlowID": "FL_34",
       "SubSet": 2,
-      "EvenPresentation": true,
+      "EvenPresentation": false,
       "Flow": [
        {
         "Type": "Group",
-        "FlowID": "FL_15",
+        "FlowID": "FL_16",
         "Description": "Choice",
         "Flow": [
          {
           "Type": "Standard",
-          "ID": "BL_08xxxxxxxxxxxxx",
-          "FlowID": "FL_11",
+          "ID": "BL_09xxxxxxxxxxxxx",
+          "FlowID": "FL_12",
           "Autofill": []
          },
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_12",
+          "FlowID": "FL_13",
           "EmbeddedData": [
            {
             "Description": "def_shown",
@@ -488,13 +502,13 @@
          },
          {
           "Type": "Standard",
-          "ID": "BL_10xxxxxxxxxxxxx",
-          "FlowID": "FL_13",
+          "ID": "BL_11xxxxxxxxxxxxx",
+          "FlowID": "FL_14",
           "Autofill": []
          },
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_14",
+          "FlowID": "FL_15",
           "EmbeddedData": [
            {
             "Description": "choice_done",
@@ -511,12 +525,12 @@
        },
        {
         "Type": "Group",
-        "FlowID": "FL_32",
+        "FlowID": "FL_33",
         "Description": "Ratings",
         "Flow": [
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_16",
+          "FlowID": "FL_17",
           "EmbeddedData": [
            {
             "Description": "choice_first",
@@ -531,27 +545,21 @@
          },
          {
           "Type": "BlockRandomizer",
-          "FlowID": "FL_31",
+          "FlowID": "FL_32",
           "SubSet": 2,
-          "EvenPresentation": true,
+          "EvenPresentation": false,
           "Flow": [
            {
             "Type": "Group",
-            "FlowID": "FL_22",
+            "FlowID": "FL_23",
             "Description": "Human block",
             "Flow": [
              {
               "Type": "BlockRandomizer",
-              "FlowID": "FL_20",
+              "FlowID": "FL_21",
               "SubSet": 3,
-              "EvenPresentation": true,
+              "EvenPresentation": false,
               "Flow": [
-               {
-                "Type": "Standard",
-                "ID": "BL_11xxxxxxxxxxxxx",
-                "FlowID": "FL_17",
-                "Autofill": []
-               },
                {
                 "Type": "Standard",
                 "ID": "BL_12xxxxxxxxxxxxx",
@@ -563,12 +571,18 @@
                 "ID": "BL_13xxxxxxxxxxxxx",
                 "FlowID": "FL_19",
                 "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_14xxxxxxxxxxxxx",
+                "FlowID": "FL_20",
+                "Autofill": []
                }
               ]
              },
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_21",
+              "FlowID": "FL_22",
               "EmbeddedData": [
                {
                 "Description": "human_done",
@@ -585,12 +599,12 @@
            },
            {
             "Type": "Group",
-            "FlowID": "FL_30",
+            "FlowID": "FL_31",
             "Description": "AI block",
             "Flow": [
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_23",
+              "FlowID": "FL_24",
               "EmbeddedData": [
                {
                 "Description": "human_first",
@@ -605,13 +619,13 @@
              },
              {
               "Type": "Standard",
-              "ID": "BL_09xxxxxxxxxxxxx",
-              "FlowID": "FL_24",
+              "ID": "BL_10xxxxxxxxxxxxx",
+              "FlowID": "FL_25",
               "Autofill": []
              },
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_25",
+              "FlowID": "FL_26",
               "EmbeddedData": [
                {
                 "Description": "def_shown",
@@ -626,16 +640,10 @@
              },
              {
               "Type": "BlockRandomizer",
-              "FlowID": "FL_29",
+              "FlowID": "FL_30",
               "SubSet": 3,
-              "EvenPresentation": true,
+              "EvenPresentation": false,
               "Flow": [
-               {
-                "Type": "Standard",
-                "ID": "BL_14xxxxxxxxxxxxx",
-                "FlowID": "FL_26",
-                "Autofill": []
-               },
                {
                 "Type": "Standard",
                 "ID": "BL_15xxxxxxxxxxxxx",
@@ -646,6 +654,12 @@
                 "Type": "Standard",
                 "ID": "BL_16xxxxxxxxxxxxx",
                 "FlowID": "FL_28",
+                "Autofill": []
+               },
+               {
+                "Type": "Standard",
+                "ID": "BL_17xxxxxxxxxxxxx",
+                "FlowID": "FL_29",
                 "Autofill": []
                }
               ]
@@ -660,23 +674,23 @@
      },
      {
       "Type": "Standard",
-      "ID": "BL_17xxxxxxxxxxxxx",
-      "FlowID": "FL_34",
-      "Autofill": []
-     },
-     {
-      "Type": "Standard",
       "ID": "BL_18xxxxxxxxxxxxx",
       "FlowID": "FL_35",
       "Autofill": []
      },
      {
+      "Type": "Standard",
+      "ID": "BL_19xxxxxxxxxxxxx",
+      "FlowID": "FL_36",
+      "Autofill": []
+     },
+     {
       "Type": "EndSurvey",
-      "FlowID": "FL_36"
+      "FlowID": "FL_37"
      }
     ],
     "Properties": {
-     "Count": 36
+     "Count": 37
     }
    }
   },
@@ -1986,6 +2000,52 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID19",
+   "SecondaryAttribute": "attn_2",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "I travel to work by swimming across the Atlantic Ocean every day.",
+    "DataExportTag": "attn_2",
+    "QuestionType": "MC",
+    "Selector": "SAHR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "attn_2",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "OFF",
+      "Type": "None"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID19",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "Strongly disagree"
+     },
+     "2": {
+      "Display": "Disagree"
+     },
+     "3": {
+      "Display": "Agree"
+     },
+     "4": {
+      "Display": "Strongly agree"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID20",
    "SecondaryAttribute": "cc_1_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1997,69 +2057,6 @@
      "QuestionDescriptionOption": "UseText"
     },
     "QuestionDescription": "cc_1_choice",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID19",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "A real nurse"
-     },
-     "2": {
-      "Display": "A nurse who uses AI tools"
-     },
-     "3": {
-      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
-     },
-     "4": {
-      "Display": "A website run by the NHS"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4
-    ],
-    "DisplayLogic": {
-     "0": {
-      "0": {
-       "LogicType": "EmbeddedField",
-       "LeftOperand": "def_shown",
-       "Operator": "NotEqualTo",
-       "RightOperand": "1",
-       "_HiddenExpression": false,
-       "Type": "Expression",
-       "Description": "If def_shown NotEqualTo 1"
-      },
-      "Type": "If"
-     },
-     "Type": "BooleanExpression",
-     "inPage": false
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID20",
-   "SecondaryAttribute": "cc_1_ai",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "In this study, an AI persona is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.\n\nFor example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.\n\nYou will not talk to any AI persona in this study. We are asking for your views about them.\n\nWhich of the following best describes an AI persona of a nurse?",
-    "DataExportTag": "cc_1_ai",
-    "QuestionType": "MC",
-    "Selector": "SAVR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "cc_1_ai",
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
@@ -2112,6 +2109,69 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID21",
+   "SecondaryAttribute": "cc_1_ai",
+   "TertiaryAttribute": null,
+   "Payload": {
+    "QuestionText": "In this study, an AI persona is a computer program that answers questions in writing, like a chatbot. It is built on a large language model, the same kind of technology behind ChatGPT, and has been trained on large amounts of text written by people in one profession, such as their books, articles and advice, so that it answers in the way someone in that profession would.\n\nFor example, an AI persona of a nurse is an AI trained on what nurses have written, not a real nurse.\n\nYou will not talk to any AI persona in this study. We are asking for your views about them.\n\nWhich of the following best describes an AI persona of a nurse?",
+    "DataExportTag": "cc_1_ai",
+    "QuestionType": "MC",
+    "Selector": "SAVR",
+    "Configuration": {
+     "QuestionDescriptionOption": "UseText"
+    },
+    "QuestionDescription": "cc_1_ai",
+    "Validation": {
+     "Settings": {
+      "ForceResponse": "ON",
+      "Type": "None",
+      "ForceResponseType": "ON"
+     }
+    },
+    "Language": [],
+    "QuestionID": "QID21",
+    "SubSelector": "TX",
+    "Choices": {
+     "1": {
+      "Display": "A real nurse"
+     },
+     "2": {
+      "Display": "A nurse who uses AI tools"
+     },
+     "3": {
+      "Display": "A computer program trained on text written by nurses, set up to answer as a nurse would"
+     },
+     "4": {
+      "Display": "A website run by the NHS"
+     }
+    },
+    "ChoiceOrder": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "DisplayLogic": {
+     "0": {
+      "0": {
+       "LogicType": "EmbeddedField",
+       "LeftOperand": "def_shown",
+       "Operator": "NotEqualTo",
+       "RightOperand": "1",
+       "_HiddenExpression": false,
+       "Type": "Expression",
+       "Description": "If def_shown NotEqualTo 1"
+      },
+      "Type": "If"
+     },
+     "Type": "BooleanExpression",
+     "inPage": false
+    }
+   }
+  },
+  {
+   "SurveyID": "SV_aiPersonaPilot1",
+   "Element": "SQ",
+   "PrimaryAttribute": "QID22",
    "SecondaryAttribute": "choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2135,7 +2195,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID21",
+    "QuestionID": "QID22",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2230,7 +2290,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID22",
+   "PrimaryAttribute": "QID23",
    "SecondaryAttribute": "H_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2254,7 +2314,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID22",
+    "QuestionID": "QID23",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2361,7 +2421,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID23",
+   "PrimaryAttribute": "QID24",
    "SecondaryAttribute": "H_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2385,7 +2445,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID23",
+    "QuestionID": "QID24",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2484,7 +2544,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID24",
+   "PrimaryAttribute": "QID25",
    "SecondaryAttribute": "H_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2508,7 +2568,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID24",
+    "QuestionID": "QID25",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2623,7 +2683,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID25",
+   "PrimaryAttribute": "QID26",
    "SecondaryAttribute": "A_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2647,7 +2707,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID25",
+    "QuestionID": "QID26",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2754,7 +2814,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID26",
+   "PrimaryAttribute": "QID27",
    "SecondaryAttribute": "A_ipsos",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2778,7 +2838,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID26",
+    "QuestionID": "QID27",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2877,7 +2937,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID27",
+   "PrimaryAttribute": "QID28",
    "SecondaryAttribute": "A_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2901,7 +2961,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID27",
+    "QuestionID": "QID28",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3016,7 +3076,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID28",
+   "PrimaryAttribute": "QID29",
    "SecondaryAttribute": "open_ai",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3035,7 +3095,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID28",
+    "QuestionID": "QID29",
     "ChoiceOrder": [
      1,
      2
@@ -3052,52 +3112,6 @@
      "1": "open_more",
      "2": "open_less"
     }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID29",
-   "SecondaryAttribute": "attn_2",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "I travel to work by swimming across the Atlantic Ocean every day.",
-    "DataExportTag": "attn_2",
-    "QuestionType": "MC",
-    "Selector": "SAHR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "attn_2",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "OFF",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID29",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "Strongly disagree"
-     },
-     "2": {
-      "Display": "Disagree"
-     },
-     "3": {
-      "Display": "Agree"
-     },
-     "4": {
-      "Display": "Strongly agree"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4
-    ]
    }
   },
   {
