@@ -24,8 +24,14 @@ jobs:
         run: |
           python survey/build_qsf.py
           python survey/build_qsf.py --free
+      # Compares every Qualtrics user ID in the tree against the SHA-256 of the real one,
+      # so the real ID never has to appear in the repository.
       - name: No real Qualtrics owner ID in the tree
-        run: "! git grep -n 'UR_eQy1ylPg6XNHank'"
+        run: |
+          for t in $(git grep -ohE 'UR_[A-Za-z0-9]{15}' | sort -u); do
+            if [ "$(printf '%s' "$t" | sha256sum | cut -d' ' -f1)" = "1c3432707e7f07bd7e1ddb509dbc6d982e8c1f002b4670b19d252d85e5440181" ]; then
+              echo "Real Qualtrics owner ID found"; git grep -n "$t"; exit 1; fi
+          done
 
   pipeline:
     runs-on: ubuntu-latest
