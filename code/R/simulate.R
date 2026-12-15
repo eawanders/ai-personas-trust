@@ -145,8 +145,9 @@ qualtrics_people <- function(people, prm) {
     Duration = round(rlnorm(n, log(780), 0.35)),          # v3 assumption; not used
     Q_RecaptchaStatus = ifelse(recap_ok, "complete", "error"),
     Q_RecaptchaScore = ifelse(recap_ok, round(pmin(1, rbeta(n, 9, 1)), 1), 1),
-    strawberry_correct = as.integer(runif(n) > prm$p_strawberry_wrong),
-    strawberry_time = straw_time,
+    # raw fields, as the real export has them; clean.R derives correct / time
+    strawberry = ifelse(runif(n) > prm$p_strawberry_wrong, "Strawberry", "apple"),
+    `strawberry_t_Page Submit` = straw_time,
     human_first = ifelse(people$human_first == 1, "1", ""),
     choice_first = ifelse(people$choice_first == 1, "1", ""),
     attr_first = ifelse(people$attr_first == 1, "1", ""),

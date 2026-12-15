@@ -11,21 +11,27 @@ import html
 import json
 import sys
 
-# A fixed description of the flow, printed above the questions.
-# TODO(check): this still describes the v3 flow (attention check 2 after the open
-# questions; no LLM check; no attribute grids). The v4 flow in build_qsf.py differs.
+# A fixed description of the v4 flow (build_qsf.py), printed above the questions for the
+# ethics copy. Update it by hand whenever the flow in build_qsf.py changes.
 FLOW_NOTE = """
 <h2>Survey flow</h2>
 <ol>
 <li>Participant information sheet and consent (one statement). Anyone who does not choose
 it is returned to Prolific.</li>
+<li>A short check that the participant is a person: one question about a picture made of
+text characters.</li>
 <li>Six background blocks in random order: AI attitudes; political views; general trust;
-proximity to the professions; domain attitudes; dispositions. Then attention check 1.</li>
+proximity to the professions; domain attitudes; dispositions.</li>
+<li>Two attention checks.</li>
+<li>For half of participants, chosen at random: ratings of the 20 professions on five
+qualities (self-interest, warmth, competence, objectivity, need for personalisation), one
+grid per quality, grids and rows in random order.</li>
 <li>In random order: (a) the choice block, and (b) the two rating blocks, themselves in random
 order (human sources and AI personas; three grids each, in random order, rows in random
 order). The description of AI personas and the understanding check appear once, immediately
 before the first questions about AI personas.</li>
-<li>Two optional open questions and attention check 2.</li>
+<li>Two optional open questions.</li>
+<li>For the other half of participants: the five quality grids, as in step 5.</li>
 <li>Demographics: gender, education, region, ethnic group, religion and household income.</li>
 <li>Debrief, then return to Prolific.</li>
 </ol>

@@ -57,9 +57,8 @@ On macOS `nloptr` (needed by `lme4`) builds only after `brew install nlopt cmake
   "generate test responses" export of the final survey before launch.
 - The trust scale is 5-point, as in `survey/build_qsf.py`. The AsPredicted draft says 1-7
   (decision of 14 Dec: keep 5 points, fix the draft).
-- `build_qsf.py` now exports the attribute items as `attr_si_<profession>` and
-  `attr_obj_<profession>`, and sets `attr_first`, which `clean.R` reads. The strawberry
-  (LLM check) tags are still placeholders: the survey exports a text answer `strawberry`
-  and a page timer `strawberry_t`, but `clean.R` expects `strawberry_correct` (0/1) and
-  `strawberry_time` (seconds). Derive those two columns before cleaning real data. The
-  strawberry item wording is a TODO (Cameron / Tom).
+- `build_qsf.py` now exports the attribute items as `attr_<code>_<profession>`
+  (si, warm, comp, obj, pers), and sets `attr_first`, which `clean.R` reads. The strawberry
+  (LLM check) item is a placeholder. The survey exports the answer `strawberry` and the
+  timer column `strawberry_t_Page Submit`; `clean.R` (`derive_strawberry()`) scores the
+  answer against `STRAWBERRY_ANSWER`, which must be set once Cameron / Tom send the item.
