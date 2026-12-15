@@ -320,7 +320,9 @@ def build():
     help7 = ["Harm a great deal", "Harm a moderate amount", "Harm a little",
              "Neither help nor harm", "Help a little", "Help a moderate amount",
              "Help a great deal"]
-    ipsos = ["Yes", "No", "Don't know"]
+    # Labels as in the live v3 survey after Mohsen's review of 17 Nov 2026 and as in the
+    # pre-registration. Export codes stay 1 / 2 / 3 (code/R/clean.R).
+    ipsos = ["Trust them to tell the truth", "Do not trust them to tell the truth", "Don't know"]
     zero10 = [str(i) for i in range(11)]
 
     # ----- consent ----------------------------------------------------------
@@ -724,6 +726,11 @@ def build():
          "SecondaryAttribute": None, "TertiaryAttribute": None, "Payload": {
              "BackButton": "false", "SaveAndContinue": "true", "SurveyProtection": "PublicSurvey",
              "BallotBoxStuffingPrevention": "false", "NoIndex": "Yes",
+             # Fraud detection, as set in the live v3 survey on 17 Nov 2026. The exclusions
+             # need the fields these add: Q_RecaptchaScore, Q_DuplicateRespondent.
+             "RecaptchaV3": "true", "IncludeSecurityFields": True,
+             "DetectDuplicateRespondents": True,
+             "DetectDuplicateRespondentsDuration": "+30 days",
              "SecureResponseFiles": "true", "SurveyExpiration": "None",
              "SurveyTermination": "DefaultMessage", "Header": "", "Footer": "",
              "ProgressBarDisplay": "None", "PartialData": "No", "PartialDeletion": "+1 week",

@@ -55,11 +55,9 @@ On macOS `nloptr` (needed by `lme4`) builds only after `brew install nlopt cmake
   not what the real effects are.
 - Qualtrics recode values are assumed to run 1..n in display order. Check them against a
   "generate test responses" export of the final survey before launch.
-- `build_qsf.py` does not set Qualtrics fraud detection. After importing the `.qsf`, turn
-  on in Survey options > Security: Bot detection, Duplicate Detection (Post-Survey, flag
-  response) and Include Security Fields. Without them the export has no
-  `Q_RecaptchaScore`, `Q_RecaptchaStatus` or `Q_DuplicateRespondent`, and `02_clean.R`
-  stops at the reCAPTCHA step. (Found in the test export of 15 Dec 2026.)
+- `build_qsf.py` sets Qualtrics fraud detection in the survey options (bot detection,
+  duplicate detection, security fields). After an import, check Survey options > Security
+  shows all three on; without them `02_clean.R` stops at the reCAPTCHA step.
 - Qualtrics generated test responses fill text boxes with placeholder Latin, so all of
   them fail the strawberry check; switch that rule off to test the rest of the pipeline.
 - The trust scale is 5-point, as in `survey/build_qsf.py`. The AsPredicted draft says 1-7
