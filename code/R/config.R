@@ -80,6 +80,11 @@ profession_set <- function(k) {
   c(base, head(ADD_ORDER, k - length(base)))
 }
 
+# The proximity question ("Do you, or does anyone in your close family, work as...") lists
+# the 20 survey professions in PROFESSIONS order, then "None of these". Its export is the
+# comma-separated positions ticked, so position i is PROXIMITY_TAGS[i].
+PROXIMITY_TAGS <- PROFESSIONS$tag[PROFESSIONS$tag %in% profession_set(20)]
+
 # ---- 2. Response scales --------------------------------------------------------
 # The Qualtrics build (build_qsf.py) uses a 5-point trust scale:
 # 1 Not at all, 2 A little, 3 A moderate amount, 4 A lot, 5 Completely.

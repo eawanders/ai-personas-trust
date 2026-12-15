@@ -29,7 +29,8 @@ tags <- profession_set(k)
 n_recruit <- ceiling(n / (1 - prm$p_unfinished / 5 - 2 * prm$p_attn_fail -
                           prm$p_strawberry_slow - prm$p_strawberry_wrong))
 sim <- simulate_long(tags, n_recruit, prm, seed = seed)
-raw <- to_qualtrics(sim, prm, proximity_tags = tags)
+# the proximity question lists the professions in survey order (PROFESSIONS order)
+raw <- to_qualtrics(sim, prm, proximity_tags = PROFESSIONS$tag[PROFESSIONS$tag %in% tags])
 
 # ---- Write the export and the true profession gaps ----
 stem <- sprintf("%s/%s_K%d_N%d_seed%d", PATHS$synthetic, scenario, k, n, seed)

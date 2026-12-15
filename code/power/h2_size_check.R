@@ -34,7 +34,7 @@ one <- function(scenario, i) {
   secs <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
   ord <- if (inherits(fit, "error")) tibble(estimate = NA, se = NA, p = NA, converged = FALSE)
          else h2_ordinal_result(fit)
-  lin <- h2_linear(r)[1, ]
+  lin <- h2_linear(r, with_p = TRUE)[1, ]
   tibble(scenario = scenario, k = K, n = n, link = link, sim = i,
          true_g1 = prm$g1,
          ord_est = ord$estimate, ord_se = ord$se, ord_p = ord$p, ord_conv = ord$converged,

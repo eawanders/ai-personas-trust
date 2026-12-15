@@ -139,9 +139,11 @@ h2_ordinal_result <- function(fit) {
                           fit$link))
 }
 
-# SECONDARY (floor-sensitive): OLS of the K mean gaps on the K human means, df = K - 2.
-# gap_slope > 0 <=> gap larger for more trusted professions. "Slope > 0" of AI on human
-# means is reported as description only (slope = 1 - gap_slope).
+# DESCRIPTION ONLY (pre-registration: no significance test): OLS of the K mean gaps on
+# the K human means. gap_slope > 0 <=> gap larger for more trusted professions. It is not
+# a test of H2: with a constant latent penalty, the floor of the 1-5 scale alone made it
+# "significant" in 83.5% of simulated samples. The slope of AI on human means is
+# 1 - gap_slope.
 #
 # profession_means(): one row per profession with its human mean, AI-persona mean and
 # gap (human - AI). Also used by the figures.
@@ -154,16 +156,15 @@ profession_means <- function(ratings, dv = "trust") {
     mutate(gap = human_mean - ai_mean)
 }
 
-# h2_linear(): the secondary H2 test (gap_slope, with p), then the AI-on-human slope.
-# The AI-on-human slope has p = NA on purpose: it is 1 - gap_slope, so it carries no
-# information of its own, and a p-value for it would be a second test of the same claim.
-# Its SE and CI are those of gap_slope, shifted.
-h2_linear <- function(ratings, dv = "trust") {
+# h2_linear(): gap_slope, then the AI-on-human slope, each with a 95% CI and no p-value.
+# with_p = TRUE adds the OLS p-value for gap_slope; only the simulation checks in
+# code/power/ use it, to measure how often this slope would mislead.
+h2_linear <- function(ratings, dv = "trust", with_p = FALSE) {
   pm <- profession_means(ratings, dv)
   fit <- lm(gap ~ I(human_mean - mean(human_mean)), data = pm)
   s <- summary(fit)$coefficients[2, ]
   df <- nrow(pm) - 2; q <- qt(0.975, df)
-  tibble(term = "gap_slope", estimate = s[1], se = s[2], p = s[4],
+  tibble(term = "gap_slope", estimate = s[1], se = s[2], p = if (with_p) s[4] else NA_real_,
          lo = s[1] - q * s[2], hi = s[1] + q * s[2],
          method = sprintf("OLS of profession gaps on human means (df = %d)", df)) |>
     bind_rows(tibble(term = "ai_on_human_slope (descriptive)", estimate = 1 - s[1],
@@ -238,6 +239,14 @@ fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
   d$ai_first <- ifelse(d$human_first == 1, -0.5, 0.5)
   fit_lmer(trust ~ human * profession + human * ai_first + (1 + human | pid), pooled(d), fast)
 }
+
+# ---- Proximity (exploratory) ----
+# Does a participant show a different gap for a profession that they, or someone in their
+# close family, works or worked in? `close` (clean.R) is 1 for those participant x
+# profession pairs. The H1 model plus close and human x close; human:close is the change
+# in the gap for a close profession.
+fit_proximity <- function(ratings, fast = FALSE)
+  fit_lmer(trust ~ human * profession + human * close + (1 + human | pid), pooled(ratings), fast)
 
 # ---- Fact vs taste (exploratory RQ1) ----
 # Decision of 15 Dec 2026: measured, not labelled. The fact-vs-taste test is the

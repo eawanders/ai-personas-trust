@@ -13,10 +13,10 @@ is tested.
 
 | Step | Script | Does |
 |---|---|---|
-| 1 | `01_simulate_data.R [scenario] [K] [N] [seed]` | Writes a fake Qualtrics export (export tags, three header rows): trust, Ipsos, help/harm, choice, 100 attribute ratings (5 attributes x 20 professions), `attr_first`, strawberry check, reCAPTCHA status, duplicates, unfinished and inattentive responses |
+| 1 | `01_simulate_data.R [scenario] [K] [N] [seed]` | Writes a fake Qualtrics export (export tags, three header rows): trust, Ipsos (human sources only), help/harm, choice, 100 attribute ratings (5 attributes x 20 professions), `attr_first`, strawberry check, reCAPTCHA status, duplicates, unfinished and inattentive responses |
 | 2 | `02_clean.R <qualtrics.csv>` | Applies the v4 exclusions in order (reCAPTCHA, duplicates, attention, strawberry, >= 1 human-AI pair), logs each step, writes `*_clean.rds` |
 | 3 | `03_confirmatory.R <clean.rds>` | H1 (profession fixed effects), H2 (ordinal mixed model; linear secondary), H3 (signed), H4 (self-interest, attributes-first half) |
-| 4 | `04_secondary_exploratory.R <clean.rds>` | H1 robustness (crossed RE, CR2), help/harm and choice, Ipsos benchmark, per-profession tests, fact vs taste (objectivity attribute), moderators, warmth, competence and need for personalisation (exploratory, Holm over the three), priming and rationalisation checks, dropout by order, H2 with a logit link, order check |
+| 4 | `04_secondary_exploratory.R <clean.rds>` | H1 robustness (crossed RE, CR2, no exclusions), help/harm and choice, Ipsos benchmark, per-profession tests, fact vs taste (objectivity attribute), moderators, proximity, warmth, competence and need for personalisation (exploratory, Holm over the three), priming and rationalisation checks, dropout by order, H2 with a logit link, order check |
 | 5 | `05_figures.R <clean.rds>` | Gap by profession; human vs AI means; gap against human trust. Grey and black, shape for categories |
 | – | `power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link]` | Size and power of the ordinal and linear H2 tests |
 | – | `power/h4_size_check.R [N] [nsim] [cores]` | Size of H4 and of the attribute checks with no planted effect |
