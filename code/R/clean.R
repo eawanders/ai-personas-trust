@@ -1,9 +1,16 @@
 # Read a Qualtrics numeric CSV export, apply the pre-registered exclusions in order, and
-# return analysis-ready data.
+# return analysis-ready data. Sourced by 02_clean.R; the entry point is clean_qualtrics().
 #
 # EXCLUSIONS follows the decisions of 14 Dec 2026 (Cameron #16-#21), applied in this order:
 #   reCAPTCHA -> duplicates -> attention -> strawberry (LLM check) -> at least one pair.
 # Unfinished responses are kept (missing = NA); the speeder rule is gone (post-treatment).
+#
+# Why the order matters: each line of the exclusion log counts who is left after that
+# step, so the order decides which rule a response is charged to. It also changes one
+# cutoff: the strawberry time limit is a multiple of the median time of the people still
+# in the sample.
+# TODO(check): the code does not record why the rules come in this order; cite the
+# pre-registration section once it is submitted.
 
 EXCLUSIONS <- list(
   recaptcha = 0.5,         # drop Q_RecaptchaStatus == "complete" & Q_RecaptchaScore < this.
@@ -21,13 +28,17 @@ EXCLUSIONS <- list(
   min_pairs = 1            # analyse anyone with >= this many human-AI trust pairs (#16)
 )
 
+# ---- 1. Read the export ----------------------------------------------------------
+# Row 1 holds the export tags (column names); rows 2 and 3 (question text, ImportId) are
+# skipped. Every column is read as text; later steps convert what they need.
 read_qualtrics <- function(path) {
   hdr <- names(readr::read_csv(path, n_max = 0, show_col_types = FALSE))
   readr::read_csv(path, skip = 3, col_names = hdr, show_col_types = FALSE,
                   col_types = readr::cols(.default = "c"))
 }
 
-# number of professions with both a human and an AI trust rating
+# ---- 2. Exclusions, in pre-registered order ---------------------------------------
+# Number of professions with both a human and an AI trust rating, per response.
 n_pairs <- function(d) {
   h <- grep("^H_trust_", names(d), value = TRUE)
   a <- sub("^H_", "A_", h)
@@ -35,6 +46,8 @@ n_pairs <- function(d) {
   rowSums(!is.na(as.matrix(d[, h])) & !is.na(as.matrix(d[, a])))
 }
 
+# Applies each rule that is switched on in `rules`, in the order above. Returns
+# list(data = the responses kept, log = responses left after each step).
 apply_exclusions <- function(raw, rules = EXCLUSIONS) {
   d <- raw |>
     mutate(across(any_of(c("Finished", "Q_RecaptchaScore", "attn_1", "attn_2",
@@ -58,6 +71,9 @@ apply_exclusions <- function(raw, rules = EXCLUSIONS) {
   pass2 <- d$attn_2 %in% c(1, 2)    # Strongly disagree / Disagree (Atlantic item, now pre-treatment)
   if (rules$attention == "either") d <- step(d, "Passed both attention checks", pass1 & pass2)
   if (rules$attention == "both") d <- step(d, "Passed at least one attention check", pass1 | pass2)
+  # The survey does not yet export strawberry_correct or strawberry_time (see
+  # code/README.md, "Known limits"). Derive them before cleaning real data: without them
+  # this step stops with an error.
   if (!is.null(rules$strawberry)) {
     cutoff <- median(d$strawberry_time, na.rm = TRUE) * rules$strawberry
     d <- step(d, sprintf("Strawberry check: correct and time <= %gx median (%.1f s)",
@@ -69,11 +85,14 @@ apply_exclusions <- function(raw, rules = EXCLUSIONS) {
   list(data = d, log = log)
 }
 
+# ---- 3. One row per participant: order conditions and covariates --------------------
 # 0-10 items: export codes 1..11 are 0..10; 12 "Don't know" and 13 "Prefer not to say"
 # become missing (the pre-registration's -98 / -99).
 zero_ten <- function(x) { x <- as.numeric(x); ifelse(x >= 1 & x <= 11, x - 1, NA) }
 z <- function(x) as.numeric(scale(x))
 
+# One row per participant: the randomised order conditions (1/0), finished, and the
+# covariates on their analysis scales. aias_z is the H3 moderator.
 participant_table <- function(d) {
   num <- function(x) as.numeric(x)
   crt_right <- list(c("second", "2nd", "2"), c("8", "eight"), c("emily"), c("0", "none", "zero"))
@@ -102,7 +121,10 @@ participant_table <- function(d) {
     mutate(aias_z = z(aias))   # standardised on the analysed sample (pre-reg)
 }
 
-# Long ratings: one row per participant x source x side.
+# ---- 4. Long format for the models -------------------------------------------------
+# Long ratings: one row per participant x profession x side (human = 1, AI persona = 0),
+# with trust, help, the Ipsos item, the participant's attribute ratings for that
+# profession and their participant_table() columns. This is the table every model uses.
 ratings_long <- function(d, people) {
   cols <- grep("^(H|A)_(trust|help|ipsos)_", names(d), value = TRUE)
   d |>
@@ -120,6 +142,7 @@ ratings_long <- function(d, people) {
 }
 
 # One row per participant x profession, one column per attribute (attr_si, ...).
+# The pattern also accepts warm, comp and pers, which the v4 survey no longer asks.
 attributes_long <- function(d) {
   cols <- grep("^attr_(si|warm|comp|obj|pers)_", names(d), value = TRUE)
   d |> select(pid = PROLIFIC_PID, all_of(cols)) |>
@@ -129,6 +152,8 @@ attributes_long <- function(d) {
     pivot_wider(names_from = a, values_from = value)
 }
 
+# One row per participant x profession: chose_human = 1 if they would rather ask the
+# human, 0 if the AI persona.
 choices_long <- function(d) {
   d |>
     select(pid = PROLIFIC_PID, starts_with("choice_")) |>
@@ -139,6 +164,8 @@ choices_long <- function(d) {
     select(-choice)
 }
 
+# ---- 5. Entry point ---------------------------------------------------------------
+# Read, exclude, reshape. Returns the list that 02_clean.R saves as *_clean.rds.
 clean_qualtrics <- function(path, rules = EXCLUSIONS) {
   ex <- apply_exclusions(read_qualtrics(path), rules)
   people <- participant_table(ex$data)

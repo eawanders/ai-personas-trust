@@ -1,4 +1,16 @@
-# Synthetic data. Two outputs:
+# Synthetic data: the fake participants that stand in for real data until they arrive.
+# Sourced by 01_simulate_data.R and the power scripts; reads and writes nothing itself
+# except through write_qualtrics_csv().
+#
+# How a rating is made: each rating is a latent normal score cut into the 1-5 categories.
+#   latent = profession's human mean + participant's own trust level
+#            + attitude-to-AI, attribute and priming effects
+#            - (AI persona rows only) the gap: profession gap + participant's own gap
+#              - h3 x AI attitude - h4 x own self-interest deviation
+#            + noise
+# The cut points are in config.R (SIM_DEFAULTS$cuts).
+#
+# Two outputs:
 #   simulate_long():   analysed ratings in long format, fast. Used by the power grid.
 #   to_qualtrics():    the same people as a Qualtrics numeric CSV export (three header
 #                      rows, v3 export tags plus the v4 additions: attr_*, attr_first,
@@ -9,6 +21,9 @@
 # the analyses work and how precise they are under assumed effects. They do not show
 # what the real effects are.
 
+# ---- 1. Profession-level truth ------------------------------------------------
+
+# Ipsos share (0-1) for each profession tag; musicians get the assumed figure.
 ipsos_of <- function(tags) {
   p <- PROFESSIONS$ipsos[match(tags, PROFESSIONS$tag)]
   names(p) <- tags
@@ -18,9 +33,12 @@ ipsos_of <- function(tags) {
   p / 100
 }
 
+# Latent score -> category 1, 2, ...: the number of cut points below x, plus 1.
 cut_latent <- function(x, cuts) findInterval(x, cuts) + 1L
 
 # Profession-level truth: latent human and AI means and the true gap.
+# mu_h is set so that P(rating >= 3) equals the profession's Ipsos share.
+# gap = g0 + g1 x (centred human mean) + profession noise, so g1 > 0 plants the H2 effect.
 profession_truth <- function(tags, prm, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   sd_h <- sqrt(prm$sd_intercept^2 + prm$sd_resid^2)
@@ -30,7 +48,12 @@ profession_truth <- function(tags, prm, seed = NULL) {
   tibble(profession = tags, mu_h = mu_h, gap = gap, mu_a = mu_h - gap)
 }
 
+# ---- 2. Ratings in long format (simulate_long) ----------------------------------
+# One row per participant x profession x side (human = 1, AI persona = 0), with trust,
+# help/harm, the Ipsos yes/no item, the latent score and the attribute ratings.
 # tags: professions to rate (the "ordinary" baseline pair is added if include_baseline).
+# Returns list(ratings, people, truth). people holds each participant's random effects
+# and randomised order conditions; truth is profession_truth().
 simulate_long <- function(tags, n, prm, include_baseline = TRUE, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   if (include_baseline) tags <- unique(c(tags, "ordinary"))
@@ -74,6 +97,8 @@ simulate_long <- function(tags, n, prm, include_baseline = TRUE, seed = NULL) {
 
 # Attribute ratings (1-5) for every participant x profession. latent_dev holds the
 # standardised person x profession deviations that drive the trust ratings.
+# Each attribute: profession level (attr_load x standardised human trust + noise)
+# + participant level + participant x profession deviation, cut at attr_cuts.
 simulate_attributes <- function(pids, truth, prm) {
   zt <- as.numeric(scale(truth$mu_h))
   g <- tidyr::expand_grid(pid = pids, profession = truth$profession)
@@ -89,9 +114,13 @@ simulate_attributes <- function(pids, truth, prm) {
   list(ratings = rat, latent_dev = dev)
 }
 
-# ---- Qualtrics-format export --------------------------------------------------
+# ---- 3. Qualtrics-format export -----------------------------------------------
 
 AGREE_4_N <- 4
+# One row per participant: everything in the export that is not a profession rating
+# (Prolific ID, reCAPTCHA, strawberry check, order conditions, covariates, attention
+# checks), in Qualtrics export codes. AIAS-4 and ai_trust follow the latent AI attitude;
+# the other covariates are pure noise.
 qualtrics_people <- function(people, prm) {
   n <- nrow(people)
   z <- people$ai_att
@@ -149,6 +178,9 @@ simulate_choice <- function(ratings) {
     select(pid, profession, choice)
 }
 
+# The simulate_long() output as one wide row per response, in the real export's columns,
+# plus the problem responses that 02_clean.R must remove. proximity_tags: the
+# professions listed in the proximity question.
 to_qualtrics <- function(sim, prm, proximity_tags) {
   r <- sim$ratings
   wide <- r |>
@@ -208,6 +240,7 @@ to_qualtrics <- function(sim, prm, proximity_tags) {
 }
 
 # Qualtrics CSV: row 1 export tags, row 2 question text, row 3 ImportId JSON.
+# Here row 2 repeats the export tag; read_qualtrics() in clean.R skips rows 2 and 3.
 write_qualtrics_csv <- function(d, path) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   hdr2 <- paste0('"', names(d), '"', collapse = ",")

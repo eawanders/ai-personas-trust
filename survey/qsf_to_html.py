@@ -1,5 +1,9 @@
 """Render the survey QSF as a readable HTML document for the ethics application.
 
+Sits beside the survey builder: reads a .qsf written by build_qsf.py and writes one
+HTML page that lists every block and question (page timers left out). Nothing else in
+the repository reads its output. Standard library only.
+
     python3 qsf_to_html.py ai_personas_trust_pilot.qsf survey_questions.html
 """
 
@@ -7,6 +11,9 @@ import html
 import json
 import sys
 
+# A fixed description of the flow, printed above the questions.
+# TODO(check): this still describes the v3 flow (attention check 2 after the open
+# questions; no LLM check; no attribute grids). The v4 flow in build_qsf.py differs.
 FLOW_NOTE = """
 <h2>Survey flow</h2>
 <ol>
@@ -27,10 +34,13 @@ before the first questions about AI personas.</li>
 
 
 def text(s):
+    """Pass HTML through; escape plain text."""
     return s if "<" in s else html.escape(s)
 
 
 def render(q):
+    """One question as an HTML block: export tag, wording, then rows and scale or the
+    choices. Timers render as nothing."""
     p = q["Payload"]
     if p["QuestionType"] == "Timing":
         return ""
@@ -61,6 +71,7 @@ def render(q):
 
 
 def main(src, dst):
+    """Write dst: a heading, FLOW_NOTE, then each block's questions in block order."""
     qsf = json.load(open(src))
     els = qsf["SurveyElements"]
     qs = {e["PrimaryAttribute"]: e for e in els if e["Element"] == "SQ"}

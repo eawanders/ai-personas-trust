@@ -9,6 +9,52 @@ is within-subjects. The survey runs on Qualtrics.
 Authors: Edward Anders (Oxford Internet Institute), Cameron Martel (Johns Hopkins Carey
 Business School), Mohsen Mosleh (Oxford Internet Institute).
 
+## How the pieces fit
+
+**The study.** Each participant rates 20 professions (nurse, judge, banker...) twice on a
+1-5 trust scale: once as the human professional, once as "an AI persona of" that
+profession. The human-AI gap is human trust minus AI-persona trust. Four pre-registered
+hypotheses ask how big the gap is and what it depends on. Participants also rate each
+profession on two attributes, self-interest and objectivity, either before or after the
+trust ratings (random, 50/50).
+
+**The pipeline.** Until real data arrive, step 1 makes fake data in the real Qualtrics
+format, so steps 2-5 run unchanged on the real export later.
+
+1. **Simulate** (`code/01_simulate_data.R`, uses `code/R/simulate.R`). In: a scenario
+   name, K, N and a seed. Out: `code/_synthetic/<stem>_qualtrics.csv`, a fake Qualtrics
+   export, and `<stem>_truth.csv`, the true profession gaps.
+2. **Clean** (`code/02_clean.R`, uses `code/R/clean.R`). In: a Qualtrics CSV. It applies
+   the exclusions in pre-registered order and logs each step, then reshapes to one row
+   per participant x profession x side (human or AI persona). Out: `<stem>_clean.rds`.
+3. **Confirmatory tests** (`code/03_confirmatory.R`, uses `code/R/models.R`). In:
+   `<stem>_clean.rds`. Out: H1-H4 printed, and `<stem>_confirmatory.rds`.
+4. **Secondary and exploratory analyses** (`code/04_secondary_exploratory.R`). In:
+   `<stem>_clean.rds`. Out: robustness checks and exploratory tests printed, and
+   `<stem>_secondary.rds`.
+5. **Figures** (`code/05_figures.R`). In: `<stem>_clean.rds`. Out: three PNG files.
+
+Beside the pipeline:
+
+- **Power and size** (`code/power/`) simulate many datasets with `simulate_long()` and fit
+  the same model functions from `code/R/models.R`.
+- **The survey** (`survey/build_qsf.py`) writes the Qualtrics survey file (`.qsf`). Its
+  export tags are the column names that `code/R/clean.R` reads.
+
+**Where each hypothesis is tested.** All model functions are in `code/R/models.R`;
+`code/03_confirmatory.R` calls them.
+
+| Hypothesis | Claim | Function | Model |
+|---|---|---|---|
+| H1 | AI personas are trusted less on average (gap > 0) | `fit_h1()`, `h1_result()` | linear mixed model |
+| H2 | The gap is larger for more trusted professions | `fit_h2_ordinal()`, `h2_ordinal_result()` | ordinal (probit) mixed model; `h2_linear()` is the secondary test |
+| H3 | The gap shrinks as attitudes to AI (AIAS-4) become more positive | `fit_moderator(r, "aias_z")`, `moderator_result()` | H1 model + human x AIAS-4 |
+| H4 | The gap is smaller for professions a participant sees as more self-interested | `fit_attribute(r, "si")`, `attribute_result()` | H1 model + human x self-interest, attributes-first half only |
+
+Numbers such as "#16" or "Cameron 14" in the code comments refer to the design decisions
+of 14 Dec 2026, taken point by point on Cameron Martel's numbered review comments. That
+list is not in this repository. TODO(check): add it, or a link to it.
+
 ## Status
 
 - Pre-registration: not yet submitted. **TODO: add the AsPredicted link and number.**

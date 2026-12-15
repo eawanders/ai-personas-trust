@@ -1,13 +1,28 @@
 # The pre-registered models, as functions, so the analysis scripts and the power grid
-# run exactly the same code.
+# run exactly the same code. Sourced by 03, 04, 05 and code/power/; reads and writes
+# nothing. Each model takes the `ratings` table from clean.R (or simulate_long()).
+#
+# Order of the file: helpers, then H1, H2, H3, then the exploratory and robustness
+# models, then H4 and the other attribute models.
 #
 # Coding (AsPredicted draft, Q5): human = 1 for the human rating, 0 for the AI persona,
-# so the coefficient on `human` is the human-AI gap. Profession is sum-coded, so that
-# coefficient is the equal-weighted average gap across professions. The ordinary-person
-# / AI-assistant baseline pair is left out of every pooled model.
+# so the coefficient on `human` is the human-AI gap. Profession is sum-coded (each
+# profession's effect is a deviation from the mean of all professions), so that
+# coefficient is the equal-weighted average gap across professions, not the gap for one
+# reference profession. The ordinary-person / AI-assistant baseline pair is left out of
+# every pooled model.
+#
+# Some models code a two-level variable as +1/2 and -1/2 instead of 1 and 0 (human_c in
+# H2; ai_first, attr_first_c). Then the other terms are estimated at the average of the
+# two levels, not at one of them, and the coefficient is still the difference between
+# the two levels.
+
+# ---- 0. Helpers ------------------------------------------------------------------
 
 suppressPackageStartupMessages({ library(lme4); library(lmerTest) })
 
+# The rows every pooled model uses: the professions only (no baseline pair), with
+# profession sum-coded as described above.
 pooled <- function(ratings) {
   d <- ratings |> filter(profession != "ordinary")
   d$profession <- factor(d$profession)
@@ -24,6 +39,8 @@ fit_lmer <- function(formula, d, fast = FALSE) {
   else lmerTest::lmer(formula, data = d, control = LMER_CTRL)
 }
 
+# One coefficient as a one-row table: estimate, SE, p and a normal-theory 95% CI.
+# p is the Satterthwaite t p-value when the fit has one, else the normal approximation.
 coef_row <- function(fit, term) {
   s <- summary(fit)$coefficients
   est <- s[term, "Estimate"]; se <- s[term, "Std. Error"]
@@ -32,15 +49,20 @@ coef_row <- function(fit, term) {
          lo = est - 1.96 * se, hi = est + 1.96 * se)
 }
 
-# ---- H1: the average human-AI gap ----------------------------------------------
+# ---- 1. H1: the average human-AI gap ----------------------------------------------
 # dv ~ human * profession + (1 + human | participant)
+# In words: each profession has its own human and AI-persona mean (fixed effects); each
+# participant gets their own baseline trust and their own human-AI gap (random intercept
+# and random slope on human). H1 is the `human` coefficient: the average gap. Supported
+# if > 0 with p < .05.
 fit_h1 <- function(ratings, dv = "trust", fast = FALSE) {
   f <- as.formula(paste(dv, "~ human * profession + (1 + human | pid)"))
   fit_lmer(f, pooled(ratings), fast)
 }
+# The H1 test row: the `human` coefficient.
 h1_result <- function(fit) coef_row(fit, "human")
 
-# ---- H2: the gap is larger for more trusted professions --------------------------
+# ---- 2. H2: the gap is larger for more trusted professions --------------------------
 # Decision of 14 Dec 2026 (#7, #8): one claim, tested on the latent scale.
 #
 # Profession-level predictor (htrust_c): each profession's mean HUMAN trust rating in the
@@ -55,6 +77,10 @@ h1_result <- function(fit) coef_row(fit, "human")
 #     latent gap, so using raw rather than latent means does not bias the test's size.
 # The human ratings that define htrust_c are also outcomes. The shared sampling error is
 # the circularity risk; it is of order var(mean error) / var(true means), about 0.001.
+# H2 input: the professions only, with htrust_c, the ordered outcome y, and human_c.
+# human_c is +1/2 (human) or -1/2 (AI persona) so the profession-level slope
+# (htrust_c) is the effect at the midpoint of the two sides, and the random slopes on
+# human_c are random gaps.
 h2_data <- function(ratings, dv = "trust") {
   d <- ratings |> filter(profession != "ordinary", !is.na(.data[[dv]]))
   hm <- d |> filter(human == 1) |> group_by(profession) |>
@@ -68,6 +94,11 @@ h2_data <- function(ratings, dv = "trust") {
 
 # PRIMARY: cumulative link mixed model (ordinal::clmm, probit link, Laplace).
 #   y ~ human_c * htrust_c + (1 + human_c | pid) + (1 + human_c | profession)
+# In words: the 1-5 rating is treated as a cut-up latent score, not as a number. Each
+# participant and each profession gets their own baseline trust and their own human-AI
+# gap; the H2 term asks whether the gap rises with the profession's human trust. The
+# ordinal model is primary because on the raw 1-5 scale gaps shrink near the floor and
+# ceiling, which can fake or hide an H2 slope.
 # human_c:htrust_c > 0 <=> the human-minus-AI gap (latent SD units) grows with the
 # profession's human trust. The profession random slope carries profession gaps not
 # explained by htrust_c, so the test is effectively at the profession level (K = 20).
@@ -86,14 +117,17 @@ fit_h2_ordinal <- function(ratings, dv = "trust", link = "probit") {
   attr(fit, "K") <- nlevels(d$profession)
   fit
 }
+# The H2 test row: the human_c:htrust_c coefficient, two p-values (see SIZE CHECK) and
+# convergence diagnostics.
 h2_ordinal_result <- function(fit) {
   s <- summary(fit)$coefficients
   term <- "human_c:htrust_c"
   est <- s[term, "Estimate"]; se <- s[term, "Std. Error"]
-  # SIZE CHECK (15 Dec 2026, v4_simulation_results.md, kept with the paper): the Wald z p-value rejects
-  # in 7.5% [5.3, 10.5] of 400 null/constant samples at K = 20, N = 1,000: the clmm SE is
-  # about 9% too small. p_t_Km2 refers z to t with K - 2 df instead; that gave 5.0% on
-  # the same samples. It is a PROPOSED fix, not yet confirmed on fresh simulations.
+  # SIZE CHECK (15 Dec 2026; design memo v4_simulation_results.md, not in this
+  # repository): the Wald z p-value rejects in 7.5% [5.3, 10.5] of 400 null/constant
+  # samples at K = 20, N = 1,000: the clmm SE is about 9% too small. p_t_Km2 refers z
+  # to t with K - 2 df instead; that gave 5.0% on the same samples. It is a PROPOSED
+  # fix, not yet confirmed on fresh simulations.
   K <- attr(fit, "K")
   tibble(term = term, estimate = est, se = se, p = s[term, "Pr(>|z|)"],
          p_t_Km2 = 2 * pt(-abs(est / se), K - 2),
@@ -108,6 +142,9 @@ h2_ordinal_result <- function(fit) {
 # SECONDARY (floor-sensitive): OLS of the K mean gaps on the K human means, df = K - 2.
 # gap_slope > 0 <=> gap larger for more trusted professions. "Slope > 0" of AI on human
 # means is reported as description only (slope = 1 - gap_slope).
+#
+# profession_means(): one row per profession with its human mean, AI-persona mean and
+# gap (human - AI). Also used by the figures.
 profession_means <- function(ratings, dv = "trust") {
   ratings |> filter(profession != "ordinary") |>
     group_by(profession, human) |>
@@ -117,6 +154,10 @@ profession_means <- function(ratings, dv = "trust") {
     mutate(gap = human_mean - ai_mean)
 }
 
+# h2_linear(): the secondary H2 test (gap_slope, with p), then the AI-on-human slope.
+# The AI-on-human slope has p = NA on purpose: it is 1 - gap_slope, so it carries no
+# information of its own, and a p-value for it would be a second test of the same claim.
+# Its SE and CI are those of gap_slope, shifted.
 h2_linear <- function(ratings, dv = "trust") {
   pm <- profession_means(ratings, dv)
   fit <- lm(gap ~ I(human_mean - mean(human_mean)), data = pm)
@@ -130,8 +171,10 @@ h2_linear <- function(ratings, dv = "trust") {
                      hi = 1 - s[1] + q * s[2], method = "= 1 - gap_slope"))
 }
 
-# ---- H3: the gap depends on attitude to AI ----------------------------------------
+# ---- 3. H3: the gap depends on attitude to AI ----------------------------------------
 # Adds the standardised AIAS-4 score and its interaction with human to the H1 model.
+# In words: as H1, plus a shift in trust and a shift in the gap per 1 SD of AI attitude.
+# 04_secondary_exploratory.R reuses fit_moderator() for the exploratory moderators.
 # H3 (signed, decision #9): the gap (human - AI) decreases as AI attitudes become more
 # positive, so human:aias_z < 0, whatever the sign of the average gap.
 fit_moderator <- function(ratings, moderator = "aias_z", dv = "trust", fast = FALSE) {
@@ -139,11 +182,15 @@ fit_moderator <- function(ratings, moderator = "aias_z", dv = "trust", fast = FA
                           dv, moderator))
   fit_lmer(f, pooled(ratings), fast)
 }
+# The H3 test row: the human x moderator coefficient.
 moderator_result <- function(fit, moderator = "aias_z")
   coef_row(fit, paste0("human:", moderator))
 
-# ---- Per-profession gaps (exploratory) ---------------------------------------------
+# ---- 4. Exploratory and robustness models ------------------------------------------
+# ---- Per-profession gaps (exploratory) ----
 # Paired t-test per profession, two-sided, Holm-corrected across the K professions.
+# One row per profession: mean gap, SE, p, p_holm and a 95% CI. A negative gap is an
+# AI boost (the AI persona is trusted more).
 per_profession_tests <- function(ratings, dv = "trust") {
   ratings |> filter(profession != "ordinary") |>
     select(pid, profession, human, all_of(dv)) |>
@@ -156,7 +203,7 @@ per_profession_tests <- function(ratings, dv = "trust") {
     mutate(p_holm = p.adjust(p, "holm"), lo = gap - 1.96 * se, hi = gap + 1.96 * se)
 }
 
-# ---- Human-AI correlation by profession (exploratory; Cameron's suggestion) -----------
+# ---- Human-AI correlation by profession (exploratory; Cameron's suggestion) ----
 # For each profession, the correlation across participants between their human and
 # AI-persona trust ratings: do people who trust the profession also trust its AI persona?
 # The K correlations (Fisher z) are then regressed on the profession's mean human trust,
@@ -180,9 +227,11 @@ human_ai_correlation <- function(ratings, dv = "trust") {
                       p = s[4], lo = s[1] - q * s[2], hi = s[1] + q * s[2], df = df))
 }
 
-# ---- Order contamination ------------------------------------------------------------
+# ---- Order contamination ----
 # AI-block-first indicator, coded +1/2 (AI first) / -1/2 (human first), and its
 # interaction with human. Primary sample: choice question after both rating blocks.
+# The +1/2 coding keeps the `human` coefficient at the average of the two orders.
+# human:ai_first is the change in the gap when the AI block comes first.
 fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
   d <- ratings
   if (restrict) d <- d |> filter(choice_first == 0)
@@ -190,7 +239,7 @@ fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
   fit_lmer(trust ~ human * profession + human * ai_first + (1 + human | pid), pooled(d), fast)
 }
 
-# ---- Fact vs taste (exploratory RQ1) --------------------------------------------------
+# ---- Fact vs taste (exploratory RQ1) ----
 # Decision of 15 Dec 2026: measured, not labelled. The fact-vs-taste test is the
 # objectivity attribute ("How much is the work of [judges] based on facts that can be
 # measured?"), within-participant centred, x human in the attributes-first half, as for H4.
@@ -198,13 +247,14 @@ fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
 # The low end mixes taste (artist) with values (priest), so report it as "perceived
 # objectivity". The a priori fact/taste labels (PROFESSIONS$type) are no longer used.
 
-# ---- Robustness for H1 (Cameron's point 14) ----------------------------------------------
+# ---- Robustness for H1 (Cameron's point 14) ----
 # (a) crossed random effects: profession as a random factor with its own gap;
 # (b) cluster-robust (CR2) SEs by profession on an OLS with profession fixed effects.
 fit_h1_crossed <- function(ratings, fast = FALSE)
   fit_lmer(trust ~ human + (1 + human | pid) + (1 + human | profession),
            ratings |> filter(profession != "ordinary"), fast)
 
+# (b): the `human` row with CR2 SE and Satterthwaite df.
 h1_cluster_robust <- function(ratings) {
   d <- pooled(ratings)
   fit <- lm(trust ~ human + profession, data = d)
@@ -212,8 +262,10 @@ h1_cluster_robust <- function(ratings) {
   tibble(term = "human", estimate = ct$beta, se = ct$SE, df = ct$df_Satt, p = ct$p_Satt)
 }
 
-# ---- Choice (secondary) ---------------------------------------------------------------
+# ---- Choice (secondary) ----
 # Does a participant's own gap for a profession predict choosing the human?
+# Logistic mixed model: chose_human ~ own gap (human - AI trust) + choice-first order
+# + profession, with a random intercept per participant.
 fit_choice <- function(ratings, choices) {
   gaps <- ratings |> filter(profession != "ordinary") |>
     select(pid, profession, human, trust) |>
@@ -225,9 +277,10 @@ fit_choice <- function(ratings, choices) {
         family = binomial, control = glmerControl(calc.derivs = FALSE))
 }
 
-# ---- H4 and the profession attributes (decision #2, new H4) ---------------------------
-# Each participant rates the 20 professions on five attributes (1-5, "as viewed by
-# society"). ATTRIBUTES maps the short code to the construct.
+# ---- 5. H4 and the profession attributes (decision #2, new H4) --------------------
+# Each participant rates the 20 professions on two attributes, self-interest and
+# objectivity (1-5, "In your view, how much..."; build_qsf.py). ATTRIBUTES maps the
+# short code to the construct.
 # Within-person predictor: the participant's rating minus their own mean over the 20
 # professions. human x profession fixed effects stay in the model, so the H4 coefficient
 # comes from person-by-profession variation (people who see bankers as more
@@ -237,6 +290,9 @@ fit_choice <- function(ratings, choices) {
 # personalisation were cut), so a real export has no other attribute columns.
 ATTRIBUTES <- c(si = "self-interest", obj = "objectivity")
 
+# Centring within person: adds attr_<code>_wc = the participant's rating minus their own
+# mean over the professions. The mean is taken over human rows only, so each
+# profession counts once (attribute ratings are repeated on the human and AI rows).
 attr_within <- function(ratings) {
   ratings |> group_by(pid) |>
     mutate(across(all_of(paste0("attr_", names(ATTRIBUTES))),
@@ -246,6 +302,13 @@ attr_within <- function(ratings) {
 
 # H4: in the attributes-first half, human:attr_si_wc < 0 (gap smaller, or reversed, for
 # professions the participant sees as more self-interested).
+# trust ~ human * profession + human * attr_<code>_wc + (1 + human | pid)
+# In words: the H1 model, plus a shift in trust and a shift in the gap for each point a
+# participant rates a profession above their own average on the attribute.
+# Why the attributes-first half (restrict = TRUE): there the attributes are rated before
+# any trust rating, so they cannot be shaped by the trust ratings. When they come after,
+# participants may rate attributes to fit the trust they just gave (rationalisation; see
+# the checks below).
 fit_attribute <- function(ratings, attr = "si", restrict = TRUE, fast = FALSE) {
   d <- attr_within(ratings)
   if (restrict) d <- d |> filter(attr_first == 1)
@@ -253,8 +316,10 @@ fit_attribute <- function(ratings, attr = "si", restrict = TRUE, fast = FALSE) {
   f <- as.formula(sprintf("trust ~ human * profession + human * %s + (1 + human | pid)", v))
   fit_lmer(f, pooled(d), fast)
 }
+# The H4 test row (for attr = "si"): the human x within-person attribute coefficient.
 attribute_result <- function(fit, attr = "si") coef_row(fit, paste0("human:attr_", attr, "_wc"))
 
+# The attribute model for every attribute in ATTRIBUTES, labelled with its role.
 h4_and_exploratory_attributes <- function(ratings, fast = FALSE) {
   out <- bind_rows(lapply(names(ATTRIBUTES), function(a)
     attribute_result(fit_attribute(ratings, a, fast = fast), a) |>
@@ -270,7 +335,10 @@ h4_and_exploratory_attributes <- function(ratings, fast = FALSE) {
   out
 }
 
+# ---- Checks on attribute position ----
 # Priming check: do trust ratings, or the gap, differ by attribute position?
+# attr_first_c is +1/2 (attributes first) / -1/2 (attributes last). Rows: the main
+# effect on trust, then the effect on the gap.
 fit_priming <- function(ratings, fast = FALSE) {
   d <- ratings |> mutate(attr_first_c = attr_first - 0.5)
   fit_lmer(trust ~ human * profession + human * attr_first_c + (1 + human | pid), pooled(d), fast)
@@ -288,6 +356,8 @@ rationalisation_levels <- function(ratings, fast = FALSE) {
   })) |> mutate(p_holm = p.adjust(p, "holm"))
 }
 # (b) does the attribute-gap link differ by position? Full sample, three-way term.
+# A non-zero human x attribute x position term means the H4 link is not the same when
+# the attributes come after the trust ratings.
 rationalisation_link <- function(ratings, attr = "si", fast = FALSE) {
   d <- attr_within(ratings) |> mutate(attr_first_c = attr_first - 0.5)
   v <- paste0("attr_", attr, "_wc")

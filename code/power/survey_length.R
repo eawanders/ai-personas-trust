@@ -2,6 +2,13 @@
 # each unit, and price candidate cuts. Counts follow survey/build_qsf.py plus the
 # additions decided on 14 Dec 2026 (attributes, strawberry, K = 20).
 #   Rscript code/power/survey_length.R
+# Sits beside the pipeline. Reads nothing. Writes code/_synthetic/length/items.csv and
+# cuts.csv, and prints minutes per participant, minutes per block and minutes saved per
+# candidate cut.
+# TODO(check): the v4 counts still price five attributes x K professions ("5 attributes
+# x K professions"), but the v4 survey (build_qsf.py) asks two, self-interest and
+# objectivity. The v4 totals therefore overstate the attribute block. Not changed here
+# (comment-only change).
 # Seconds per unit, three settings (fast / central / slow):
 #   grid_row  3 / 4 / 7.5   fast = the v3 design memo's assumption (3 s a row); slow =
 #                           Tourangeau, Couper & Conrad (2004): 8 agree-disagree items in
@@ -19,11 +26,13 @@
 #   consent and debrief: fixed 45 / 60 / 120 s and 15 / 30 / 60 s: ASSUMPTION (people skim;
 #                           the information sheet is 1,100 words, 4.6 min at 238 wpm).
 source("code/R/config.R")
+# ---- 1. Seconds per unit (fast, central, slow), from the table above ----
 SECS <- list(grid_row = c(3, 4, 7.5), single = c(6, 8, 12), short_text = c(10, 15, 25),
              open = c(15, 30, 60), page = c(1, 2, 3), consent = c(45, 60, 120),
              debrief = c(15, 30, 60), words = rep(60 / 238, 3))
 DEF_WORDS <- 107; REMINDER_WORDS <- 24
 
+# ---- 2. What one participant sees, at K professions ----
 items <- function(K) {
   R <- K + 1                       # grid rows: K professions + the baseline pair
   tribble(
@@ -60,6 +69,7 @@ items <- function(K) {
   )
 }
 
+# ---- 3. Minutes per row at each speed, and totals ----
 price <- function(tab) {
   for (s in 1:3) tab[[c("fast", "central", "slow")[s]]] <-
       tab$n * vapply(tab$unit, function(u) SECS[[u]][s], 0) / 60
@@ -73,7 +83,7 @@ by_block <- v4 |> group_by(block) |> summarise(across(c(fast, central, slow), su
   arrange(desc(central))
 print(as.data.frame(by_block), digits = 2)
 
-# Candidate cuts: blocks or components removed, minutes saved at the three speeds
+# ---- 4. Candidate cuts: blocks or components removed, minutes saved at each speed ----
 cuts <- list(
   "Ipsos grids (both)"              = v4$block == "Ipsos",
   "Help/harm grids (both)"          = v4$block == "Help/harm",

@@ -1,4 +1,7 @@
 # Size of H4 and of the attribute checks when the planted effects are zero, K = 20.
+# Size: how often a test rejects at alpha .05 with no true effect; it should be about 5%.
+# Sits beside the pipeline; nothing reads its output. Reads nothing. Writes
+# code/_synthetic/power/h4_null_N<N>_nsim<nsim>.csv and prints the rejection rates.
 #   Rscript code/power/h4_size_check.R [N] [nsim] [cores]
 # Scenario "small" with h4 = 0 (no self-interest x human effect) and priming = 0, but the
 # self-interest main effect (attr_main) and the H2/H3 effects still present. A raw-scale
@@ -12,6 +15,11 @@ nsim <- if (length(args) >= 2) as.integer(args[2]) else 500L
 cores <- if (length(args) >= 3) as.integer(args[3]) else 2L
 dir.create(PATHS$power, recursive = TRUE, showWarnings = FALSE)
 
+# ---- 1. One simulated dataset with no H4 effect: H4, attribute, priming and
+# rationalisation tests ----
+# TODO(check): ex fits warm, comp, obj and pers, but attr_within() in models.R now makes
+# within-person columns only for ATTRIBUTES (si, obj). fit_attribute(r, "warm") fails,
+# so tryCatch() below drops every simulation. Not fixed here (comment-only change).
 one <- function(i) {
   prm <- set_scenario("small", list(h4 = 0, priming = 0))
   sim <- simulate_long(profession_set(20), n, prm, include_baseline = FALSE, seed = 9e6 + i)
@@ -25,6 +33,7 @@ one <- function(i) {
          expl_any_holm = any(p.adjust(ex$p, "holm") < .05),
          priming_main_p = pr$p[1], priming_gap_p = pr$p[2], ratlink_p = rl$p)
 }
+# ---- 2. Run in parallel, save, and print rejection rates with Monte Carlo SEs ----
 t0 <- Sys.time()
 res <- bind_rows(mclapply(seq_len(nsim), function(i) tryCatch(one(i), error = function(e) NULL),
                           mc.cores = cores))

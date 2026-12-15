@@ -1,4 +1,10 @@
-# Secondary and exploratory analyses, plus the robustness checks Cameron suggested.
+# Step 4 of 5: secondary and exploratory analyses, plus the robustness checks Cameron
+# suggested. None of these decides H1-H4; they test how far the confirmatory results hold
+# up, and describe the data further. All model functions are in code/R/models.R.
+#
+# Reads:  <stem>_clean.rds from 02_clean.R.
+# Writes: every result table to stdout, and <stem>_secondary.rds (a named list).
+#
 #   Rscript code/04_secondary_exploratory.R <path to *_clean.rds>
 source("code/R/config.R"); source("code/R/models.R")
 
@@ -7,11 +13,15 @@ d <- readRDS(path)
 r <- d$ratings
 res <- list()
 
-# Robustness for H1 (Cameron 14)
+# ---- 1. Robustness of H1 (Cameron 14) ----
+# Does the average gap survive treating professions as a random sample (crossed random
+# effects), and with standard errors clustered by profession?
 res$h1_crossed <- coef_row(fit_h1_crossed(r), "human")
 res$h1_cluster_robust <- h1_cluster_robust(r)
 
-# Same model, other outcomes (Cameron 15): help/harm; the choice model is below
+# ---- 2. Other outcomes (Cameron 15): help/harm and the human-or-AI choice ----
+# help_h1: the H1 model on the 7-point help/harm item. choice: does a participant's own
+# gap for a profession predict choosing the human?
 res$help_h1 <- h1_result(fit_h1(r, dv = "help"))
 res$choice <- {
   f <- fit_choice(r, d$choices)
@@ -22,16 +32,20 @@ res$choice <- {
 res$choice_share <- d$choices |> filter(profession != "ordinary") |>
   group_by(profession) |> summarise(share_human = mean(chose_human, na.rm = TRUE))
 
-# Ipsos benchmark: share answering "yes", Don't know in the denominator
+# ---- 3. Ipsos benchmark ----
+# Share of participants who would trust each human profession to tell the truth (the
+# Ipsos yes/no item), next to the Ipsos Veracity Index 2025 figure. "Don't know" stays in
+# the denominator.
 res$ipsos <- r |> filter(human == 1) |> group_by(profession) |>
   summarise(pilot_yes = mean(ipsos_yes %in% 1)) |>
   left_join(PROFESSIONS |> select(profession = tag, ipsos), by = "profession")
 
-# Exploratory
+# ---- 4. Exploratory: the gap profession by profession, and other moderators ----
 res$per_profession <- per_profession_tests(r)
 corr <- human_ai_correlation(r)     # Cameron's r regression
 res$correlation_by_profession <- corr$by_profession
 res$correlation_slope <- corr$slope
+# Each moderator is standardised and tested like H3; Holm-corrected across the 11.
 mods <- c("ai_use", "ai_trust", "ai_know", "left_right", "pol_attention", "social_trust",
           "inst_trust", "vax", "tax_spend", "cmq", "crt")
 r_z <- r |> mutate(across(all_of(mods), ~ as.numeric(scale(.x)), .names = "{.col}_z"))
@@ -40,25 +54,34 @@ res$moderators <- bind_rows(lapply(mods, function(m) {
   moderator_result(fit_moderator(r_z, v), v)
 })) |> mutate(p_holm = p.adjust(p, "holm"))
 
-# Profession attributes: H4 again, objectivity (fact vs taste, alone), the rest Holm-corrected
+# ---- 5. Profession attributes: H4 again, and fact vs taste ----
+# Objectivity is the fact-vs-taste test, tested alone. Any further attribute would be
+# Holm-corrected; v4 asks none (see ATTRIBUTES in models.R).
 res$attributes <- h4_and_exploratory_attributes(r)
 res$fact_taste <- res$attributes |> filter(attribute == "objectivity")
+
+# ---- 6. Checks on attribute position (before or after the trust ratings) ----
 # Priming: do trust ratings (or the gap) differ when attributes come first?
 res$priming <- priming_result(fit_priming(r))
 # Rationalisation: do attribute ratings differ by position, and does the
 # self-interest-gap link differ by position?
 res$rationalisation_levels <- rationalisation_levels(r)
 res$rationalisation_link <- rationalisation_link(r, "si")
+
+# ---- 7. Dropout and H2 link sensitivity ----
 # Dropout by block order (#16): share of analysed participants who did not finish
 res$dropout <- d$people |> group_by(human_first, choice_first, attr_first) |>
   summarise(n = n(), unfinished = mean(finished == 0), .groups = "drop")
 # H2 link sensitivity: logit instead of probit
 res$h2_logit <- h2_ordinal_result(fit_h2_ordinal(r, link = "logit"))
 
-# Order contamination: restricted sample, then full sample
+# ---- 8. Order contamination: does seeing the AI block first change the gap? ----
+# First on participants who made the choice after both rating blocks (choice_first == 0),
+# then on everyone.
 res$order <- bind_rows(
   coef_row(fit_order(r, restrict = TRUE), "human:ai_first") |> mutate(sample = "choice last"),
   coef_row(fit_order(r, restrict = FALSE), "human:ai_first") |> mutate(sample = "full"))
 
+# ---- 9. Print and save ----
 for (nm in names(res)) { cat("\n==", nm, "==\n"); print(res[[nm]], n = 30) }
 saveRDS(res, sub("_clean\\.rds$", "_secondary.rds", path))
