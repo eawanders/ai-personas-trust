@@ -1,0 +1,45 @@
+# Minimal CI: the survey builds, and the analysis pipeline runs end to end on a small
+# synthetic dataset. Docs-only changes skip it to save Actions minutes.
+name: CI
+on:
+  pull_request:
+    paths-ignore: ["**.md", "LICENSE*", "CITATION.cff"]
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE*", "CITATION.cff"]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build the survey files
+        env: { QUALTRICS_OWNER_ID: UR_CITEST }
+        run: |
+          python survey/build_qsf.py
+          python survey/build_qsf.py --free
+      - name: No real Qualtrics owner ID in the tree
+        run: "! git grep -n 'UR_eQy1ylPg6XNHank'"
+
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { OPENBLAS_NUM_THREADS: 1 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.6.2", use-public-rspm: true }
+      - uses: r-lib/actions/setup-renv@v2
+        env: { RENV_PATHS_LOCKFILE: code/renv.lock }
+      - name: Simulate, clean, confirmatory (K = 20, N = 200)
+        run: |
+          Rscript code/01_simulate_data.R small 20 200 1
+          Rscript code/02_clean.R code/_synthetic/small_K20_N200_seed1_qualtrics.csv
+          Rscript code/03_confirmatory.R code/_synthetic/small_K20_N200_seed1_clean.rds
+          Rscript code/05_figures.R code/_synthetic/small_K20_N200_seed1_clean.rds
