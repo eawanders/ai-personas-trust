@@ -54,7 +54,7 @@ Rscript code/02_clean.R code/_synthetic/small_K20_N1000_seed1_qualtrics.csv
 Rscript code/03_confirmatory.R code/_synthetic/small_K20_N1000_seed1_clean.rds
 # 4. Secondary and exploratory analyses
 Rscript code/04_secondary_exploratory.R code/_synthetic/small_K20_N1000_seed1_clean.rds
-# 5. Figures (to code/_synthetic/figures/ for synthetic input)
+# 5. Figures (to code/_synthetic/figures/ for synthetic input, output/figures/ for real data)
 Rscript code/05_figures.R code/_synthetic/small_K20_N1000_seed1_clean.rds
 ```
 
@@ -93,9 +93,12 @@ python3 survey/build_qsf.py --free   # preview that fits a free Qualtrics accoun
 
 Import the file in Qualtrics: Create project > Survey > From a file.
 
-**TODO:** the builder reads the participant information sheet and the debrief from an
-`ethics/` folder that is not in this repository (see `MOVE_NOTES.md`). Until that is fixed,
-the build runs only inside the thesis repository.
+Qualtrics rejects a file without a real owner ID. Set yours before you build:
+`export QUALTRICS_OWNER_ID=UR_...`. The committed `.qsf` files hold the placeholder
+`UR_OWNERIDNOTSET`, so rebuild them before you import.
+
+The builder reads the participant information sheet and the debrief from
+`survey/materials/`, copies of the documents in the ethics application.
 
 `survey/qsf_to_html.py <survey.qsf> <output.html>` renders a `.qsf` file as a readable
 HTML document.

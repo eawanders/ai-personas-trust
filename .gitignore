@@ -46,3 +46,6 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# Figures from real data
+output/
