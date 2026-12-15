@@ -1112,8 +1112,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -1192,8 +1192,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -1265,7 +1265,8 @@
     "QuestionDescription": "aias",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1341,6 +1342,11 @@
      "2": "aias_2",
      "3": "aias_3",
      "4": "aias_4"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
     }
    }
   },
@@ -1361,7 +1367,8 @@
     "QuestionDescription": "ai_trust",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1411,7 +1418,8 @@
     "QuestionDescription": "ai_use",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1466,7 +1474,8 @@
     "QuestionDescription": "ai_advice",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1505,6 +1514,11 @@
      "1": "ai_advice_health",
      "2": "ai_advice_money",
      "3": "ai_advice_politics"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
     }
    }
   },
@@ -1525,7 +1539,8 @@
     "QuestionDescription": "ai_know",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1616,7 +1631,8 @@
     "QuestionDescription": "party_id",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1691,7 +1707,8 @@
     "QuestionDescription": "voted_2024",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1737,7 +1754,8 @@
     "QuestionDescription": "vote_2024",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1826,7 +1844,8 @@
     "QuestionDescription": "left_right",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1835,7 +1854,7 @@
     "SubSelector": "TX",
     "Choices": {
      "1": {
-      "Display": "0"
+      "Display": "0<br>Very left"
      },
      "2": {
       "Display": "1"
@@ -1865,7 +1884,7 @@
       "Display": "9"
      },
      "11": {
-      "Display": "10"
+      "Display": "10<br>Very right"
      },
      "12": {
       "Display": "Don't know"
@@ -1908,7 +1927,8 @@
     "QuestionDescription": "pol_attention",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -1917,7 +1937,7 @@
     "SubSelector": "TX",
     "Choices": {
      "1": {
-      "Display": "0"
+      "Display": "0<br>Pay no attention"
      },
      "2": {
       "Display": "1"
@@ -1947,7 +1967,7 @@
       "Display": "9"
      },
      "11": {
-      "Display": "10"
+      "Display": "10<br>Pay a great deal of attention"
      },
      "12": {
       "Display": "Don't know"
@@ -2031,7 +2051,8 @@
     "QuestionDescription": "social_trust",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2040,7 +2061,7 @@
     "SubSelector": "TX",
     "Choices": {
      "1": {
-      "Display": "0"
+      "Display": "0<br>You can't be too careful"
      },
      "2": {
       "Display": "1"
@@ -2070,7 +2091,7 @@
       "Display": "9"
      },
      "11": {
-      "Display": "10"
+      "Display": "10<br>Most people can be trusted"
      }
     },
     "ChoiceOrder": [
@@ -2110,7 +2131,8 @@
     "QuestionDescription": "inst_trust",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2190,6 +2212,11 @@
      "2": "trust_nhs",
      "3": "trust_media",
      "4": "trust_scientists"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
     }
    }
   },
@@ -2251,7 +2278,8 @@
     "QuestionDescription": "proximity",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2412,7 +2440,8 @@
     "QuestionDescription": "vaccines",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2458,6 +2487,11 @@
     "ChoiceDataExportTags": {
      "1": "vax_safe",
      "2": "vax_children"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
     }
    }
   },
@@ -2478,7 +2512,8 @@
     "QuestionDescription": "tax_spend",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2487,7 +2522,7 @@
     "SubSelector": "TX",
     "Choices": {
      "1": {
-      "Display": "0"
+      "Display": "0<br>Cut taxes a lot and spend much less"
      },
      "2": {
       "Display": "1"
@@ -2517,7 +2552,7 @@
       "Display": "9"
      },
      "11": {
-      "Display": "10"
+      "Display": "10<br>Raise taxes a lot and spend much more"
      },
      "12": {
       "Display": "Don't know"
@@ -2606,7 +2641,8 @@
     "QuestionDescription": "cmq",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2675,6 +2711,11 @@
      "3": "cmq_3",
      "4": "cmq_4",
      "5": "cmq_5"
+    },
+    "Randomization": {
+     "Advanced": null,
+     "Type": "All",
+     "TotalRandSubset": ""
     }
    }
   },
@@ -2685,7 +2726,7 @@
    "SecondaryAttribute": "crt_1",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "If you're running a race and you pass the person in second place, what place are you in?",
+    "QuestionText": "If you're running a race and you pass the person in second place, what place are you in? Please answer with a number.",
     "DataExportTag": "crt_1",
     "QuestionType": "TE",
     "Selector": "SL",
@@ -2695,7 +2736,8 @@
     "QuestionDescription": "crt_1",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2712,7 +2754,7 @@
    "SecondaryAttribute": "crt_2",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "A farmer had 15 sheep and all but 8 died. How many are left?",
+    "QuestionText": "A farmer had 15 sheep and all but 8 died. How many are left? Please answer with a number.",
     "DataExportTag": "crt_2",
     "QuestionType": "TE",
     "Selector": "SL",
@@ -2722,7 +2764,8 @@
     "QuestionDescription": "crt_2",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2749,7 +2792,8 @@
     "QuestionDescription": "crt_3",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2776,7 +2820,8 @@
     "QuestionDescription": "crt_seen",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -2819,8 +2864,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -2866,8 +2911,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -2913,8 +2958,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -2976,8 +3021,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -3108,8 +3153,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -3171,8 +3216,8 @@
     "Validation": {
      "Settings": {
       "ForceResponse": "ON",
-      "Type": "None",
-      "ForceResponseType": "ON"
+      "ForceResponseType": "ON",
+      "Type": "None"
      }
     },
     "Language": [],
@@ -3348,7 +3393,8 @@
     "QuestionDescription": "choice",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -3482,6 +3528,12 @@
      "Advanced": null,
      "Type": "All",
      "TotalRandSubset": ""
+    },
+    "AnswerRandomization": {
+     "Advanced": null,
+     "Type": "ScaleReversal",
+     "ConsistentScaleReversal": true,
+     "TotalRandSubset": ""
     }
    }
   },
@@ -3548,7 +3600,8 @@
     "QuestionDescription": "H_trust",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -3760,7 +3813,8 @@
     "QuestionDescription": "H_ipsos",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -3964,7 +4018,8 @@
     "QuestionDescription": "H_help",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -4184,7 +4239,8 @@
     "QuestionDescription": "A_trust",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -4396,7 +4452,8 @@
     "QuestionDescription": "A_help",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -4616,7 +4673,8 @@
     "QuestionDescription": "attr_si",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -4823,7 +4881,8 @@
     "QuestionDescription": "attr_obj",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -5030,7 +5089,8 @@
     "QuestionDescription": "attr_warm",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -5237,7 +5297,8 @@
     "QuestionDescription": "attr_comp",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -5444,7 +5505,8 @@
     "QuestionDescription": "attr_pers",
     "Validation": {
      "Settings": {
-      "ForceResponse": "OFF",
+      "ForceResponse": "RequestResponse",
+      "ForceResponseType": "RequestResponse",
       "Type": "None"
      }
     },
@@ -6137,7 +6199,7 @@
    "SecondaryAttribute": "debrief",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "<p><strong>Oxford Internet Institute, University of Oxford</strong><br> Principal Investigator: Associate Professor Mohsen Mosleh<br> Research team contact email: <a href=\"mailto:edward.anders@jesus.ox.ac.uk\">edward.anders@jesus.ox.ac.uk</a></p> <p><strong>Participant Debriefing Sheet</strong></p> <p><strong>Study title:</strong> Trust in professions and their AI personas</p> <p><strong>Thank you</strong></p> <p>Thank you very much for taking part in this study. We greatly appreciate your time and contribution to our research.</p> <p><strong>Study purpose and background</strong></p> <p>The objective of this study is to understand whether the trust people place in a profession carries over to an AI persona of that profession, and whether this differs between professions. AI chatbots are increasingly set up to answer as a particular kind of professional, such as a doctor or a politician, and people already ask them for advice. Comparing your ratings of human professionals with your ratings of AI personas of the same professions helps us measure how much trust they inherit.</p> <p>The AI personas you rated were hypothetical: you did not interact with any real AI system.</p> <p><strong>Your rights and the use of your data</strong></p> <p><strong>How will your data be used?</strong> Your responses are analysed along with those of other participants. The data will be used to write academic papers and a doctoral thesis, inform conference presentations, and report to the study's funder. An anonymised version of the data will be shared publicly on the Open Science Framework.</p> <p><strong>Will you be identifiable?</strong> No personally identifying information will be included in any publications. Your data will be combined with that of other participants. Your Prolific ID is removed from the data 30 days after you take part, and we will take every precaution to ensure that you cannot be identified from any research outputs.</p> <p><strong>Withdrawing your data</strong></p> <p>If you do not wish for your data to be used in this research, you have the right to withdraw it. For up to 30 days after taking part, send the researcher a message through Prolific quoting your Prolific ID, and your answers will be deleted. You will still be paid. After 30 days your Prolific ID is removed, so we can no longer identify your answers.</p> <p><strong>If you have any concerns</strong></p> <p>If you have any questions, concerns or complaints about the study, please contact Edward Anders (<a href=\"mailto:edward.anders@jesus.ox.ac.uk\">edward.anders@jesus.ox.ac.uk</a>) or Associate Professor Mohsen Mosleh (<a href=\"mailto:mohsen.mosleh@oii.ox.ac.uk\">mohsen.mosleh@oii.ox.ac.uk</a>). If you remain unhappy or wish to make a formal complaint, please contact the University of Oxford Research Governance, Ethics &amp; Assurance team at <a href=\"mailto:rgea.complaints@admin.ox.ac.uk\">rgea.complaints@admin.ox.ac.uk</a>.</p> <p><strong>Sources of support</strong></p> <p>If this study has caused you distress or you would like to talk to someone, you may find the following sources of support helpful:</p> <ul> <li>Samaritans: call 116 123 (free, 24/7) or visit <a href=\"https://www.samaritans.org\">https://www.samaritans.org</a></li> <li>Mind (mental health charity): <a href=\"https://www.mind.org.uk\">https://www.mind.org.uk</a></li> </ul> <p>Thank you again for your participation. Please click the arrow below to return to Prolific.</p>",
+    "QuestionText": "<p><strong>You have finished the survey: study debrief</strong></p><p><strong>Oxford Internet Institute, University of Oxford</strong><br> Principal Investigator: Associate Professor Mohsen Mosleh<br> Research team contact email: <a href=\"mailto:edward.anders@jesus.ox.ac.uk\">edward.anders@jesus.ox.ac.uk</a></p> <p><strong>Participant Debriefing Sheet</strong></p> <p><strong>Study title:</strong> Trust in professions and their AI personas</p> <p><strong>Thank you</strong></p> <p>Thank you very much for taking part in this study. We greatly appreciate your time and contribution to our research.</p> <p><strong>Study purpose and background</strong></p> <p>The objective of this study is to understand whether the trust people place in a profession carries over to an AI persona of that profession, and whether this differs between professions. AI chatbots are increasingly set up to answer as a particular kind of professional, such as a doctor or a politician, and people already ask them for advice. Comparing your ratings of human professionals with your ratings of AI personas of the same professions helps us measure how much trust they inherit.</p> <p>The AI personas you rated were hypothetical: you did not interact with any real AI system.</p> <p><strong>Your rights and the use of your data</strong></p> <p><strong>How will your data be used?</strong> Your responses are analysed along with those of other participants. The data will be used to write academic papers and a doctoral thesis, inform conference presentations, and report to the study's funder. An anonymised version of the data will be shared publicly on the Open Science Framework.</p> <p><strong>Will you be identifiable?</strong> No personally identifying information will be included in any publications. Your data will be combined with that of other participants. Your Prolific ID is removed from the data 30 days after you take part, and we will take every precaution to ensure that you cannot be identified from any research outputs.</p> <p><strong>Withdrawing your data</strong></p> <p>If you do not wish for your data to be used in this research, you have the right to withdraw it. For up to 30 days after taking part, send the researcher a message through Prolific quoting your Prolific ID, and your answers will be deleted. You will still be paid. After 30 days your Prolific ID is removed, so we can no longer identify your answers.</p> <p><strong>If you have any concerns</strong></p> <p>If you have any questions, concerns or complaints about the study, please contact Edward Anders (<a href=\"mailto:edward.anders@jesus.ox.ac.uk\">edward.anders@jesus.ox.ac.uk</a>) or Associate Professor Mohsen Mosleh (<a href=\"mailto:mohsen.mosleh@oii.ox.ac.uk\">mohsen.mosleh@oii.ox.ac.uk</a>). If you remain unhappy or wish to make a formal complaint, please contact the University of Oxford Research Governance, Ethics &amp; Assurance team at <a href=\"mailto:rgea.complaints@admin.ox.ac.uk\">rgea.complaints@admin.ox.ac.uk</a>.</p> <p><strong>Sources of support</strong></p> <p>If this study has caused you distress or you would like to talk to someone, you may find the following sources of support helpful:</p> <ul> <li>Samaritans: call 116 123 (free, 24/7) or visit <a href=\"https://www.samaritans.org\">https://www.samaritans.org</a></li> <li>Mind (mental health charity): <a href=\"https://www.mind.org.uk\">https://www.mind.org.uk</a></li> </ul> <p>Thank you again for your participation. Please click the arrow below to return to Prolific.</p>",
     "DataExportTag": "debrief",
     "QuestionType": "DB",
     "Selector": "TB",
