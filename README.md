@@ -48,7 +48,7 @@ Beside the pipeline:
 | Hypothesis | Claim | Function | Model |
 |---|---|---|---|
 | H1 | AI personas are trusted less on average (gap > 0) | `fit_h1()`, `h1_result()` | linear mixed model |
-| H2 | The gap is larger for more trusted professions | `fit_h2_ordinal()`, `h2_ordinal_result()` | ordinal (probit) mixed model; `h2_linear()` is the secondary test |
+| H2 | The gap is larger for more trusted professions | `fit_h2_twostage()` | two-stage: ordinal (probit) mixed model with one latent gap per profession, then OLS of the gaps on human trust; `h2_linear()` is description only |
 | H3 | The gap shrinks as attitudes to AI (AIAS-4) become more positive | `fit_moderator(r, "aias_z")`, `moderator_result()` | H1 model + human x AIAS-4 |
 | H4 | The gap is smaller for professions a participant sees as more self-interested | `fit_attribute(r, "si")`, `attribute_result()` | H1 model + human x self-interest, attributes-first half only |
 
@@ -97,7 +97,7 @@ after `brew install nlopt cmake`.
 Rscript code/01_simulate_data.R small 20 1000 1
 # 2. Exclusions and long format
 Rscript code/02_clean.R code/_synthetic/small_K20_N1000_seed1_qualtrics.csv
-# 3. Confirmatory tests H1-H4 (the H2 ordinal model takes 2-3 minutes at N = 1,000)
+# 3. Confirmatory tests H1-H4 (the H2 ordinal model is slow: about 10 minutes at N = 1,000)
 Rscript code/03_confirmatory.R code/_synthetic/small_K20_N1000_seed1_clean.rds
 # 4. Secondary and exploratory analyses
 Rscript code/04_secondary_exploratory.R code/_synthetic/small_K20_N1000_seed1_clean.rds
@@ -118,8 +118,8 @@ not compete.
 ```sh
 # Final power run at K = 20: [nsim] [nsim_ordinal] [cores] [Ns, comma-separated] [scenario]
 OPENBLAS_NUM_THREADS=1 Rscript code/power/power_grid.R 300 100 9 600,1000,1500 small
-# Size and power of the H2 tests: [scenarios] [N] [nsim] [cores] [link]
-OPENBLAS_NUM_THREADS=1 Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit
+# Size and power of the H2 tests: [scenarios] [N] [nsim] [cores] [link] [seed offset] [method]
+OPENBLAS_NUM_THREADS=1 Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit 0 twostage
 # Size of H4 with no planted effect: [N] [nsim] [cores]
 OPENBLAS_NUM_THREADS=1 Rscript code/power/h4_size_check.R 1000 500 2
 # Item counts and minutes per participant

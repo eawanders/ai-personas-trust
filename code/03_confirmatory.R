@@ -2,7 +2,7 @@
 # coefficient from a model in code/R/models.R; the support rule is printed above each
 # result.
 #   H1  the average human-AI gap is > 0                  fit_h1()
-#   H2  the gap grows with the profession's human trust  fit_h2_ordinal();
+#   H2  the gap grows with the profession's human trust  fit_h2_twostage();
 #                                                        h2_linear() is description only
 #   H3  the gap shrinks with positive attitudes to AI    fit_moderator(r, "aias_z")
 #   H4  the gap shrinks for professions the participant  fit_attribute(r, "si"),
@@ -14,7 +14,8 @@
 # Writes: the results to stdout, and <stem>_confirmatory.rds (a list of tables).
 #
 #   Rscript code/03_confirmatory.R <path to *_clean.rds>
-# H2's ordinal model is the slow step (2-3 minutes at N = 1,000).
+# H2's ordinal model is the slow step (in the simulations: median 9 minutes at
+# N = 1,000 and 23 minutes at N = 1,500, nine fits in parallel).
 source("code/R/config.R"); source("code/R/models.R")
 
 path <- commandArgs(trailingOnly = TRUE)[1]
@@ -25,14 +26,14 @@ r <- d$ratings
 h1 <- fit_h1(r)
 h3 <- fit_moderator(r, "aias_z")
 t0 <- Sys.time()
-h2 <- fit_h2_ordinal(r)
+h2 <- fit_h2_twostage(r)
 h2_secs <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 h4 <- fit_attribute(r, "si", restrict = TRUE)
 # ---- 2. Collect one result row per hypothesis ----
 # fit_secs (H2 fit time) and the H4 participant count are for the record only.
 res <- list(
   H1 = h1_result(h1),
-  H2 = h2_ordinal_result(h2) |> mutate(fit_secs = h2_secs),
+  H2 = h2 |> mutate(fit_secs = h2_secs),
   H2_descriptive = h2_linear(r),
   H3 = moderator_result(h3, "aias_z"),
   H4 = attribute_result(h4, "si") |>
@@ -43,10 +44,9 @@ res <- list(
 # ---- 3. Print each result with its pre-registered support rule, then save ----
 cat("\nH1: average human-AI gap over the professions (human = 1). Supported if > 0, p < .05\n")
 print(res$H1)
-cat("\nH2 (primary): ordinal mixed model, human x centred profession human trust.\n",
-    "   Supported if > 0, p < .05 (gap larger for more trusted professions)\n",
-    "   WARNING: the z p-value failed the simulated size check (7.5% at alpha .05);\n",
-    "   p_t_Km2 (t with K - 2 df) is the proposed fix, pending confirmation\n")
+cat("\nH2 (primary): two-stage test. Stage 1: ordinal mixed model with one latent gap per\n",
+    "   profession. Stage 2: OLS of those gaps on centred profession human trust (t, K - 2 df).\n",
+    "   Supported if > 0, p < .05 (gap larger for more trusted professions)\n")
 print(res$H2)
 cat("\nH2 description only (not a test, no p-value): OLS slope of the profession mean gaps\n",
     "   on the human means, and the slope of AI on human means\n")

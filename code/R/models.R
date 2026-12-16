@@ -92,7 +92,9 @@ h2_data <- function(ratings, dv = "trust") {
            pid = factor(pid), profession = factor(profession))
 }
 
-# PRIMARY: cumulative link mixed model (ordinal::clmm, probit link, Laplace).
+# NOT THE CONFIRMATORY TEST (superseded 16 Dec 2026 by fit_h2_twostage() below; its
+# Wald test over-rejected). Kept so the size checks can be reproduced.
+# One cumulative link mixed model (ordinal::clmm, probit link, Laplace).
 #   y ~ human_c * htrust_c + (1 + human_c | pid) + (1 + human_c | profession)
 # In words: the 1-5 rating is treated as a cut-up latent score, not as a number. Each
 # participant and each profession gets their own baseline trust and their own human-AI
@@ -140,7 +142,8 @@ h2_ordinal_result <- function(fit) {
                           fit$link))
 }
 
-# TWO-STAGE H2 (15 Dec 2026, after the clmm Wald test over-rejected on fresh samples).
+# PRIMARY, the confirmatory H2 test (decision of 16 Dec 2026): TWO-STAGE, adopted after
+# the clmm Wald test above over-rejected on fresh samples.
 # Stage 1: one clmm with a separate latent gap per profession,
 #   y ~ profession + profession:human_c + (1 + human_c | pid),
 # so the floor does not distort the gaps. Stage 2: OLS of the K latent gaps on htrust_c,
@@ -151,6 +154,11 @@ h2_ordinal_result <- function(fit) {
 #   size, N = 1,000, 200 samples each: null 5.0% [2.7, 9.0], constant penalty 7.0%
 #   [4.2, 11.4], pooled 6.0%;
 #   power, N = 1,500, 100 samples each: small 85% [77, 91], compression 100% [96, 100].
+# The estimate is in residual-SD units per point of raw human trust, so it is larger
+# than the simulation's g1 (latent units per latent unit): the mean estimate was 0.124
+# for g1 = 0.1 and 0.381 for g1 = 0.3. The two scale factors (residual SD 0.8, raw
+# means 0.94 points per latent unit) predict a ratio of 1.33; the observed ratio is 1.24
+# to 1.27, and the mean estimate is 0 when g1 = 0.
 # The size fits ran with nlminb's default limit and all stopped at 150 iterations; one
 # dataset refitted with the limit below gave the same slope, SE and p to two decimals.
 fit_h2_twostage <- function(ratings, dv = "trust", link = "probit") {

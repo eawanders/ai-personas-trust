@@ -1,13 +1,15 @@
-# Size and power of the H2 tests: ordinal (primary) and linear (secondary), K = 20.
+# Size and power of the H2 tests: two-stage (primary, method "twostage"), the earlier
+# one-model ordinal test (method "ordinal") and the linear description, K = 20.
 # Size: how often a test rejects when there is no H2 effect (scenarios null and
 # constant); it should be about 5% at alpha .05. Power: how often it rejects when there
 # is one (e.g. compression, small). Sits beside the pipeline; nothing reads its output.
-# Reads nothing. Simulates with simulate_long() and fits fit_h2_ordinal() and
-# h2_linear() from code/R/models.R, so it tests the exact code 03_confirmatory.R runs.
+# Reads nothing. Simulates with simulate_long() and fits fit_h2_twostage() or
+# fit_h2_ordinal(), and h2_linear(), from code/R/models.R, so with method "twostage" it
+# tests the exact code 03_confirmatory.R runs.
 #
 #   Rscript code/power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link] [seed offset]
 #                                      [method]
-# e.g. Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit
+# e.g. Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit 0 twostage
 # Writes one row per simulation to code/_synthetic/power/h2_check_<...>.csv, with the
 # clmm fit time. Run with OPENBLAS_NUM_THREADS=1 so the forked fits do not compete.
 source("code/R/config.R"); source("code/R/simulate.R"); source("code/R/models.R")
