@@ -1,8 +1,9 @@
 # Survey v5: what was cut, and how to bring it back
 
 Decided with Mohsen on 16 Dec 2026, to bring the survey to about 20 minutes for the
-100-person pilot. Every cut item can return in the main study. The pilot's timing data
-decide.
+100-person test run. Every cut item can return: in the full 1,500-person run if the
+test run shows spare time, or in the later main study (the conversation study). The test
+run's timing data decide.
 
 - Length: 19.6 minutes at the central speed (14.5 fast, 34.6 slow), from
   `code/power/survey_length.R`. v4 was 25.6 (18.8 to 45.3).
