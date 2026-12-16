@@ -126,8 +126,9 @@ h2_ordinal_result <- function(fit) {
   # SIZE CHECK (15 Dec 2026; design memo v4_simulation_results.md, not in this
   # repository): the Wald z p-value rejects in 7.5% [5.3, 10.5] of 400 null/constant
   # samples at K = 20, N = 1,000: the clmm SE is about 9% too small. p_t_Km2 refers z
-  # to t with K - 2 df instead; that gave 5.0% on the same samples. It is a PROPOSED
-  # fix, not yet confirmed on fresh simulations.
+  # to t with K - 2 df instead; that gave 5.0% on the same samples but 7.5% on 400
+  # fresh ones, so it is not a fix. fit_h2_twostage() below is the test that held its
+  # size.
   K <- attr(fit, "K")
   tibble(term = term, estimate = est, se = se, p = s[term, "Pr(>|z|)"],
          p_t_Km2 = 2 * pt(-abs(est / se), K - 2),
@@ -136,6 +137,46 @@ h2_ordinal_result <- function(fit) {
          max_grad = max(abs(fit$gradient)),
          warnings = paste(unique(attr(fit, "warnings")), collapse = "; "),
          method = sprintf("clmm (%s), participant + profession random intercepts and slopes",
+                          fit$link))
+}
+
+# TWO-STAGE H2 (15 Dec 2026, after the clmm Wald test over-rejected on fresh samples).
+# Stage 1: one clmm with a separate latent gap per profession,
+#   y ~ profession + profession:human_c + (1 + human_c | pid),
+# so the floor does not distort the gaps. Stage 2: OLS of the K latent gaps on htrust_c,
+# t with K - 2 df. Variation of the gaps across professions enters the stage-2 residual
+# directly, so the SE no longer depends on estimating a profession random-slope variance
+# from K = 20 professions. Unweighted: stage-1 SEs are near equal across professions.
+# SIZE AND POWER (K = 20, probit; power/h2_size_check.R with method "twostage"):
+#   size, N = 1,000, 200 samples each: null 5.0% [2.7, 9.0], constant penalty 7.0%
+#   [4.2, 11.4], pooled 6.0%;
+#   power, N = 1,500, 100 samples each: small 85% [77, 91], compression 100% [96, 100].
+# The size fits ran with nlminb's default limit and all stopped at 150 iterations; one
+# dataset refitted with the limit below gave the same slope, SE and p to two decimals.
+fit_h2_twostage <- function(ratings, dv = "trust", link = "probit") {
+  d <- h2_data(ratings, dv)
+  w <- character(0)
+  fit <- withCallingHandlers(
+    ordinal::clmm(y ~ profession + profession:human_c + (1 + human_c | pid),
+                  data = d, link = link,
+                  # nlminb's default limit of 150 iterations stops this model before it
+                  # converges
+                  control = ordinal::clmm.control(iter.max = 2000, eval.max = 4000)),
+    warning = function(e) { w <<- c(w, conditionMessage(e)); invokeRestart("muffleWarning") })
+  b <- coef(fit)
+  gaps <- tibble(term = grep(":human_c$", names(b), value = TRUE)) |>
+    mutate(profession = sub("^profession(.*):human_c$", "\\1", term),
+           gap = b[term]) |>
+    left_join(distinct(d, profession = as.character(profession), htrust_c),
+              by = "profession")
+  st2 <- lm(gap ~ htrust_c, data = gaps)
+  s <- summary(st2)$coefficients["htrust_c", ]
+  df <- nrow(gaps) - 2; q <- qt(0.975, df)
+  tibble(term = "gap_on_htrust (latent)", estimate = s[1], se = s[2], p = s[4],
+         lo = s[1] - q * s[2], hi = s[1] + q * s[2], df = df,
+         converged = fit$optRes$convergence == 0,
+         warnings = paste(unique(w), collapse = "; "),
+         method = sprintf("two-stage: clmm (%s) per-profession gaps, then OLS on htrust_c",
                           fit$link))
 }
 
