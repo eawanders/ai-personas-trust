@@ -6,6 +6,7 @@
 # h2_linear() from code/R/models.R, so it tests the exact code 03_confirmatory.R runs.
 #
 #   Rscript code/power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link] [seed offset]
+#                                      [method]
 # e.g. Rscript code/power/h2_size_check.R null,constant 1000 200 9 probit
 # Writes one row per simulation to code/_synthetic/power/h2_check_<...>.csv, with the
 # clmm fit time. Run with OPENBLAS_NUM_THREADS=1 so the forked fits do not compete.
@@ -20,6 +21,8 @@ cores <- if (length(args) >= 4) as.integer(args[4]) else max(1, detectCores() - 
 link <- if (length(args) >= 5) args[5] else "probit"
 # 6th arg: seed offset. 0 reproduces the first run; use a new value for fresh samples.
 seed_offset <- if (length(args) >= 6) as.integer(args[6]) else 0L
+# 7th arg: "ordinal" (one clmm, default) or "twostage" (fit_h2_twostage)
+method <- if (length(args) >= 7) args[7] else "ordinal"
 K <- 20L
 dir.create(PATHS$power, recursive = TRUE, showWarnings = FALSE)
 
@@ -30,10 +33,11 @@ one <- function(scenario, i) {
                        seed = 7e6 + 1e5 * match(scenario, names(SCENARIOS)) + i + seed_offset)
   r <- sim$ratings
   t0 <- Sys.time()
-  fit <- tryCatch(fit_h2_ordinal(r, link = link), error = function(e) e)
+  ord <- tryCatch(
+    if (method == "twostage") fit_h2_twostage(r, link = link)
+    else h2_ordinal_result(fit_h2_ordinal(r, link = link)),
+    error = function(e) tibble(estimate = NA, se = NA, p = NA, converged = FALSE))
   secs <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
-  ord <- if (inherits(fit, "error")) tibble(estimate = NA, se = NA, p = NA, converged = FALSE)
-         else h2_ordinal_result(fit)
   lin <- h2_linear(r, with_p = TRUE)[1, ]
   tibble(scenario = scenario, k = K, n = n, link = link, sim = i,
          true_g1 = prm$g1,
@@ -45,14 +49,23 @@ one <- function(scenario, i) {
 # ---- 2. Run every scenario x simulation in parallel, write one row per simulation ----
 jobs <- expand_grid(scenario = scenarios, i = seq_len(nsim))
 t0 <- Sys.time()
+# each finished simulation is also written to its own file, so progress is visible and a
+# stopped run loses nothing
+parts <- file.path(PATHS$power, sprintf("h2_parts_%s_N%d_seed%d_%s",
+                                        paste(scenarios, collapse = "-"), n, seed_offset, method))
+dir.create(parts, recursive = TRUE, showWarnings = FALSE)
 res <- bind_rows(mclapply(seq_len(nrow(jobs)), function(j)
-  tryCatch(one(jobs$scenario[j], jobs$i[j]), error = function(e) NULL),
+  tryCatch({
+    r <- one(jobs$scenario[j], jobs$i[j])
+    write_csv(r, file.path(parts, sprintf("%s_%04d.csv", jobs$scenario[j], jobs$i[j])))
+    r
+  }, error = function(e) NULL),
   mc.cores = cores, mc.preschedule = FALSE))
 cat(sprintf("%d of %d simulations in %.1f min\n", nrow(res), nrow(jobs),
             as.numeric(difftime(Sys.time(), t0, units = "mins"))))
-out <- file.path(PATHS$power, sprintf("h2_check_%s_N%d_%s_nsim%d_seed%d.csv",
+out <- file.path(PATHS$power, sprintf("h2_check_%s_N%d_%s_nsim%d_seed%d_%s.csv",
                                       paste(scenarios, collapse = "-"), n, link, nsim,
-                                      seed_offset))
+                                      seed_offset, method))
 write_csv(res, out)
 
 # ---- 3. Rejection rates per scenario, with 95% Wilson intervals ----
