@@ -25,7 +25,8 @@ Do these steps on the raw export before any file leaves secure storage.
       "anonymize responses" is off, so Qualtrics records these fields.)
 - [ ] Drop `RecipientEmail`, `RecipientFirstName`, `RecipientLastName`,
       `ExternalReference` if present.
-- [ ] Drop the free-text answers: `open_more`, `open_less`, `open_general`, and every
+- [ ] Drop the free-text answers: `pilot_feedback` (v5 pilot), `open_more`, `open_less`,
+      `open_general` (not asked in v5), and every
       "other, please specify" `*_TEXT` column (for example `gender`, `religion`,
       `vote_2024`, `party_id`).
 - [ ] Decide whether `StartDate`, `EndDate` and `RecordedDate` stay, or are coarsened.

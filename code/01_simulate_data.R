@@ -24,12 +24,12 @@ prm <- set_scenario(scenario)
 tags <- profession_set(k)
 # ---- Recruit enough that about n remain after exclusions ----
 # Expected losses: one fifth of the unfinished responses (those that stop before any
-# rating), two attention checks, and the two strawberry rules. Duplicates are added on
-# top of n_recruit, so they need no allowance.
-n_recruit <- ceiling(n / (1 - prm$p_unfinished / 5 - 2 * prm$p_attn_fail -
-                          prm$p_strawberry_slow - prm$p_strawberry_wrong))
+# rating) and two attention checks. Duplicates are added on top of n_recruit, so they
+# need no allowance.
+n_recruit <- ceiling(n / (1 - prm$p_unfinished / 5 - 2 * prm$p_attn_fail))
 sim <- simulate_long(tags, n_recruit, prm, seed = seed)
-# the proximity question lists the professions in survey order (PROFESSIONS order)
+# the proximity question lists the professions in survey order (PROFESSIONS order); it is
+# cut in v5, so its column is dropped unless V5_CUT_COLS (config.R) is changed
 raw <- to_qualtrics(sim, prm, proximity_tags = PROFESSIONS$tag[PROFESSIONS$tag %in% tags])
 
 # ---- Write the export and the true profession gaps ----

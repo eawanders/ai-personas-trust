@@ -5,23 +5,27 @@ figures go to `code/_synthetic/`, which git ignores.
 
 ## Pipeline
 
-v4 design (decisions of 14 Dec 2026): K = 20 professions, five attribute ratings per
-profession (self-interest and objectivity), H1-H4. The simulation results are in the
+v4 design (decisions of 14 Dec 2026): K = 20 professions, attribute ratings per
+profession, H1-H4. v5 (16 Dec 2026) cut items from the survey to bring it to about 20
+minutes for the pilot: four attributes in place of five, and no Ipsos item, CRT, CMQ,
+vaccines and tax items, proximity question, AI advice items or LLM check
+(`survey/v5_cuts.md`). Cleaning and analysis build each variable only if its columns are
+in the export, so a cut item that returns is picked up. The simulation results are in the
 design memo `v4_simulation_results.md`, which is kept with the paper, not in this
 repository. The top-level `README.md` shows how the steps fit and where each hypothesis
 is tested.
 
 | Step | Script | Does |
 |---|---|---|
-| 1 | `01_simulate_data.R [scenario] [K] [N] [seed]` | Writes a fake Qualtrics export (export tags, three header rows): trust, Ipsos (human sources only), help/harm, choice, 100 attribute ratings (5 attributes x 20 professions), `attr_first`, strawberry check, reCAPTCHA status, duplicates, unfinished and inattentive responses |
-| 2 | `02_clean.R <qualtrics.csv>` | Applies the v4 exclusions in order (reCAPTCHA, duplicates, attention, strawberry, >= 1 human-AI pair), logs each step, writes `*_clean.rds` |
+| 1 | `01_simulate_data.R [scenario] [K] [N] [seed]` | Writes a fake Qualtrics export (export tags, three header rows): trust, help/harm, choice, 80 attribute ratings (4 attributes x 20 professions), `attr_first`, reCAPTCHA status, duplicates, unfinished and inattentive responses. `V5_CUT_COLS` in `R/config.R` lists the cut items it leaves out |
+| 2 | `02_clean.R <qualtrics.csv>` | Applies the exclusions in order (reCAPTCHA, duplicates, attention, >= 1 human-AI pair), logs each step, writes `*_clean.rds` |
 | 3 | `03_confirmatory.R <clean.rds>` | H1 (profession fixed effects), H2 (two-stage ordinal test; linear slope as description only), H3 (signed), H4 (self-interest, attributes-first half) |
-| 4 | `04_secondary_exploratory.R <clean.rds>` | H1 robustness (crossed RE, CR2, no exclusions), help/harm and choice, Ipsos benchmark, per-profession tests, fact vs taste (objectivity attribute), moderators, proximity, warmth, competence and need for personalisation (exploratory, Holm over the three), priming and rationalisation checks, dropout by order, H2 with a logit link, order check |
+| 4 | `04_secondary_exploratory.R <clean.rds>` | H1 robustness (crossed RE, CR2, no exclusions), help/harm and choice, per-profession tests, fact vs taste (objectivity attribute), seven moderators, warmth and competence (exploratory, Holm over the two), priming and rationalisation checks, dropout by order, H2 with a logit link, order check. The Ipsos benchmark and the proximity test run only if their items return |
 | 5 | `05_figures.R <clean.rds>` | Gap by profession; human vs AI means; gap against human trust. Grey and black, shape for categories |
 | – | `power/h2_size_check.R [scenarios] [N] [nsim] [cores] [link] [seed offset] [method]` | Size and power of the two-stage and one-model ordinal H2 tests and the linear slope |
 | – | `power/h4_size_check.R [N] [nsim] [cores]` | Size of H4 and of the attribute checks with no planted effect |
 | – | `power/power_grid.R [nsim] [nsim_ordinal] [cores] [Ns] [scenario]` | Final power run at K = 20 |
-| – | `power/survey_length.R` | Item counts and minutes per participant, v3 vs v4, and candidate cuts (still counts five attributes; see its header) |
+| – | `power/survey_length.R` | Item counts and minutes per participant for v3, v4 and v5, and the minutes each cut saves |
 
 Example (H2's ordinal model is slow: about 10 minutes at N = 1,000):
 
@@ -58,12 +62,11 @@ On macOS `nloptr` (needed by `lme4`) builds only after `brew install nlopt cmake
 - `build_qsf.py` sets Qualtrics fraud detection in the survey options (bot detection,
   duplicate detection, security fields). After an import, check Survey options > Security
   shows all three on; without them `02_clean.R` stops at the reCAPTCHA step.
-- Qualtrics generated test responses fill text boxes with placeholder Latin, so all of
-  them fail the strawberry check; switch that rule off to test the rest of the pipeline.
 - The trust scale is 5-point, as in `survey/build_qsf.py`. The AsPredicted draft says 1-7
   (decision of 14 Dec: keep 5 points, fix the draft).
 - `build_qsf.py` now exports the attribute items as `attr_<code>_<profession>`
-  (si, warm, comp, obj, pers), and sets `attr_first`, which `clean.R` reads. The strawberry
-  (LLM check) item is a placeholder. The survey exports the answer `strawberry` and the
-  timer column `strawberry_t_Page Submit`; `clean.R` (`derive_strawberry()`) scores the
-  answer against `STRAWBERRY_ANSWER`, which must be set once Cameron / Tom send the item.
+  (si, warm, comp, obj; pers is cut in v5), and sets `attr_first`, which `clean.R` reads.
+- The attention rule is `"either"` (exclude on failing either check). TODO (16 Dec 2026):
+  confirm 'either' vs 'both'; see `EXCLUSIONS` in `R/clean.R`.
+- `simulate_long()` still draws the Ipsos item and the fifth attribute, so the seeds of
+  the recorded size and power runs give the same data; the fake export leaves them out.

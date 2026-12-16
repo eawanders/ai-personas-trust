@@ -22,7 +22,8 @@ one <- function(i) {
   sim <- simulate_long(profession_set(20), n, prm, include_baseline = FALSE, seed = 9e6 + i)
   r <- sim$ratings |> left_join(sim$people |> select(pid, attr_first), by = "pid")
   h4 <- attribute_result(fit_attribute(r, "si", fast = TRUE), "si")
-  ex <- bind_rows(lapply(c("warm", "comp", "obj", "pers"), function(a)
+  # the v5 survey asks four attributes; pers (need for personalisation) is cut
+  ex <- bind_rows(lapply(c("warm", "comp", "obj"), function(a)
     attribute_result(fit_attribute(r, a, fast = TRUE), a)))
   pr <- priming_result(fit_priming(r, fast = TRUE))
   rl <- rationalisation_link(r, "si", fast = TRUE)

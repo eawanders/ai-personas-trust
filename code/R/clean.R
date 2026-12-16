@@ -2,14 +2,17 @@
 # return analysis-ready data. Sourced by 02_clean.R; the entry point is clean_qualtrics().
 #
 # EXCLUSIONS follows the decisions of 14 Dec 2026 (Cameron #16-#21), applied in this order:
-#   reCAPTCHA -> duplicates -> attention -> strawberry (LLM check) -> at least one pair.
+#   reCAPTCHA -> duplicates -> attention -> at least one pair.
 # Unfinished responses are kept (missing = NA); the speeder rule is gone (post-treatment).
+# The LLM-check rule of v4 was removed with its survey item in v5 (16 Dec 2026).
 #
 # Why the order matters: each line of the exclusion log counts who is left after that
-# step, so the order decides which rule a response is charged to. It also changes one
-# cutoff: the strawberry time limit is a multiple of the median time of the people still
-# in the sample.
-# The order and the median rule are stated in the pre-registration (exclusions section).
+# step, so the order decides which rule a response is charged to.
+# The order is stated in the pre-registration (exclusions section).
+#
+# v5 (16 Dec 2026; survey/v5_cuts.md) cut several items from the survey. The columns of a
+# cut item are absent from the export; the code below builds each variable only if its
+# columns are present, so a cut item that returns is picked up with no change here.
 
 EXCLUSIONS <- list(
   recaptcha = 0.5,         # drop Q_RecaptchaStatus == "complete" & Q_RecaptchaScore < this.
@@ -19,10 +22,10 @@ EXCLUSIONS <- list(
   duplicates = TRUE,       # drop Q_DuplicateRespondent == "true" and repeat Prolific IDs,
                            # keeping the first response (#18). RelevantID was deprecated
                            # by Qualtrics on 30 June 2025.
+  # TODO (16 Dec 2026): confirm 'either' vs 'both' — Edward is asking Basak which rule
+  # her study used.
   attention = "either",    # exclude on failing EITHER pre-treatment check (#19);
                            # "both" = exclude only if both failed; "none"
-  strawberry = 4,          # LLM check (#21): drop a wrong answer, or page-submit time
-                           # > this x median. The fields come from derive_strawberry().
   min_pairs = 1            # analyse anyone with >= this many human-AI trust pairs (#16)
 )
 
@@ -36,25 +39,6 @@ read_qualtrics <- function(path) {
 }
 
 # ---- 2. Exclusions, in pre-registered order ---------------------------------------
-# The LLM check (build_qsf.py, page "LLM check") exports two raw fields: `strawberry`, the
-# typed one-word answer, and the page timer `strawberry_t`, which Qualtrics exports as
-# four columns; we use "strawberry_t_Page Submit" (seconds on the page before Next).
-# derive_strawberry() turns them into the two fields the exclusion step uses:
-#   strawberry_correct: 1 if the answer matches STRAWBERRY_ANSWER (case and spaces
-#                       ignored), else 0; an empty answer counts as wrong.
-#   strawberry_time:    the page-submit time in seconds.
-# TODO: STRAWBERRY_ANSWER is a placeholder until Cameron / Tom send the item and its
-# accepted answers.
-STRAWBERRY_ANSWER <- "^strawberr(y|ies)$"
-derive_strawberry <- function(d) {
-  if (!"strawberry_correct" %in% names(d) && "strawberry" %in% names(d))
-    d$strawberry_correct <- as.integer(grepl(STRAWBERRY_ANSWER,
-                                             tolower(trimws(coalesce(d$strawberry, "")))))
-  if (!"strawberry_time" %in% names(d) && "strawberry_t_Page Submit" %in% names(d))
-    d$strawberry_time <- d[["strawberry_t_Page Submit"]]
-  d
-}
-
 # Number of professions with both a human and an AI trust rating, per response.
 n_pairs <- function(d) {
   h <- grep("^H_trust_", names(d), value = TRUE)
@@ -66,9 +50,8 @@ n_pairs <- function(d) {
 # Applies each rule that is switched on in `rules`, in the order above. Returns
 # list(data = the responses kept, log = responses left after each step).
 apply_exclusions <- function(raw, rules = EXCLUSIONS) {
-  d <- derive_strawberry(raw) |>
-    mutate(across(any_of(c("Finished", "Q_RecaptchaScore", "attn_1", "attn_2",
-                           "strawberry_correct", "strawberry_time")), as.numeric))
+  d <- raw |>
+    mutate(across(any_of(c("Finished", "Q_RecaptchaScore", "attn_1", "attn_2")), as.numeric))
   log <- tibble(step = "Responses received", n = nrow(d))
   step <- function(d, label, keep) {
     keep[is.na(keep)] <- FALSE
@@ -88,12 +71,6 @@ apply_exclusions <- function(raw, rules = EXCLUSIONS) {
   pass2 <- d$attn_2 %in% c(1, 2)    # Strongly disagree / Disagree (Atlantic item, now pre-treatment)
   if (rules$attention == "either") d <- step(d, "Passed both attention checks", pass1 & pass2)
   if (rules$attention == "both") d <- step(d, "Passed at least one attention check", pass1 | pass2)
-  if (!is.null(rules$strawberry)) {
-    cutoff <- median(d$strawberry_time, na.rm = TRUE) * rules$strawberry
-    d <- step(d, sprintf("Strawberry check: correct and time <= %gx median (%.1f s)",
-                         rules$strawberry, cutoff),
-              d$strawberry_correct %in% 1 & d$strawberry_time <= cutoff)
-  }
   d <- step(d, sprintf("At least %d human-AI trust pair(s)", rules$min_pairs),
             n_pairs(d) >= rules$min_pairs)
   list(data = d, log = log)
@@ -106,13 +83,12 @@ zero_ten <- function(x) { x <- as.numeric(x); ifelse(x >= 1 & x <= 11, x - 1, NA
 z <- function(x) as.numeric(scale(x))
 
 # One row per participant: the randomised order conditions (1/0), finished, and the
-# covariates on their analysis scales. aias_z is the H3 moderator.
+# covariates on their analysis scales. aias_z is the H3 moderator. vax, tax_spend, cmq,
+# crt and proximity are cut in v5; each is built only if its columns are in the export.
 participant_table <- function(d) {
   num <- function(x) as.numeric(x)
-  crt_right <- list(c("second", "2nd", "2"), c("8", "eight"), c("emily"))
-  crt <- sapply(1:3, function(k)
-    tolower(trimws(d[[paste0("crt_", k)]])) %in% crt_right[[k]])
-  tibble(
+  has <- function(cols) all(cols %in% names(d))
+  out <- tibble(
     pid = d$PROLIFIC_PID,
     human_first = as.integer(d$human_first %in% "1"),
     choice_first = as.integer(d$choice_first %in% "1"),
@@ -123,45 +99,60 @@ participant_table <- function(d) {
     left_right = zero_ten(d$left_right), pol_attention = zero_ten(d$pol_attention),
     social_trust = zero_ten(d$social_trust),
     inst_trust = rowMeans(sapply(c("trust_gov", "trust_nhs", "trust_media", "trust_scientists"),
-                                 function(v) zero_ten(d[[v]]))),
-    # vaccines: 1 Strongly agree ... 5 Strongly disagree, 3 "Do not know" -> NA; higher = pro
-    vax = rowMeans(sapply(c("vax_safe", "vax_children"), function(v) {
-      x <- num(d[[v]]); c(2, 1, NA, -1, -2)[x] })),
-    tax_spend = zero_ten(d$tax_spend),
-    cmq = rowMeans(sapply(paste0("cmq_", 1:5), function(v) num(d[[v]]))),
-    crt = rowSums(crt),                        # pre-reg: three CRT items
-    proximity = d$proximity
-  ) |>
-    mutate(aias_z = z(aias))   # standardised on the analysed sample (pre-reg)
+                                 function(v) zero_ten(d[[v]])))
+  )
+  # vaccines: 1 Strongly agree ... 5 Strongly disagree, 3 "Do not know" -> NA; higher = pro
+  if (has(c("vax_safe", "vax_children")))
+    out$vax <- rowMeans(sapply(c("vax_safe", "vax_children"), function(v) {
+      x <- num(d[[v]]); c(2, 1, NA, -1, -2)[x] }))
+  if (has("tax_spend")) out$tax_spend <- zero_ten(d$tax_spend)
+  if (has(paste0("cmq_", 1:5)))
+    out$cmq <- rowMeans(sapply(paste0("cmq_", 1:5), function(v) num(d[[v]])))
+  if (has(paste0("crt_", 1:3))) {              # pre-reg: three CRT items
+    crt_right <- list(c("second", "2nd", "2"), c("8", "eight"), c("emily"))
+    out$crt <- rowSums(sapply(1:3, function(k)
+      tolower(trimws(d[[paste0("crt_", k)]])) %in% crt_right[[k]]))
+  }
+  if (has("proximity")) out$proximity <- d$proximity
+  out |> mutate(aias_z = z(aias))   # standardised on the analysed sample (pre-reg)
 }
 
 # ---- 4. Long format for the models -------------------------------------------------
 # Long ratings: one row per participant x profession x side (human = 1, AI persona = 0),
-# with trust, help, the Ipsos item, the participant's attribute ratings for that
-# profession and their participant_table() columns. This is the table every model uses.
+# with trust, help, the participant's attribute ratings for that profession and their
+# participant_table() columns. This is the table every model uses. The Ipsos item
+# (ipsos_yes, ipsos_dk) and `close` are cut in v5 and are added only if the export has
+# their columns.
 ratings_long <- function(d, people) {
   cols <- grep("^(H|A)_(trust|help|ipsos)_", names(d), value = TRUE)
-  d |>
+  long <- d |>
     select(pid = PROLIFIC_PID, all_of(cols)) |>
     pivot_longer(-pid, names_to = c("side", "item", "profession"),
                  names_pattern = "^(H|A)_(trust|help|ipsos)_(.+)$") |>
     mutate(value = as.numeric(value)) |>
     pivot_wider(names_from = item, values_from = value) |>
-    mutate(human = as.integer(side == "H"),
-           ipsos_yes = case_when(ipsos == 1 ~ 1L, ipsos == 2 ~ 0L, TRUE ~ NA_integer_)) |>
-    select(pid, profession, human, trust, help, ipsos_yes, ipsos_dk = ipsos) |>
-    mutate(ipsos_dk = as.integer(ipsos_dk == 3)) |>
+    mutate(human = as.integer(side == "H"))
+  if ("ipsos" %in% names(long))
+    long <- long |>
+      mutate(ipsos_yes = case_when(ipsos == 1 ~ 1L, ipsos == 2 ~ 0L, TRUE ~ NA_integer_),
+             ipsos_dk = as.integer(ipsos == 3))
+  long <- long |>
+    select(pid, profession, human, trust, help, any_of(c("ipsos_yes", "ipsos_dk"))) |>
     left_join(attributes_long(d), by = c("pid", "profession")) |>
-    left_join(proximity_long(d), by = c("pid", "profession")) |>
-    left_join(people, by = "pid") |>
-    # close = 1 if the participant ticked this profession in the proximity question,
-    # 0 if they answered it without ticking this one, NA if they skipped the question
-    mutate(close = ifelse(is.na(proximity), NA_integer_, coalesce(close, 0L)))
+    left_join(people, by = "pid")
+  if ("proximity" %in% names(d))
+    long <- long |>
+      left_join(proximity_long(d), by = c("pid", "profession")) |>
+      # close = 1 if the participant ticked this profession in the proximity question,
+      # 0 if they answered it without ticking this one, NA if they skipped the question
+      mutate(close = ifelse(is.na(proximity), NA_integer_, coalesce(close, 0L)))
+  long
 }
 
 # One row per participant x profession they ticked in the proximity question (they, or
 # someone in their close family, works or worked in it). Positions map to PROXIMITY_TAGS;
-# the last position, "None of these", maps to no profession.
+# the last position, "None of these", maps to no profession. Cut in v5: called only if
+# the export has the proximity column.
 proximity_long <- function(d) {
   d |> select(pid = PROLIFIC_PID, proximity) |>
     filter(!is.na(proximity)) |>
@@ -172,7 +163,8 @@ proximity_long <- function(d) {
 }
 
 # One row per participant x profession, one column per attribute (attr_si, ...).
-# The pattern also accepts warm, comp and pers, which the v4 survey no longer asks.
+# v5 asks si, warm, comp and obj; pers (need for personalisation) is cut, and is read
+# again if its columns return.
 attributes_long <- function(d) {
   cols <- grep("^attr_(si|warm|comp|obj|pers)_", names(d), value = TRUE)
   d |> select(pid = PROLIFIC_PID, all_of(cols)) |>
@@ -199,7 +191,7 @@ choices_long <- function(d) {
 # Every exclusion rule switched off: for the pre-registered robustness check that refits
 # the H1 model with no exclusions.
 NO_EXCLUSIONS <- list(recaptcha = NULL, duplicates = FALSE, attention = "none",
-                      strawberry = NULL, min_pairs = 0)
+                      min_pairs = 0)
 
 # Read, exclude, reshape. Returns the list that 02_clean.R saves as *_clean.rds.
 # ratings_no_exclusions holds every response received, for the robustness check; repeat
