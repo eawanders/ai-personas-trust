@@ -15,9 +15,12 @@ Business School), Mohsen Mosleh (Oxford Internet Institute).
 1-5 trust scale: once as the human professional, once as "an AI persona of" that
 profession. The human-AI gap is human trust minus AI-persona trust. Four pre-registered
 hypotheses ask how big the gap is and what it depends on. Participants also rate each
-profession on five attributes (self-interest, warmth, competence, objectivity, need for
-personalisation), either before or after the
-trust ratings (random, 50/50).
+profession on four attributes (self-interest, warmth, competence, objectivity), either
+before or after the trust ratings (random, 50/50).
+
+**The survey is v5** (16 Dec 2026): a shorter version, about 20 minutes, for a
+100-person pilot. `survey/v5_cuts.md` lists the items that were cut, the minutes each
+saves and how to bring each one back for the main study.
 
 **The pipeline.** Until real data arrive, step 1 makes fake data in the real Qualtrics
 format, so steps 2-5 run unchanged on the real export later.
@@ -137,6 +140,9 @@ standard library only.
 python3 survey/build_qsf.py          # writes survey/ai_personas_trust_pilot.qsf
 python3 survey/build_qsf.py --free   # preview that fits a free Qualtrics account
 ```
+
+`CUT_V5` at the top of the builder names the items left out of v5; remove a name to
+restore that item. `PILOT_FEEDBACK` switches the pilot-only feedback question on or off.
 
 Import the file in Qualtrics: Create project > Survey > From a file.
 

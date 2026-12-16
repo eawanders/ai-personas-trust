@@ -1,7 +1,7 @@
 {
  "SurveyEntry": {
   "SurveyID": "SV_aiPersonaPilot1",
-  "SurveyName": "AI Personas Trust Pilot (v4 draft)",
+  "SurveyName": "AI Personas v5",
   "SurveyDescription": null,
   "SurveyOwnerID": "UR_OWNERIDNOTSET",
   "SurveyBrandID": "oii",
@@ -64,10 +64,6 @@
       {
        "Type": "Question",
        "QuestionID": "QID5"
-      },
-      {
-       "Type": "Question",
-       "QuestionID": "QID6"
       }
      ],
      "Options": {
@@ -82,6 +78,10 @@
      "BlockElements": [
       {
        "Type": "Question",
+       "QuestionID": "QID6"
+      },
+      {
+       "Type": "Question",
        "QuestionID": "QID7"
       },
       {
@@ -89,15 +89,11 @@
        "QuestionID": "QID8"
       },
       {
-       "Type": "Question",
-       "QuestionID": "QID9"
-      },
-      {
        "Type": "Page Break"
       },
       {
        "Type": "Question",
-       "QuestionID": "QID10"
+       "QuestionID": "QID9"
       }
      ],
      "Options": {
@@ -112,8 +108,23 @@
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID11"
+       "QuestionID": "QID10"
       },
+      {
+       "Type": "Question",
+       "QuestionID": "QID11"
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "4": {
+     "Type": "Standard",
+     "Description": "Attention checks",
+     "ID": "BL_05xxxxxxxxxxxxx",
+     "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID12"
@@ -124,14 +135,17 @@
       "RandomizeQuestions": "false"
      }
     },
-    "4": {
+    "5": {
      "Type": "Standard",
-     "Description": "Covariates: proximity",
-     "ID": "BL_05xxxxxxxxxxxxx",
+     "Description": "AI persona definition and check (choice)",
+     "ID": "BL_06xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID13"
+      },
+      {
+       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -139,10 +153,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "5": {
+    "6": {
      "Type": "Standard",
-     "Description": "Covariates: dispositions",
-     "ID": "BL_06xxxxxxxxxxxxx",
+     "Description": "AI persona definition and check (ai)",
+     "ID": "BL_07xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -150,11 +164,33 @@
       },
       {
        "Type": "Page Break"
-      },
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "7": {
+     "Type": "Standard",
+     "Description": "Choice",
+     "ID": "BL_08xxxxxxxxxxxxx",
+     "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID15"
-      },
+      }
+     ],
+     "Options": {
+      "BlockLocking": "false",
+      "RandomizeQuestions": "false"
+     }
+    },
+    "8": {
+     "Type": "Standard",
+     "Description": "H: trust",
+     "ID": "BL_09xxxxxxxxxxxxx",
+     "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID16"
@@ -165,10 +201,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "6": {
+    "9": {
      "Type": "Standard",
-     "Description": "Attention checks",
-     "ID": "BL_07xxxxxxxxxxxxx",
+     "Description": "H: help or harm",
+     "ID": "BL_10xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -180,17 +216,14 @@
       "RandomizeQuestions": "false"
      }
     },
-    "7": {
+    "10": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (choice)",
-     "ID": "BL_08xxxxxxxxxxxxx",
+     "Description": "A: trust",
+     "ID": "BL_11xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID18"
-      },
-      {
-       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -198,17 +231,14 @@
       "RandomizeQuestions": "false"
      }
     },
-    "8": {
+    "11": {
      "Type": "Standard",
-     "Description": "AI persona definition and check (ai)",
-     "ID": "BL_09xxxxxxxxxxxxx",
+     "Description": "A: help or harm",
+     "ID": "BL_12xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
        "QuestionID": "QID19"
-      },
-      {
-       "Type": "Page Break"
       }
      ],
      "Options": {
@@ -216,10 +246,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "9": {
+    "12": {
      "Type": "Standard",
-     "Description": "Choice",
-     "ID": "BL_10xxxxxxxxxxxxx",
+     "Description": "Attributes: self-interest",
+     "ID": "BL_13xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -231,10 +261,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "10": {
+    "13": {
      "Type": "Standard",
-     "Description": "H: trust",
-     "ID": "BL_11xxxxxxxxxxxxx",
+     "Description": "Attributes: objectivity",
+     "ID": "BL_14xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -246,10 +276,10 @@
       "RandomizeQuestions": "false"
      }
     },
-    "11": {
+    "14": {
      "Type": "Standard",
-     "Description": "H: Ipsos",
-     "ID": "BL_12xxxxxxxxxxxxx",
+     "Description": "Pilot feedback",
+     "ID": "BL_15xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
@@ -261,104 +291,14 @@
       "RandomizeQuestions": "false"
      }
     },
-    "12": {
-     "Type": "Standard",
-     "Description": "H: help or harm",
-     "ID": "BL_13xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID23"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "13": {
-     "Type": "Standard",
-     "Description": "A: trust",
-     "ID": "BL_14xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID24"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "14": {
-     "Type": "Standard",
-     "Description": "A: help or harm",
-     "ID": "BL_15xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID25"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
     "15": {
      "Type": "Standard",
-     "Description": "Attributes: self-interest",
+     "Description": "Debrief",
      "ID": "BL_16xxxxxxxxxxxxx",
      "BlockElements": [
       {
        "Type": "Question",
-       "QuestionID": "QID26"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "16": {
-     "Type": "Standard",
-     "Description": "Attributes: objectivity",
-     "ID": "BL_17xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID27"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "17": {
-     "Type": "Standard",
-     "Description": "Open questions",
-     "ID": "BL_18xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID28"
-      }
-     ],
-     "Options": {
-      "BlockLocking": "false",
-      "RandomizeQuestions": "false"
-     }
-    },
-    "18": {
-     "Type": "Standard",
-     "Description": "Debrief",
-     "ID": "BL_19xxxxxxxxxxxxx",
-     "BlockElements": [
-      {
-       "Type": "Question",
-       "QuestionID": "QID29"
+       "QuestionID": "QID23"
       }
      ],
      "Options": {
@@ -416,8 +356,8 @@
      },
      {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_9",
-      "SubSet": 5,
+      "FlowID": "FL_7",
+      "SubSet": 3,
       "EvenPresentation": false,
       "Flow": [
        {
@@ -437,61 +377,49 @@
         "ID": "BL_04xxxxxxxxxxxxx",
         "FlowID": "FL_6",
         "Autofill": []
-       },
-       {
-        "Type": "Standard",
-        "ID": "BL_05xxxxxxxxxxxxx",
-        "FlowID": "FL_7",
-        "Autofill": []
-       },
-       {
-        "Type": "Standard",
-        "ID": "BL_06xxxxxxxxxxxxx",
-        "FlowID": "FL_8",
-        "Autofill": []
        }
       ]
      },
      {
       "Type": "Standard",
-      "ID": "BL_07xxxxxxxxxxxxx",
-      "FlowID": "FL_10",
+      "ID": "BL_05xxxxxxxxxxxxx",
+      "FlowID": "FL_8",
       "Autofill": []
      },
      {
       "Type": "BlockRandomizer",
-      "FlowID": "FL_41",
+      "FlowID": "FL_37",
       "SubSet": 2,
       "EvenPresentation": false,
       "Flow": [
        {
         "Type": "Group",
-        "FlowID": "FL_15",
+        "FlowID": "FL_13",
         "Description": "Attributes",
         "Flow": [
          {
           "Type": "BlockRandomizer",
-          "FlowID": "FL_13",
+          "FlowID": "FL_11",
           "SubSet": 2,
           "EvenPresentation": false,
           "Flow": [
            {
             "Type": "Standard",
-            "ID": "BL_16xxxxxxxxxxxxx",
-            "FlowID": "FL_11",
+            "ID": "BL_13xxxxxxxxxxxxx",
+            "FlowID": "FL_9",
             "Autofill": []
            },
            {
             "Type": "Standard",
-            "ID": "BL_17xxxxxxxxxxxxx",
-            "FlowID": "FL_12",
+            "ID": "BL_14xxxxxxxxxxxxx",
+            "FlowID": "FL_10",
             "Autofill": []
            }
           ]
          },
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_14",
+          "FlowID": "FL_12",
           "EmbeddedData": [
            {
             "Description": "attr_done",
@@ -508,12 +436,12 @@
        },
        {
         "Type": "Group",
-        "FlowID": "FL_40",
+        "FlowID": "FL_36",
         "Description": "Core",
         "Flow": [
          {
           "Type": "EmbeddedData",
-          "FlowID": "FL_16",
+          "FlowID": "FL_14",
           "EmbeddedData": [
            {
             "Description": "attr_first",
@@ -528,24 +456,24 @@
          },
          {
           "Type": "BlockRandomizer",
-          "FlowID": "FL_38",
+          "FlowID": "FL_35",
           "SubSet": 2,
           "EvenPresentation": false,
           "Flow": [
            {
             "Type": "Group",
-            "FlowID": "FL_21",
+            "FlowID": "FL_19",
             "Description": "Choice",
             "Flow": [
              {
               "Type": "Standard",
-              "ID": "BL_08xxxxxxxxxxxxx",
-              "FlowID": "FL_17",
+              "ID": "BL_06xxxxxxxxxxxxx",
+              "FlowID": "FL_15",
               "Autofill": []
              },
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_18",
+              "FlowID": "FL_16",
               "EmbeddedData": [
                {
                 "Description": "def_shown",
@@ -560,13 +488,13 @@
              },
              {
               "Type": "Standard",
-              "ID": "BL_10xxxxxxxxxxxxx",
-              "FlowID": "FL_19",
+              "ID": "BL_08xxxxxxxxxxxxx",
+              "FlowID": "FL_17",
               "Autofill": []
              },
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_20",
+              "FlowID": "FL_18",
               "EmbeddedData": [
                {
                 "Description": "choice_done",
@@ -583,12 +511,12 @@
            },
            {
             "Type": "Group",
-            "FlowID": "FL_37",
+            "FlowID": "FL_34",
             "Description": "Ratings",
             "Flow": [
              {
               "Type": "EmbeddedData",
-              "FlowID": "FL_22",
+              "FlowID": "FL_20",
               "EmbeddedData": [
                {
                 "Description": "choice_first",
@@ -603,44 +531,38 @@
              },
              {
               "Type": "BlockRandomizer",
-              "FlowID": "FL_36",
+              "FlowID": "FL_33",
               "SubSet": 2,
               "EvenPresentation": false,
               "Flow": [
                {
                 "Type": "Group",
-                "FlowID": "FL_28",
+                "FlowID": "FL_25",
                 "Description": "Human block",
                 "Flow": [
                  {
                   "Type": "BlockRandomizer",
-                  "FlowID": "FL_26",
-                  "SubSet": 3,
+                  "FlowID": "FL_23",
+                  "SubSet": 2,
                   "EvenPresentation": false,
                   "Flow": [
                    {
                     "Type": "Standard",
-                    "ID": "BL_11xxxxxxxxxxxxx",
-                    "FlowID": "FL_23",
+                    "ID": "BL_09xxxxxxxxxxxxx",
+                    "FlowID": "FL_21",
                     "Autofill": []
                    },
                    {
                     "Type": "Standard",
-                    "ID": "BL_12xxxxxxxxxxxxx",
-                    "FlowID": "FL_24",
-                    "Autofill": []
-                   },
-                   {
-                    "Type": "Standard",
-                    "ID": "BL_13xxxxxxxxxxxxx",
-                    "FlowID": "FL_25",
+                    "ID": "BL_10xxxxxxxxxxxxx",
+                    "FlowID": "FL_22",
                     "Autofill": []
                    }
                   ]
                  },
                  {
                   "Type": "EmbeddedData",
-                  "FlowID": "FL_27",
+                  "FlowID": "FL_24",
                   "EmbeddedData": [
                    {
                     "Description": "human_done",
@@ -657,12 +579,12 @@
                },
                {
                 "Type": "Group",
-                "FlowID": "FL_35",
+                "FlowID": "FL_32",
                 "Description": "AI block",
                 "Flow": [
                  {
                   "Type": "EmbeddedData",
-                  "FlowID": "FL_29",
+                  "FlowID": "FL_26",
                   "EmbeddedData": [
                    {
                     "Description": "human_first",
@@ -677,13 +599,13 @@
                  },
                  {
                   "Type": "Standard",
-                  "ID": "BL_09xxxxxxxxxxxxx",
-                  "FlowID": "FL_30",
+                  "ID": "BL_07xxxxxxxxxxxxx",
+                  "FlowID": "FL_27",
                   "Autofill": []
                  },
                  {
                   "Type": "EmbeddedData",
-                  "FlowID": "FL_31",
+                  "FlowID": "FL_28",
                   "EmbeddedData": [
                    {
                     "Description": "def_shown",
@@ -698,20 +620,20 @@
                  },
                  {
                   "Type": "BlockRandomizer",
-                  "FlowID": "FL_34",
+                  "FlowID": "FL_31",
                   "SubSet": 2,
                   "EvenPresentation": false,
                   "Flow": [
                    {
                     "Type": "Standard",
-                    "ID": "BL_14xxxxxxxxxxxxx",
-                    "FlowID": "FL_32",
+                    "ID": "BL_11xxxxxxxxxxxxx",
+                    "FlowID": "FL_29",
                     "Autofill": []
                    },
                    {
                     "Type": "Standard",
-                    "ID": "BL_15xxxxxxxxxxxxx",
-                    "FlowID": "FL_33",
+                    "ID": "BL_12xxxxxxxxxxxxx",
+                    "FlowID": "FL_30",
                     "Autofill": []
                    }
                   ]
@@ -723,12 +645,6 @@
             ]
            }
           ]
-         },
-         {
-          "Type": "Standard",
-          "ID": "BL_18xxxxxxxxxxxxx",
-          "FlowID": "FL_39",
-          "Autofill": []
          }
         ]
        }
@@ -736,17 +652,23 @@
      },
      {
       "Type": "Standard",
-      "ID": "BL_19xxxxxxxxxxxxx",
-      "FlowID": "FL_42",
+      "ID": "BL_15xxxxxxxxxxxxx",
+      "FlowID": "FL_38",
+      "Autofill": []
+     },
+     {
+      "Type": "Standard",
+      "ID": "BL_16xxxxxxxxxxxxx",
+      "FlowID": "FL_39",
       "Autofill": []
      },
      {
       "Type": "EndSurvey",
-      "FlowID": "FL_43"
+      "FlowID": "FL_40"
      }
     ],
     "Properties": {
-     "Count": 43
+     "Count": 40
     }
    }
   },
@@ -776,8 +698,8 @@
     "PartialDeletion": "+1 week",
     "PreviousButton": "",
     "NextButton": " → ",
-    "SurveyTitle": "AI Personas Trust Pilot (v4 draft)",
-    "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet Institute) about how much people trust different professions and AI personas of those professions. It takes about 15 minutes.",
+    "SurveyTitle": "AI Personas v5",
+    "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet Institute) about how much people trust different professions and AI personas of those professions. It takes about 20 minutes.",
     "SurveyLanguage": "EN-GB",
     "ShowExportTags": "false"
    }
@@ -789,7 +711,7 @@
    "SecondaryAttribute": "consent",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "Oxford Internet Institute, University of Oxford\n\nParticipant Information Sheet\n\nStudy title: Trust in professions and their AI personas  Ethics reference: [to be added on approval]\n\nGeneral information\n\nYou are invited to take part in a research study on behalf of the University of Oxford, Oxford Internet Institute. The aim of this study is to understand how much people trust different professions, such as nurses, journalists and politicians, and how much they would trust AI personas of those professions. No background knowledge is required. The answers you provide will be used as part of an academic research project led by a University of Oxford DPhil student.\n\nWe appreciate your interest in taking part in this online survey. The survey will take about 15 minutes, and you will be paid through Prolific when you complete it. You have been invited because you are a member of Prolific's participant pool. Please read this information before deciding whether to take part.\n\nWhat will I be asked to do?\n\nYou will answer questions about yourself and your views, including your attitudes to AI, your political views, and how much you trust people and institutions. You will then rate how much you trust a list of professions to tell the truth, and how much you would trust \"AI personas\" of the same professions. An AI persona is a computer program, built on the same kind of technology as ChatGPT, that has been trained on text written by people in a profession so that it answers in the way they would. You will not talk to any AI persona in this study; we are asking for your views about them. At the end there are two optional questions where you can write about your views in your own words, and a few questions about you: your gender, education, region, ethnic group, religion and household income.\n\nSome questions ask about your political views, ethnic group and religion\n\nSome questions ask which party you support, how you voted at the 2024 General Election and where you place yourself politically. We also ask about your ethnic group and religion. Political opinions, ethnic origin and religious beliefs are special categories of personal data, so we ask for your explicit consent to collect them. Every one of these questions has a \"Prefer not to say\" option.\n\nVoluntary participation and withdrawal\n\nTaking part in this research is voluntary. You can skip any question apart from the consent question and one question that checks the description of AI personas is clear, and you can stop at any time by closing your browser. If you stop before the end, your answers will be deleted. Prolific pays participants on completion, so you will not be paid if you leave part-way through.\n\nIf you complete the survey and then change your mind, you can withdraw your answers, in full or in part, for up to 30 days after taking part, by sending the researcher a message through Prolific quoting your Prolific ID. You will still be paid. After 30 days your Prolific ID is removed from the data, so we can no longer identify or remove your answers.\n\nAre there any risks or benefits?\n\nWe do not expect any risks from taking part. The questions are about everyday attitudes, of the kind asked in national surveys. There is no direct benefit to you, but the study will help us understand whether the trust people place in professions carries over to AI systems that imitate them, which matters for how such systems should be designed and regulated.\n\nHow will my data be used and stored?\n\nWe do not collect your name, contact details, IP address or location. Prolific gives us your Prolific ID, so that you can be paid and can withdraw your answers, and some details from your Prolific profile (age, sex, first language, nationality, country of birth, country of residence, student status and employment status) so that we can describe who took part.\n\nYour answers are collected through the University of Oxford's Qualtrics licence, with data held in the EU, and are then stored on the University's secure servers. Only the researcher and the supervisor can access them. Your Prolific ID is removed 30 days after you take part. The research data will be stored for a minimum of three years after publication or public release, in accordance with the University of Oxford's data storage policies.\n\nResults will be reported only in aggregate, for example as averages across many participants, in academic publications, a doctoral thesis, conference presentations and a report to the study's funder. No individual will be identifiable from any research output. An anonymised version of the data, with your Prolific ID and any identifying details removed, will be shared publicly on the Open Science Framework so that other researchers can check and reuse it.\n\nResponsible members of the University of Oxford and the study's funders may be given access to the data for monitoring and/or audit of the study, to ensure we are complying with guidelines, or as otherwise required by law.\n\nData protection\n\nThe University of Oxford and Prolific are joint data controllers for the personal data processed in this study. The University processes your personal data for the purpose of research in the public interest, and processes data about your political opinions, ethnic origin and religious beliefs for scientific research purposes, with appropriate safeguards. Further information about your rights with respect to your personal data is available from https://compliance.admin.ox.ac.uk/individual-rights. Prolific's privacy notice is available on its website.\n\nWho has reviewed this study?\n\nThis project has been reviewed by, and received ethics clearance through, a subcommittee of the University of Oxford Central University Research Ethics Committee [reference to be added].\n\nThe study is supported by the Oxford Internet Institute Research Programme on AI, Government and Politics, funded by the Dieter Schwarz Foundation.\n\nWho do I contact if I have a concern or wish to complain?\n\nIf you have any questions about the study, please contact the researcher, Edward Anders (edward.anders@jesus.ox.ac.uk), or the supervisor, Associate Professor Mohsen Mosleh (mohsen.mosleh@oii.ox.ac.uk), Oxford Internet Institute, University of Oxford. They will do their best to answer your query, and will acknowledge your concern within 10 working days and give you an indication of how it will be dealt with.\n\nIf you remain unhappy or wish to make a formal complaint, please contact the Chair of the Research Ethics Committee at the University of Oxford, who will seek to resolve the matter as soon as possible: Research Governance, Ethics &amp; Assurance team, rgea.complaints@admin.ox.ac.uk, telephone 01865 616480.\n\nConsent\n\nIf you do not wish to take part, choose the second option and you will be returned to Prolific.",
+    "QuestionText": "Oxford Internet Institute, University of Oxford\n\nParticipant Information Sheet\n\nStudy title: Trust in professions and their AI personas  Ethics reference: [to be added on approval]\n\nGeneral information\n\nYou are invited to take part in a research study on behalf of the University of Oxford, Oxford Internet Institute. The aim of this study is to understand how much people trust different professions, such as nurses, journalists and politicians, and how much they would trust AI personas of those professions. No background knowledge is required. The answers you provide will be used as part of an academic research project led by a University of Oxford DPhil student.\n\nWe appreciate your interest in taking part in this online survey. The survey will take about 20 minutes, and you will be paid through Prolific when you complete it. You have been invited because you are a member of Prolific's participant pool. Please read this information before deciding whether to take part.\n\nWhat will I be asked to do?\n\nYou will answer questions about yourself and your views, including your attitudes to AI, your political views, and how much you trust people and institutions. You will then rate how much you trust a list of professions to tell the truth, and how much you would trust \"AI personas\" of the same professions. An AI persona is a computer program, built on the same kind of technology as ChatGPT, that has been trained on text written by people in a profession so that it answers in the way they would. You will not talk to any AI persona in this study; we are asking for your views about them. At the end there is one optional question where you can tell us in your own words if anything in the survey was unclear, and a few questions about you: your gender, education, region, ethnic group, religion and household income.\n\nSome questions ask about your political views, ethnic group and religion\n\nSome questions ask which party you support, how you voted at the 2024 General Election and where you place yourself politically. We also ask about your ethnic group and religion. Political opinions, ethnic origin and religious beliefs are special categories of personal data, so we ask for your explicit consent to collect them. Every one of these questions has a \"Prefer not to say\" option.\n\nVoluntary participation and withdrawal\n\nTaking part in this research is voluntary. You can skip any question apart from the consent question and one question that checks the description of AI personas is clear, and you can stop at any time by closing your browser. If you stop before the end, your answers will be deleted. Prolific pays participants on completion, so you will not be paid if you leave part-way through.\n\nIf you complete the survey and then change your mind, you can withdraw your answers, in full or in part, for up to 30 days after taking part, by sending the researcher a message through Prolific quoting your Prolific ID. You will still be paid. After 30 days your Prolific ID is removed from the data, so we can no longer identify or remove your answers.\n\nAre there any risks or benefits?\n\nWe do not expect any risks from taking part. The questions are about everyday attitudes, of the kind asked in national surveys. There is no direct benefit to you, but the study will help us understand whether the trust people place in professions carries over to AI systems that imitate them, which matters for how such systems should be designed and regulated.\n\nHow will my data be used and stored?\n\nWe do not collect your name, contact details, IP address or location. Prolific gives us your Prolific ID, so that you can be paid and can withdraw your answers, and some details from your Prolific profile (age, sex, first language, nationality, country of birth, country of residence, student status and employment status) so that we can describe who took part.\n\nYour answers are collected through the University of Oxford's Qualtrics licence, with data held in the EU, and are then stored on the University's secure servers. Only the researcher and the supervisor can access them. Your Prolific ID is removed 30 days after you take part. The research data will be stored for a minimum of three years after publication or public release, in accordance with the University of Oxford's data storage policies.\n\nResults will be reported only in aggregate, for example as averages across many participants, in academic publications, a doctoral thesis, conference presentations and a report to the study's funder. No individual will be identifiable from any research output. An anonymised version of the data, with your Prolific ID and any identifying details removed, will be shared publicly on the Open Science Framework so that other researchers can check and reuse it.\n\nResponsible members of the University of Oxford and the study's funders may be given access to the data for monitoring and/or audit of the study, to ensure we are complying with guidelines, or as otherwise required by law.\n\nData protection\n\nThe University of Oxford and Prolific are joint data controllers for the personal data processed in this study. The University processes your personal data for the purpose of research in the public interest, and processes data about your political opinions, ethnic origin and religious beliefs for scientific research purposes, with appropriate safeguards. Further information about your rights with respect to your personal data is available from https://compliance.admin.ox.ac.uk/individual-rights. Prolific's privacy notice is available on its website.\n\nWho has reviewed this study?\n\nThis project has been reviewed by, and received ethics clearance through, a subcommittee of the University of Oxford Central University Research Ethics Committee [reference to be added].\n\nThe study is supported by the Oxford Internet Institute Research Programme on AI, Government and Politics, funded by the Dieter Schwarz Foundation.\n\nWho do I contact if I have a concern or wish to complain?\n\nIf you have any questions about the study, please contact the researcher, Edward Anders (edward.anders@jesus.ox.ac.uk), or the supervisor, Associate Professor Mohsen Mosleh (mohsen.mosleh@oii.ox.ac.uk), Oxford Internet Institute, University of Oxford. They will do their best to answer your query, and will acknowledge your concern within 10 working days and give you an indication of how it will be dealt with.\n\nIf you remain unhappy or wish to make a formal complaint, please contact the Chair of the Research Ethics Committee at the University of Oxford, who will seek to resolve the matter as soon as possible: Research Governance, Ethics &amp; Assurance team, rgea.complaints@admin.ox.ac.uk, telephone 01865 616480.\n\nConsent\n\nIf you do not wish to take part, choose the second option and you will be returned to Prolific.",
     "DataExportTag": "consent",
     "QuestionType": "MC",
     "Selector": "SAVR",
@@ -1039,76 +961,6 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
    "PrimaryAttribute": "QID5",
-   "SecondaryAttribute": "ai_advice",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Have you ever used an AI chatbot for advice about:",
-    "DataExportTag": "ai_advice",
-    "QuestionType": "Matrix",
-    "Selector": "Likert",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText",
-     "TextPosition": "inline",
-     "ChoiceColumnWidth": 30,
-     "RepeatHeaders": "none",
-     "WhiteSpace": "OFF",
-     "MobileFirst": true
-    },
-    "QuestionDescription": "ai_advice",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID5",
-    "SubSelector": "SingleAnswer",
-    "Choices": {
-     "1": {
-      "Display": "Your health"
-     },
-     "2": {
-      "Display": "Money or finances"
-     },
-     "3": {
-      "Display": "Politics or voting"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3
-    ],
-    "Answers": {
-     "1": {
-      "Display": "Yes"
-     },
-     "2": {
-      "Display": "No"
-     }
-    },
-    "AnswerOrder": [
-     1,
-     2
-    ],
-    "ChoiceDataExportTags": {
-     "1": "ai_advice_health",
-     "2": "ai_advice_money",
-     "3": "ai_advice_politics"
-    },
-    "Randomization": {
-     "Advanced": null,
-     "Type": "All",
-     "TotalRandSubset": ""
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID6",
    "SecondaryAttribute": "ai_know",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1128,7 +980,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID6",
+    "QuestionID": "QID5",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1159,7 +1011,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID7",
+   "PrimaryAttribute": "QID6",
    "SecondaryAttribute": "party_id",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1179,7 +1031,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID7",
+    "QuestionID": "QID6",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1235,7 +1087,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID8",
+   "PrimaryAttribute": "QID7",
    "SecondaryAttribute": "voted_2024",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1255,7 +1107,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID8",
+    "QuestionID": "QID7",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1282,7 +1134,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID9",
+   "PrimaryAttribute": "QID8",
    "SecondaryAttribute": "vote_2024",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1302,7 +1154,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID9",
+    "QuestionID": "QID8",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1353,12 +1205,12 @@
      "0": {
       "0": {
        "LogicType": "Question",
-       "QuestionID": "QID8",
+       "QuestionID": "QID7",
        "QuestionIsInLoop": "no",
-       "ChoiceLocator": "q://QID8/SelectableChoice/1",
+       "ChoiceLocator": "q://QID7/SelectableChoice/1",
        "Operator": "Selected",
-       "QuestionIDFromLocator": "QID8",
-       "LeftOperand": "q://QID8/SelectableChoice/1",
+       "QuestionIDFromLocator": "QID7",
+       "LeftOperand": "q://QID7/SelectableChoice/1",
        "Type": "Expression",
        "Description": ""
       },
@@ -1372,7 +1224,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID10",
+   "PrimaryAttribute": "QID9",
    "SecondaryAttribute": "left_right_attention",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1397,7 +1249,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID10",
+    "QuestionID": "QID9",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -1476,7 +1328,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID11",
+   "PrimaryAttribute": "QID10",
    "SecondaryAttribute": "social_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1496,7 +1348,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID11",
+    "QuestionID": "QID10",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -1551,7 +1403,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID12",
+   "PrimaryAttribute": "QID11",
    "SecondaryAttribute": "inst_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1576,7 +1428,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID12",
+    "QuestionID": "QID11",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -1662,313 +1514,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID13",
-   "SecondaryAttribute": "proximity",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Do you, or does anyone in your close family, work (or used to work) as any of the following? Select all that apply.",
-    "DataExportTag": "proximity",
-    "QuestionType": "MC",
-    "Selector": "MAVR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "proximity",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID13",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "A nurse"
-     },
-     "2": {
-      "Display": "An engineer"
-     },
-     "3": {
-      "Display": "A doctor"
-     },
-     "4": {
-      "Display": "A teacher"
-     },
-     "5": {
-      "Display": "A scientist"
-     },
-     "6": {
-      "Display": "A judge"
-     },
-     "7": {
-      "Display": "An artist"
-     },
-     "8": {
-      "Display": "A priest"
-     },
-     "9": {
-      "Display": "A civil servant"
-     },
-     "10": {
-      "Display": "A police officer"
-     },
-     "11": {
-      "Display": "A banker"
-     },
-     "12": {
-      "Display": "A private residential landlord"
-     },
-     "13": {
-      "Display": "An estate agent"
-     },
-     "14": {
-      "Display": "A business leader"
-     },
-     "15": {
-      "Display": "A journalist"
-     },
-     "16": {
-      "Display": "An advertising executive"
-     },
-     "17": {
-      "Display": "A government minister"
-     },
-     "18": {
-      "Display": "A politician"
-     },
-     "19": {
-      "Display": "A social media influencer"
-     },
-     "20": {
-      "Display": "A musician"
-     },
-     "21": {
-      "Display": "None of these",
-      "ExclusiveAnswer": true
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15,
-     16,
-     17,
-     18,
-     19,
-     20,
-     21
-    ]
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID14",
-   "SecondaryAttribute": "cmq",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "How much do you agree or disagree with each of the statements below? I think that...",
-    "DataExportTag": "cmq",
-    "QuestionType": "Matrix",
-    "Selector": "Likert",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText",
-     "TextPosition": "inline",
-     "ChoiceColumnWidth": 30,
-     "RepeatHeaders": "none",
-     "WhiteSpace": "OFF",
-     "MobileFirst": true
-    },
-    "QuestionDescription": "cmq",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID14",
-    "SubSelector": "SingleAnswer",
-    "Choices": {
-     "1": {
-      "Display": "many very important things happen in the world, which the public is never informed about"
-     },
-     "2": {
-      "Display": "politicians usually do not tell us the true motives for their decisions"
-     },
-     "3": {
-      "Display": "government agencies closely monitor all citizens"
-     },
-     "4": {
-      "Display": "events which superficially seem to lack a connection are often the result of secret activities"
-     },
-     "5": {
-      "Display": "there are secret organizations that greatly influence political decisions"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "Answers": {
-     "1": {
-      "Display": "Strongly disagree"
-     },
-     "2": {
-      "Display": "Disagree"
-     },
-     "3": {
-      "Display": "Somewhat disagree"
-     },
-     "4": {
-      "Display": "Neither agree nor disagree"
-     },
-     "5": {
-      "Display": "Somewhat agree"
-     },
-     "6": {
-      "Display": "Agree"
-     },
-     "7": {
-      "Display": "Strongly agree"
-     }
-    },
-    "AnswerOrder": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7
-    ],
-    "ChoiceDataExportTags": {
-     "1": "cmq_1",
-     "2": "cmq_2",
-     "3": "cmq_3",
-     "4": "cmq_4",
-     "5": "cmq_5"
-    },
-    "Randomization": {
-     "Advanced": null,
-     "Type": "All",
-     "TotalRandSubset": ""
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID15",
-   "SecondaryAttribute": "crt",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Please answer the following questions.",
-    "DataExportTag": "crt",
-    "QuestionType": "TE",
-    "Selector": "FORM",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "crt",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID15",
-    "ChoiceOrder": [
-     1,
-     2,
-     3
-    ],
-    "Choices": {
-     "1": {
-      "Display": "If you're running a race and you pass the person in second place, what place are you in? Please answer with a number."
-     },
-     "2": {
-      "Display": "A farmer had 15 sheep and all but 8 died. How many are left? Please answer with a number."
-     },
-     "3": {
-      "Display": "Emily's father has three daughters. The first two are named April and May. What is the third daughter's name?"
-     }
-    },
-    "ChoiceDataExportTags": {
-     "1": "crt_1",
-     "2": "crt_2",
-     "3": "crt_3"
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID16",
-   "SecondaryAttribute": "crt_seen",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "Have you seen any of the last three questions before?",
-    "DataExportTag": "crt_seen",
-    "QuestionType": "MC",
-    "Selector": "SAVR",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText"
-    },
-    "QuestionDescription": "crt_seen",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID16",
-    "SubSelector": "TX",
-    "Choices": {
-     "1": {
-      "Display": "Yes"
-     },
-     "2": {
-      "Display": "No"
-     },
-     "3": {
-      "Display": "Not sure"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3
-    ]
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID17",
+   "PrimaryAttribute": "QID12",
    "SecondaryAttribute": "attn_2",
    "TertiaryAttribute": null,
    "Payload": {
@@ -1988,7 +1534,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID17",
+    "QuestionID": "QID12",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2015,7 +1561,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID18",
+   "PrimaryAttribute": "QID13",
    "SecondaryAttribute": "cc_1_choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2035,7 +1581,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID18",
+    "QuestionID": "QID13",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2078,7 +1624,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID19",
+   "PrimaryAttribute": "QID14",
    "SecondaryAttribute": "cc_1_ai",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2098,7 +1644,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID19",
+    "QuestionID": "QID14",
     "SubSelector": "TX",
     "Choices": {
      "1": {
@@ -2141,7 +1687,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID20",
+   "PrimaryAttribute": "QID15",
    "SecondaryAttribute": "choice",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2166,7 +1712,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID20",
+    "QuestionID": "QID15",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2307,7 +1853,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID21",
+   "PrimaryAttribute": "QID16",
    "SecondaryAttribute": "H_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2332,7 +1878,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID21",
+    "QuestionID": "QID16",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2479,171 +2025,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID22",
-   "SecondaryAttribute": "H_ipsos",
-   "TertiaryAttribute": null,
-   "Payload": {
-    "QuestionText": "For each of the following, would you generally trust them to tell the truth, or not?",
-    "DataExportTag": "H_ipsos",
-    "QuestionType": "Matrix",
-    "Selector": "Likert",
-    "Configuration": {
-     "QuestionDescriptionOption": "UseText",
-     "TextPosition": "inline",
-     "ChoiceColumnWidth": 30,
-     "RepeatHeaders": "none",
-     "WhiteSpace": "OFF",
-     "MobileFirst": true
-    },
-    "QuestionDescription": "H_ipsos",
-    "Validation": {
-     "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
-      "Type": "None"
-     }
-    },
-    "Language": [],
-    "QuestionID": "QID22",
-    "SubSelector": "SingleAnswer",
-    "Choices": {
-     "1": {
-      "Display": "A nurse"
-     },
-     "2": {
-      "Display": "An engineer"
-     },
-     "3": {
-      "Display": "A doctor"
-     },
-     "4": {
-      "Display": "A teacher"
-     },
-     "5": {
-      "Display": "A scientist"
-     },
-     "6": {
-      "Display": "A judge"
-     },
-     "7": {
-      "Display": "An artist"
-     },
-     "8": {
-      "Display": "The ordinary man or woman in the street"
-     },
-     "9": {
-      "Display": "A priest"
-     },
-     "10": {
-      "Display": "A civil servant"
-     },
-     "11": {
-      "Display": "A police officer"
-     },
-     "12": {
-      "Display": "A banker"
-     },
-     "13": {
-      "Display": "A private residential landlord"
-     },
-     "14": {
-      "Display": "An estate agent"
-     },
-     "15": {
-      "Display": "A business leader"
-     },
-     "16": {
-      "Display": "A journalist"
-     },
-     "17": {
-      "Display": "An advertising executive"
-     },
-     "18": {
-      "Display": "A government minister"
-     },
-     "19": {
-      "Display": "A politician"
-     },
-     "20": {
-      "Display": "A social media influencer"
-     },
-     "21": {
-      "Display": "A musician"
-     }
-    },
-    "ChoiceOrder": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15,
-     16,
-     17,
-     18,
-     19,
-     20,
-     21
-    ],
-    "Answers": {
-     "1": {
-      "Display": "Trust them to tell the truth"
-     },
-     "2": {
-      "Display": "Do not trust them to tell the truth"
-     },
-     "3": {
-      "Display": "Don't know"
-     }
-    },
-    "AnswerOrder": [
-     1,
-     2,
-     3
-    ],
-    "ChoiceDataExportTags": {
-     "1": "H_ipsos_nurse",
-     "2": "H_ipsos_engineer",
-     "3": "H_ipsos_doctor",
-     "4": "H_ipsos_teacher",
-     "5": "H_ipsos_scientist",
-     "6": "H_ipsos_judge",
-     "7": "H_ipsos_artist",
-     "8": "H_ipsos_ordinary",
-     "9": "H_ipsos_priest",
-     "10": "H_ipsos_civilservant",
-     "11": "H_ipsos_police",
-     "12": "H_ipsos_banker",
-     "13": "H_ipsos_landlord",
-     "14": "H_ipsos_estateagent",
-     "15": "H_ipsos_businessleader",
-     "16": "H_ipsos_journalist",
-     "17": "H_ipsos_adexec",
-     "18": "H_ipsos_minister",
-     "19": "H_ipsos_politician",
-     "20": "H_ipsos_influencer",
-     "21": "H_ipsos_musician"
-    },
-    "Randomization": {
-     "Advanced": null,
-     "Type": "All",
-     "TotalRandSubset": ""
-    }
-   }
-  },
-  {
-   "SurveyID": "SV_aiPersonaPilot1",
-   "Element": "SQ",
-   "PrimaryAttribute": "QID23",
+   "PrimaryAttribute": "QID17",
    "SecondaryAttribute": "H_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2668,7 +2050,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID23",
+    "QuestionID": "QID17",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2823,7 +2205,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID24",
+   "PrimaryAttribute": "QID18",
    "SecondaryAttribute": "A_trust",
    "TertiaryAttribute": null,
    "Payload": {
@@ -2848,7 +2230,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID24",
+    "QuestionID": "QID18",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -2995,7 +2377,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID25",
+   "PrimaryAttribute": "QID19",
    "SecondaryAttribute": "A_help",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3020,7 +2402,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID25",
+    "QuestionID": "QID19",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3175,7 +2557,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID26",
+   "PrimaryAttribute": "QID20",
    "SecondaryAttribute": "attr_si",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3200,7 +2582,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID26",
+    "QuestionID": "QID20",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3342,7 +2724,7 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID27",
+   "PrimaryAttribute": "QID21",
    "SecondaryAttribute": "attr_obj",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3367,7 +2749,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID27",
+    "QuestionID": "QID21",
     "SubSelector": "SingleAnswer",
     "Choices": {
      "1": {
@@ -3509,49 +2891,34 @@
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID28",
-   "SecondaryAttribute": "open_ai",
+   "PrimaryAttribute": "QID22",
+   "SecondaryAttribute": "pilot_feedback",
    "TertiaryAttribute": null,
    "Payload": {
-    "QuestionText": "You can mention particular professions. (optional)",
-    "DataExportTag": "open_ai",
+    "QuestionText": "Was anything in this survey unclear or difficult to answer? (optional)",
+    "DataExportTag": "pilot_feedback",
     "QuestionType": "TE",
-    "Selector": "FORM",
+    "Selector": "ESTB",
     "Configuration": {
      "QuestionDescriptionOption": "UseText"
     },
-    "QuestionDescription": "open_ai",
+    "QuestionDescription": "pilot_feedback",
     "Validation": {
      "Settings": {
-      "ForceResponse": "RequestResponse",
-      "ForceResponseType": "RequestResponse",
+      "ForceResponse": "OFF",
       "Type": "None"
      }
     },
     "Language": [],
-    "QuestionID": "QID28",
-    "ChoiceOrder": [
-     1,
-     2
-    ],
-    "Choices": {
-     "1": {
-      "Display": "What, if anything, would make you trust AI personas more?"
-     },
-     "2": {
-      "Display": "What, if anything, would make you trust AI personas less?"
-     }
-    },
-    "ChoiceDataExportTags": {
-     "1": "open_more",
-     "2": "open_less"
-    }
+    "QuestionID": "QID22",
+    "ChoiceOrder": [],
+    "Choices": {}
    }
   },
   {
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "SQ",
-   "PrimaryAttribute": "QID29",
+   "PrimaryAttribute": "QID23",
    "SecondaryAttribute": "debrief",
    "TertiaryAttribute": null,
    "Payload": {
@@ -3570,7 +2937,7 @@
      }
     },
     "Language": [],
-    "QuestionID": "QID29",
+    "QuestionID": "QID23",
     "ChoiceOrder": [],
     "Choices": {}
    }
@@ -3617,7 +2984,7 @@
    "SurveyID": "SV_aiPersonaPilot1",
    "Element": "QC",
    "PrimaryAttribute": "Survey Question Count",
-   "SecondaryAttribute": "29",
+   "SecondaryAttribute": "23",
    "TertiaryAttribute": null,
    "Payload": null
   },

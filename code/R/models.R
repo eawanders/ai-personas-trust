@@ -290,6 +290,7 @@ fit_order <- function(ratings, restrict = TRUE, fast = FALSE) {
 }
 
 # ---- Proximity (exploratory) ----
+# Cut in v5: 04_secondary_exploratory.R runs this only if the data have `close`.
 # Does a participant show a different gap for a profession that they, or someone in their
 # close family, works or worked in? `close` (clean.R) is 1 for those participant x
 # profession pairs. The H1 model plus close and human x close; human:close is the change
@@ -336,27 +337,29 @@ fit_choice <- function(ratings, choices) {
 }
 
 # ---- 5. H4 and the profession attributes (decision #2, new H4) --------------------
-# Each participant rates the 20 professions on five attributes: self-interest, warmth,
-# competence, objectivity and need for personalisation (1-5, "In your view, how...";
-# build_qsf.py). ATTRIBUTES maps the
-# short code to the construct.
+# Each participant rates the 20 professions on four attributes in v5: self-interest,
+# warmth, competence and objectivity (1-5, "In your view, how..."; build_qsf.py). Need
+# for personalisation was the fifth in v4 and is cut in v5 (16 Dec 2026;
+# survey/v5_cuts.md). ATTRIBUTES maps the short code to the construct; attrs_in() gives
+# the codes the data hold, so pers is analysed again if its columns return.
 # Within-person predictor: the participant's rating minus their own mean over the 20
 # professions. human x profession fixed effects stay in the model, so the H4 coefficient
 # comes from person-by-profession variation (people who see bankers as more
 # self-interested than other people do), not from the profession-level link between
 # self-interest and trust, which H2 and the floor would confound.
-# All five are asked in v4 for now (decision of 15 Dec 2026: the length cuts are to be
-# settled with Mohsen and Cameron). Self-interest is H4; objectivity is the fact-vs-taste
-# test; the other three are exploratory, Holm-corrected among themselves.
+# Self-interest is H4; objectivity is the fact-vs-taste test; the others (warmth and
+# competence in v5) are exploratory, Holm-corrected among themselves.
 ATTRIBUTES <- c(si = "self-interest", warm = "warmth", comp = "competence",
                 obj = "objectivity", pers = "need for personalisation")
+attrs_in <- function(ratings)
+  names(ATTRIBUTES)[paste0("attr_", names(ATTRIBUTES)) %in% names(ratings)]
 
 # Centring within person: adds attr_<code>_wc = the participant's rating minus their own
 # mean over the professions. The mean is taken over human rows only, so each
 # profession counts once (attribute ratings are repeated on the human and AI rows).
 attr_within <- function(ratings) {
   ratings |> group_by(pid) |>
-    mutate(across(all_of(paste0("attr_", names(ATTRIBUTES))),
+    mutate(across(any_of(paste0("attr_", names(ATTRIBUTES))),
                   ~ (.x - mean(.x[human == 1], na.rm = TRUE)), .names = "{.col}_wc")) |>
     ungroup()
 }
@@ -380,9 +383,9 @@ fit_attribute <- function(ratings, attr = "si", restrict = TRUE, fast = FALSE) {
 # The H4 test row (for attr = "si"): the human x within-person attribute coefficient.
 attribute_result <- function(fit, attr = "si") coef_row(fit, paste0("human:attr_", attr, "_wc"))
 
-# The attribute model for every attribute in ATTRIBUTES, labelled with its role.
+# The attribute model for every attribute in the data, labelled with its role.
 h4_and_exploratory_attributes <- function(ratings, fast = FALSE) {
-  out <- bind_rows(lapply(names(ATTRIBUTES), function(a)
+  out <- bind_rows(lapply(attrs_in(ratings), function(a)
     attribute_result(fit_attribute(ratings, a, fast = fast), a) |>
       mutate(attribute = ATTRIBUTES[[a]])))
   # H4 (self-interest) is confirmatory and objectivity is the fact-vs-taste test, each
@@ -411,7 +414,7 @@ priming_result <- function(fit)
 # participant x profession (human rows only, to avoid double counting).
 rationalisation_levels <- function(ratings, fast = FALSE) {
   d <- pooled(ratings |> filter(human == 1)) |> mutate(attr_first_c = attr_first - 0.5)
-  bind_rows(lapply(names(ATTRIBUTES), function(a) {
+  bind_rows(lapply(attrs_in(ratings), function(a) {
     f <- as.formula(sprintf("attr_%s ~ attr_first_c + profession + (1 | pid)", a))
     coef_row(fit_lmer(f, d, fast), "attr_first_c") |> mutate(attribute = ATTRIBUTES[[a]])
   })) |> mutate(p_holm = p.adjust(p, "holm"))

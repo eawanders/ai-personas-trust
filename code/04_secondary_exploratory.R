@@ -37,32 +37,42 @@ res$choice_share <- d$choices |> filter(profession != "ordinary") |>
 # ---- 3. Ipsos benchmark ----
 # Share of participants who would trust each human profession to tell the truth (the
 # Ipsos yes/no item), next to the Ipsos Veracity Index 2025 figure. "Don't know" stays in
-# the denominator.
-res$ipsos <- r |> filter(human == 1) |> group_by(profession) |>
-  summarise(pilot_yes = mean(ipsos_yes %in% 1)) |>
-  left_join(PROFESSIONS |> select(profession = tag, ipsos), by = "profession")
+# the denominator. The item is cut in v5 (survey/v5_cuts.md); this runs if it returns.
+if ("ipsos_yes" %in% names(r)) {
+  res$ipsos <- r |> filter(human == 1) |> group_by(profession) |>
+    summarise(pilot_yes = mean(ipsos_yes %in% 1)) |>
+    left_join(PROFESSIONS |> select(profession = tag, ipsos), by = "profession")
+} else message("Ipsos benchmark skipped: the data have no Ipsos yes/no item (cut in v5)")
 
 # ---- 4. Exploratory: the gap profession by profession, and other moderators ----
 res$per_profession <- per_profession_tests(r)
 corr <- human_ai_correlation(r)     # Cameron's r regression
 res$correlation_by_profession <- corr$by_profession
 res$correlation_slope <- corr$slope
-# Each moderator is standardised and tested like H3; Holm-corrected across the 11.
+# Each moderator is standardised and tested like H3; Holm-corrected across those tested
+# (seven in v5). v5 cut vax, tax_spend, cmq and crt (survey/v5_cuts.md); add a name back
+# here if its item returns. A moderator that is not in the data is skipped.
 mods <- c("ai_use", "ai_trust", "ai_know", "left_right", "pol_attention", "social_trust",
-          "inst_trust", "vax", "tax_spend", "cmq", "crt")
+          "inst_trust")
+if (length(setdiff(mods, names(r))) > 0)
+  message("Moderators skipped (not in the data): ", paste(setdiff(mods, names(r)), collapse = ", "))
+mods <- intersect(mods, names(r))
 r_z <- r |> mutate(across(all_of(mods), ~ as.numeric(scale(.x)), .names = "{.col}_z"))
 res$moderators <- bind_rows(lapply(mods, function(m) {
   v <- paste0(m, "_z")
   moderator_result(fit_moderator(r_z, v), v)
 })) |> mutate(p_holm = p.adjust(p, "holm"))
 # Proximity: is the gap different for a profession the participant, or their close
-# family, works in? Tested on its own.
-res$proximity <- coef_row(fit_proximity(r), "human:close") |>
-  mutate(n_close_pairs = sum(r$close %in% 1 & r$human == 1 & r$profession != "ordinary"))
+# family, works in? Tested on its own. The question is cut in v5; this runs if it returns.
+if ("close" %in% names(r)) {
+  res$proximity <- coef_row(fit_proximity(r), "human:close") |>
+    mutate(n_close_pairs = sum(r$close %in% 1 & r$human == 1 & r$profession != "ordinary"))
+} else message("Proximity test skipped: the data have no proximity question (cut in v5)")
 
 # ---- 5. Profession attributes: H4 again, and fact vs taste ----
-# Objectivity is the fact-vs-taste test, tested alone. Warmth, competence and need for
-# personalisation are exploratory, Holm-corrected among themselves (ATTRIBUTES in models.R).
+# Objectivity is the fact-vs-taste test, tested alone. Warmth and competence are
+# exploratory, Holm-corrected among themselves (ATTRIBUTES in models.R; need for
+# personalisation is cut in v5 and joins them if it returns).
 res$attributes <- h4_and_exploratory_attributes(r)
 res$fact_taste <- res$attributes |> filter(attribute == "objectivity")
 

@@ -83,6 +83,7 @@ profession_set <- function(k) {
 # The proximity question ("Do you, or does anyone in your close family, work as...") lists
 # the 20 survey professions in PROFESSIONS order, then "None of these". Its export is the
 # comma-separated positions ticked, so position i is PROXIMITY_TAGS[i].
+# The question is cut in v5 (survey/v5_cuts.md); this is used only if it returns.
 PROXIMITY_TAGS <- PROFESSIONS$tag[PROFESSIONS$tag %in% profession_set(20)]
 
 # ---- 2. Response scales --------------------------------------------------------
@@ -110,11 +111,9 @@ SIM_DEFAULTS <- list(
   p_attn_fail = 0.04,
   p_unfinished = 0.05,
   p_duplicate = 0.01,
-  p_strawberry_slow = 0.02,      # page time far above the median (LLM-check placeholder)
-  p_strawberry_wrong = 0.02,
   p_recaptcha_error = 0.01,      # Q_RecaptchaStatus not "complete"; Qualtrics sets score 1
-  # Profession attributes (new H4). The simulator draws five latent attributes and
-  # to_qualtrics() exports all five, as the v4 survey asks them.
+  # Profession attributes (new H4). The simulator draws five latent attributes;
+  # to_qualtrics() exports the four the v5 survey asks (not pers; see V5_CUT_COLS).
   # Each attribute rating is a latent normal cut into 1-5:
   #   latent = attr_mu[profession] + person level + person x profession deviation.
   # attr_mu = attr_load x (standardised human trust of the profession) + profession noise.
@@ -151,6 +150,14 @@ SCENARIOS <- list(
 # H4 values used in the simulations: 0 (null, size check) and 0.05 latent SD per latent SD
 # of a participant's self-interest deviation ("small"). The compression scenario keeps
 # h4 = 0. Set with set_scenario(name, list(h4 = ...)).
+
+# ---- 5. v5 cuts in the fake export ---------------------------------------------------
+# Items cut from the survey in v5 (16 Dec 2026; survey/v5_cuts.md), as patterns over the
+# export tags. to_qualtrics() drops the columns that match, so the fake export has the v5
+# shape. Remove a pattern to simulate that item again (the matching name in
+# survey/build_qsf.py is CUT_V5). ai_advice and the open questions were never simulated.
+V5_CUT_COLS <- c("^H_ipsos_", "^crt_", "^cmq_", "^vax_", "^tax_spend$", "^proximity$",
+                 "^attr_pers_")
 
 # The parameter list for one scenario: SIM_DEFAULTS, then the scenario's values, then
 # any overrides, e.g. set_scenario("small", list(h4 = 0)).

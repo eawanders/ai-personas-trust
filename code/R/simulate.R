@@ -14,9 +14,9 @@
 #   simulate_long():   analysed ratings in long format, fast. Used by the power grid.
 #   to_qualtrics():    the same people as a Qualtrics numeric CSV export (three header
 #                      rows, v3 export tags plus the v4 additions: attr_*, attr_first,
-#                      strawberry_*, Q_RecaptchaStatus, Q_DuplicateRespondent), with
-#                      unfinished, duplicate, inattentive and slow-strawberry responses,
-#                      so 02_clean.R is tested on the real format.
+#                      Q_RecaptchaStatus, Q_DuplicateRespondent; without the items cut in
+#                      v5, V5_CUT_COLS in config.R), with unfinished, duplicate and
+#                      inattentive responses, so 02_clean.R is tested on the real format.
 # Every number that drives the fake effects is in config.R. The fake data show whether
 # the analyses work and how precise they are under assumed effects. They do not show
 # what the real effects are.
@@ -118,7 +118,7 @@ simulate_attributes <- function(pids, truth, prm) {
 
 AGREE_4_N <- 4
 # One row per participant: everything in the export that is not a profession rating
-# (Prolific ID, reCAPTCHA, strawberry check, order conditions, covariates, attention
+# (Prolific ID, reCAPTCHA, order conditions, covariates, attention
 # checks), in Qualtrics export codes. AIAS-4 and ai_trust follow the latent AI attitude;
 # the other covariates are pure noise.
 qualtrics_people <- function(people, prm) {
@@ -134,20 +134,12 @@ qualtrics_people <- function(people, prm) {
   crt_wrong <- c("first", "7", "June", "27")
   crt <- sapply(1:3, function(k) ifelse(runif(n) < 0.55, crt_right[k], crt_wrong[k]))
   colnames(crt) <- paste0("crt_", 1:3)   # the survey asks three CRT questions
-  # strawberry: LLM-check placeholder (TODO: item wording from Cameron/Tom). Page-submit
-  # time in seconds; a few responses are very slow or answer wrongly.
-  straw_time <- round(rlnorm(n, log(12), 0.4), 1)
-  slow <- runif(n) < prm$p_strawberry_slow
-  straw_time[slow] <- round(straw_time[slow] * runif(sum(slow), 5, 10), 1)
   recap_ok <- runif(n) > prm$p_recaptcha_error
   tibble(
     PROLIFIC_PID = people$pid,
     Duration = round(rlnorm(n, log(780), 0.35)),          # v3 assumption; not used
     Q_RecaptchaStatus = ifelse(recap_ok, "complete", "error"),
     Q_RecaptchaScore = ifelse(recap_ok, round(pmin(1, rbeta(n, 9, 1)), 1), 1),
-    # raw fields, as the real export has them; clean.R derives correct / time
-    strawberry = ifelse(runif(n) > prm$p_strawberry_wrong, "Strawberry", "apple"),
-    `strawberry_t_Page Submit` = straw_time,
     human_first = ifelse(people$human_first == 1, "1", ""),
     choice_first = ifelse(people$choice_first == 1, "1", ""),
     attr_first = ifelse(people$attr_first == 1, "1", ""),
@@ -183,7 +175,8 @@ simulate_choice <- function(ratings) {
 
 # The simulate_long() output as one wide row per response, in the real export's columns,
 # plus the problem responses that 02_clean.R must remove. proximity_tags: the
-# professions listed in the proximity question.
+# professions listed in the proximity question. Every item is drawn as in v4; the columns
+# of the items cut in v5 (V5_CUT_COLS, config.R) are then dropped.
 to_qualtrics <- function(sim, prm, proximity_tags) {
   r <- sim$ratings
   wide <- r |>
@@ -200,7 +193,7 @@ to_qualtrics <- function(sim, prm, proximity_tags) {
     select(pid, col, choice) |>
     pivot_wider(names_from = col, values_from = choice)
   # attributes: one rating per participant x profession x attribute, e.g. attr_si_nurse.
-  # All five attributes are exported, as the v4 survey asks them (build_qsf.py attr_*).
+  # (build_qsf.py attr_*).
   attrs <- r |> filter(human == 1, profession != "ordinary") |> select(pid, profession, starts_with("attr_")) |>
     pivot_longer(starts_with("attr_"), names_to = "a") |>
     mutate(col = paste(a, profession, sep = "_")) |>
@@ -221,7 +214,8 @@ to_qualtrics <- function(sim, prm, proximity_tags) {
            ResponseId = sprintf("R_%015d", seq_len(n)),
            StartDate = format(as.POSIXct("2027-01-10 09:00:00", tz = "UTC") + seq_len(n) * 60,
                               "%Y-%m-%d %H:%M:%S"),
-           Q_DuplicateRespondent = "false")
+           Q_DuplicateRespondent = "false") |>
+    select(-matches(paste(c(V5_CUT_COLS, "^$"), collapse = "|")))   # "^$" matches no column
 
   # unfinished: answered part of the survey, rest missing. A fifth of them stop before
   # any rating (no human-AI pair), the rest lose half their post-treatment answers.

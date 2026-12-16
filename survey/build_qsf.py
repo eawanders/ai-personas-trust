@@ -11,7 +11,8 @@ Standard library only.
 
 The wording and flow follow the v3 research design memo (kept with the paper, not in
 this repository), with the v4 changes of 14 Dec 2026 (20 professions, the attribute
-grids, the LLM check, both attention checks before treatment). Run:
+grids, both attention checks before treatment) and the v5 cuts of 16 Dec 2026, which
+bring the survey to about 20 minutes for the pilot (CUT_V5 below; v5_cuts.md). Run:
 
     python3 build_qsf.py            # writes ai_personas_trust_pilot.qsf
 
@@ -20,10 +21,11 @@ then import it in Qualtrics (Create project > Survey > From a file).
     python3 build_qsf.py --free     # writes ai_personas_trust_pilot_free.qsf
 
 builds a preview that fits a free Qualtrics account (at most 30 questions, plain-text
-wording, no page timers, no LLM check, no consent branch or Prolific redirect): the CRT is one form question, the comprehension check has no
+wording, no page timers, no consent branch or Prolific redirect): the comprehension check has no
 retry, left-right and political attention share a grid, attention check 1 is a row in
-the AIAS-4 grid, the two open questions are one form question, and there is no demographics
-or domain-attitudes block. The full build is the version for the University licence.
+the AIAS-4 grid, and there is no demographics or domain-attitudes block. If they are
+restored from CUT_V5, the CRT is one form question and the two open questions are one
+form question. The full build is the version for the University licence.
 """
 
 import json
@@ -38,7 +40,25 @@ FREE = "--free" in sys.argv
 # Qualtrics IDs are a prefix plus 15 alphanumerics; import reassigns them
 SURVEY_ID = "SV_aiPersonaPilot1"
 RESPONSE_SET = "RS_aiPersonaPilot1"
-SURVEY_NAME = "AI Personas Trust Pilot (v4 draft)"
+SURVEY_NAME = "AI Personas v5"
+
+# v5 (decided with Mohsen, 16 Dec 2026): the items named here are left out, to bring the
+# survey to about 20 minutes for the pilot. The code that builds each one is still below,
+# behind this set. To bring an item back for the main study, remove its name. See
+# v5_cuts.md for what each name covers, the minutes it saves and what used it.
+CUT_V5 = {
+    "ipsos",            # Ipsos yes/no grid, human sources (H_ipsos_*)
+    "crt",              # reasoning puzzles (crt_1..3, crt_seen)
+    "cmq",              # conspiracy mentality (cmq_1..5)
+    "vaccines_tax",     # domain attitudes (vax_safe, vax_children, tax_spend)
+    "proximity",        # works, or close family works, in a profession (proximity)
+    "ai_advice",        # used a chatbot for advice (ai_advice_*)
+    "open_questions",   # open_more, open_less
+    "attr_pers",        # attribute grid: need for personalisation (attr_pers_*)
+}
+# One optional open question for the pilot only (pilot_feedback). No analysis uses it.
+# Set to False for the main study.
+PILOT_FEEDBACK = True
 # Qualtrics's importer now rejects empty owner, creator and brand IDs (ESDEF10, Oct 2026);
 # the owner ID is read from the environment so it stays out of the repository
 OWNER_ID = os.environ.get("QUALTRICS_OWNER_ID", "UR_OWNERIDNOTSET")
@@ -358,17 +378,6 @@ def build():
         force=True)
     b_consent = s.block("Consent", [consent])
 
-    # ----- LLM check (pre-treatment) ------------------------------------------
-    # PLACEHOLDER until Cameron/Tom send their item. Exclusion (pre-registered): a wrong
-    # answer, or page-submit time over 4x the median (code/R/clean.R).
-    # left out of the free build, which has no room under its 30-question cap
-    b_straw = None if FREE else s.block("LLM check", [
-        s.timing("strawberry_t"),
-        s.essay("strawberry", "<p>[PLACEHOLDER: ASCII-art strawberry item from Cameron/Tom]</p>"
-                "<p>What does the picture above show? Please answer in one word.</p>",
-                single_line=True, force=True),   # an answer is required (exclusion item)
-    ])
-
     # ----- covariates (each block shown in random order) --------------------
     cov = {}
     t = s.timing("t_cov_ai")
@@ -389,10 +398,11 @@ def build():
         "|",
         s.mc("ai_use", "How often do you use AI chatbots (for example ChatGPT, Gemini or Copilot)?",
              ["Never", "Less than monthly", "Monthly", "Weekly", "Daily"]),
-        s.matrix("ai_advice", "Have you ever used an AI chatbot for advice about:",
-                 ["Your health", "Money or finances", "Politics or voting"], ["Yes", "No"],
-                 randomise=True,
-                 row_tags=["ai_advice_health", "ai_advice_money", "ai_advice_politics"]),
+        *([] if "ai_advice" in CUT_V5 else [
+            s.matrix("ai_advice", "Have you ever used an AI chatbot for advice about:",
+                     ["Your health", "Money or finances", "Politics or voting"], ["Yes", "No"],
+                     randomise=True,
+                     row_tags=["ai_advice_health", "ai_advice_money", "ai_advice_politics"])]),
         s.mc("ai_know", "How much do you feel you know about how AI chatbots work?",
              ["1<br>Nothing at all", "2", "3", "4", "5<br>A great deal"], horizontal=True),
     ])
@@ -444,19 +454,20 @@ def build():
                  row_tags=["trust_gov", "trust_nhs", "trust_media", "trust_scientists"]),
     ])
 
-    t = s.timing("t_cov_prox")
     profs = [h for tg, h, _, _ in SOURCES if tg != "ordinary"]
-    cov["Proximity"] = s.block("Covariates: proximity", [
-        t,
-        s.mc("proximity", "Do you, or does anyone in your close family, work (or used to work) as "
-             "any of the following? Select all that apply.", profs + ["None of these"],
-             multi=True, exclusive=[len(profs) + 1]),
-    ])
+    if "proximity" not in CUT_V5:
+        t = s.timing("t_cov_prox")
+        cov["Proximity"] = s.block("Covariates: proximity", [
+            t,
+            s.mc("proximity", "Do you, or does anyone in your close family, work (or used to "
+                 "work) as any of the following? Select all that apply.",
+                 profs + ["None of these"], multi=True, exclusive=[len(profs) + 1]),
+        ])
 
     # left out of the free build, to make room under its 30-question cap for the two
     # attribute grids
-    t = s.timing("t_cov_domain")
-    if not FREE:
+    if not FREE and "vaccines_tax" not in CUT_V5:
+        t = s.timing("t_cov_domain")
         cov["Domain attitudes"] = s.block("Covariates: domain attitudes", [
             t,
             s.matrix("vaccines", "How much do you agree or disagree with the following?",
@@ -472,9 +483,10 @@ def build():
                  + ["Don't know", "Prefer not to say"], horizontal=True),
         ])
 
-    t = s.timing("t_cov_disp")
-    cov["Dispositions"] = s.block("Covariates: dispositions", [
-        t,
+    # CMQ and CRT share this block; each is built only if it is not in CUT_V5, and the
+    # block only if at least one is.
+    t = s.timing("t_cov_disp") if {"cmq", "crt"} - CUT_V5 else None
+    disp_cmq = [] if "cmq" in CUT_V5 else [
         s.matrix("cmq", "How much do you agree or disagree with each of the statements below? "
                  "I think that...",
                  ["many very important things happen in the world, which the public is never "
@@ -484,8 +496,8 @@ def build():
                   "events which superficially seem to lack a connection are often the result of "
                   "secret activities",
                   "there are secret organizations that greatly influence political decisions"],
-                 AGREE_7, randomise=True, row_tags=[f"cmq_{i}" for i in range(1, 6)]),
-        "|",
+                 AGREE_7, randomise=True, row_tags=[f"cmq_{i}" for i in range(1, 6)])]
+    disp_crt = [] if "crt" in CUT_V5 else [
         *([s.form("crt", "Please answer the following questions.", [
             ("crt_1", "If you're running a race and you pass the person in second place, what "
                       "place are you in? Please answer with a number."),
@@ -500,7 +512,10 @@ def build():
                 "May. What is the third daughter's name?", single_line=True)]),
         s.mc("crt_seen", "Have you seen any of the last three questions before?",
              ["Yes", "No", "Not sure"]),
-    ])
+    ]
+    if disp_cmq or disp_crt:
+        cov["Dispositions"] = s.block("Covariates: dispositions", [
+            t, *disp_cmq, *(["|"] if disp_cmq and disp_crt else []), *disp_crt])
 
     # Both attention checks come before any rating or choice question (pre-treatment).
     # Both require an answer, so "failed" never means "skipped".
@@ -552,7 +567,8 @@ def build():
 
     # ----- rating grids: trust, Ipsos and help/harm for human sources; trust and
     # help/harm for AI personas. The Ipsos item is asked for human sources only
-    # (pre-registration section 8; decision of 15 Dec 2026). ------
+    # (pre-registration section 8; decision of 15 Dec 2026), and is cut in v5
+    # (CUT_V5 "ipsos"). ------
     grids = {}
     for side, rows, pre in (("H", humans, ""), ("A", ais, REMINDER)):
         grids[(side, "T")] = s.block(f"{side}: trust", [
@@ -560,7 +576,7 @@ def build():
             s.matrix(f"{side}_trust", pre + "How much do you trust each of the following to tell "
                      "the truth?", rows, trust5, randomise=True,
                      row_tags=[f"{side}_trust_{tg}" for tg in tags])])
-        if side == "H":
+        if side == "H" and "ipsos" not in CUT_V5:
           grids[(side, "I")] = s.block(f"{side}: Ipsos", [
               s.timing(f"t_{side}_ipsos"),
               s.matrix(f"{side}_ipsos", pre + "For each of the following, would you generally "
@@ -572,13 +588,13 @@ def build():
                      "help or harm the people who go to them for advice or information?", rows,
                      help7, randomise=True, row_tags=[f"{side}_help_{tg}" for tg in tags])])
 
-    # ----- profession attributes: five grids (v4) -------------------------------
+    # ----- profession attributes: four grids in v5 (five in v4) -------------------
     # The 20 human professions only (no AI personas, no baseline). Item wording agreed
     # 14 Dec (design/attribute_item_wording.md, not in this repository; options 1c, 2a,
-    # 3a, 4a and 5a, own-view stem). All five are kept for now (15 Dec); length cuts are
-    # to be settled with Mohsen and Cameron;
+    # 3a, 4a and 5a, own-view stem). v5 (16 Dec) cuts need for personalisation
+    # (CUT_V5 "attr_pers");
     # 5 points, ends labelled as Fiske et al. (2002). Rows export as attr_<code>_<tag>
-    # (si, warm, comp, obj, pers), which code/R/clean.R reads.
+    # (si, warm, comp, obj, and pers if restored), which code/R/clean.R reads.
     attr_tags = [tg for tg in tags if tg != "ordinary"]
     attr5 = ["1<br>Not at all", "2", "3", "4", "5<br>Extremely"]
     attr_blocks = [
@@ -604,14 +620,16 @@ def build():
             s.matrix("attr_comp", "In your view, how competent is each of the following?",
                      profs, attr5, randomise=True,
                      row_tags=[f"attr_comp_{tg}" for tg in attr_tags])]),
-        s.block("Attributes: need for personalisation", [
-            s.timing("t_attr_pers"),
-            s.matrix("attr_pers", "In your view, how much does each of the following need to "
-                     "tailor what they do to each individual person?", profs, attr5,
-                     randomise=True, row_tags=[f"attr_pers_{tg}" for tg in attr_tags])]),
+        *([] if "attr_pers" in CUT_V5 else [
+            s.block("Attributes: need for personalisation", [
+                s.timing("t_attr_pers"),
+                s.matrix("attr_pers", "In your view, how much does each of the following need "
+                         "to tailor what they do to each individual person?", profs, attr5,
+                         randomise=True,
+                         row_tags=[f"attr_pers_{tg}" for tg in attr_tags])])]),
     ]
 
-    b_end = s.block("Open questions", [
+    b_end = None if "open_questions" in CUT_V5 else s.block("Open questions", [
         s.timing("t_end"),
         *([s.form("open_ai", "You can mention particular professions. (optional)", [
             ("open_more", "What, if anything, would make you trust AI personas more?"),
@@ -622,6 +640,12 @@ def build():
             s.essay("open_less", "What, if anything, would make you trust AI personas less? You "
                     "can mention particular professions. (optional)", optional=True)]),
     ])
+    # Pilot only: one optional question on the survey itself, after every substantive
+    # question and before demographics.
+    b_feedback = s.block("Pilot feedback", [
+        s.essay("pilot_feedback", "Was anything in this survey unclear or difficult to "
+                "answer? (optional)", optional=True),
+    ]) if PILOT_FEEDBACK else None
     # left out of the free build, which has no room under its 30-question cap
     b_demog = None if FREE else s.block("Demographics", [
         s.timing("t_demog"),
@@ -688,7 +712,7 @@ def build():
                 "EvenPresentation": False, "Flow": flow}
 
     def grid_order(side):
-        return randomiser([blk(grids[(side, g)]) for g in ("TIS" if side == "H" else "TS")])
+        return randomiser([blk(grids[(side, g)]) for g in "TIS" if (side, g) in grids])
 
     flow = [
         {"Type": "EmbeddedData", "FlowID": s.fid(), "EmbeddedData": [
@@ -702,11 +726,10 @@ def build():
              "Type": "EndSurvey", "FlowID": s.fid(), "EndingType": "Advanced",
              "Options": {"Advanced": "true", "SurveyTermination": "Redirect",
                          "EOSRedirectURL": NO_CONSENT_URL}}]}]),
-        *([] if FREE else [blk(b_straw)]),
         randomiser([blk(b) for b in cov.values()]),
         blk(b_attn),
         # Attribute position (between participants, 50/50): the attribute grids come either
-        # straight after the attention checks or after the open questions. A randomiser over
+        # straight after the attention checks or after the core group. A randomiser over
         # the attribute group and the core group shows both, in random order, so each block
         # stays once in the flow. attr_first is "1" if the attributes came first, else empty.
         randomiser([
@@ -732,9 +755,10 @@ def build():
                         ]),
                     ]),
                 ]),
-                blk(b_end),
+                *([blk(b_end)] if b_end else []),
             ]),
         ]),
+        *([blk(b_feedback)] if b_feedback else []),
         *([] if FREE else [blk(b_demog)]),
         blk(b_debrief),
         {"Type": "EndSurvey", "FlowID": s.fid()} if FREE else
@@ -771,9 +795,9 @@ def build():
              "PreviousButton": "", "NextButton": " → ", "SurveyTitle": SURVEY_NAME,
              "SurveyMetaDescription": "A University of Oxford research survey (Oxford Internet "
              "Institute) about how much people trust different professions and AI personas of "
-             # TODO: length is not final for v4 (cuts come after the PI replies); update
-             # "about 15 minutes" once it is timed
-             "those professions. It takes about 15 minutes.",
+             # v5 (16 Dec 2026): about 20 minutes (code/power/survey_length.R).
+             # TODO: confirm against the pilot's timing data
+             "those professions. It takes about 20 minutes.",
              "SurveyLanguage": "EN-GB", "ShowExportTags": "false"}},
         *s.questions,
         {"SurveyID": SURVEY_ID, "Element": "PROJ", "PrimaryAttribute": "CORE",
