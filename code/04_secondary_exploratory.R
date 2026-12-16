@@ -79,7 +79,7 @@ res$rationalisation_link <- rationalisation_link(r, "si")
 res$dropout <- d$people |> group_by(human_first, choice_first, attr_first) |>
   summarise(n = n(), unfinished = mean(finished == 0), .groups = "drop")
 # H2 link sensitivity: logit instead of probit
-res$h2_logit <- h2_ordinal_result(fit_h2_ordinal(r, link = "logit"))
+res$h2_logit <- fit_h2_twostage(r, link = "logit")
 
 # ---- 8. Order contamination: does seeing the AI block first change the gap? ----
 # First on participants who made the choice after both rating blocks (choice_first == 0),

@@ -10,8 +10,8 @@
 #   H3  H1 model + human x aias_z                          p < .05 and estimate < 0
 #   H4  human x self-interest (within person), attr_first = 1 half; p < .05, estimate < 0
 #   boost: at least one profession with a significant AI boost (paired t, Holm over 20)
-#   H2  ordinal (clmm, probit) on the first nsim_ordinal simulations only (slow);
-#       linear secondary on all.
+#   H2  two-stage ordinal test (probit) on the first nsim_ordinal simulations only
+#       (slow); linear description on all.
 # lme4 fits use a normal approximation for p (df are in the thousands).
 # The earlier K x N grid (v3, bootstrap H2) is in power_*_nsim100.csv.
 # TODO(check): those files are not in this repository (code/_synthetic/ is gitignored);
@@ -45,7 +45,7 @@ one_sim <- function(n, i) {
   ord <- tibble(estimate = NA_real_, p = NA_real_, secs = NA_real_)
   if (i <= nsim_ord) {
     t0 <- Sys.time()
-    o <- tryCatch(h2_ordinal_result(fit_h2_ordinal(r)), error = function(e) NULL)
+    o <- tryCatch(fit_h2_twostage(r), error = function(e) NULL)
     if (!is.null(o)) ord <- tibble(estimate = o$estimate, p = o$p,
                                    secs = as.numeric(difftime(Sys.time(), t0, units = "secs")))
   }
